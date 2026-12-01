@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Archivo+Black&family=Noto+Sans+Arabic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#193129;--lime:#b8f200;--bg:#f3f3f3;--paper:#f3f3f3;--ink:#0d0d0d;--olive:#2c5a47;--tan:#e1e1e1;--line:#dcdcdc;--mut:#505050;--bad:#d92d20;--good:#16803c;--warn:#8a5a00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--blue:#0a3d52;--lime:#b8f200;--bg:#f3f3f3;--paper:#f3f3f3;--ink:#0d0d0d;--olive:#0a3d52;--tan:#e1e1e1;--line:#dcdcdc;--mut:#505050;--bad:#d92d20;--good:#0a3d52;--warn:#8a5a00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;color:var(--ink);font:500 16px/1.45 "Archivo","Noto Sans Arabic",Tahoma,sans-serif;background-color:var(--blue);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:44px 44px;min-height:100vh}
 .hv,h1,h2,.big,.sc,.ht,nav button,th{font-family:"Archivo Black","Noto Sans Arabic",Impact,sans-serif;font-weight:900}
@@ -42,7 +42,7 @@ td{padding:7px 8px;border-bottom:1px solid var(--line)}
 .stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .stats>div{flex:1 1 140px;padding:14px 16px;background:var(--paper);border-radius:22px}
 .stats>div:nth-child(1){background:var(--blue);color:#fff}.stats>div:nth-child(1) .lb{color:#eae4d6}
-.stats>div:nth-child(3){background:var(--lime)}.stats>div:nth-child(3) .lb{color:#2c3a00}
+.stats>div:nth-child(3){background:var(--lime)}.stats>div:nth-child(3) .lb{color:#3a2600}
 .list{max-width:560px}
 .li{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
 .li .n{flex:1;min-width:0;font-weight:700}
@@ -79,18 +79,18 @@ footer{text-align:center;font-size:12px;color:#eae4d6;padding:0 0 18px}
 body.locked>*:not(#auth){display:none!important}
 #auth{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;background:var(--blue);overflow:auto}
 #auth[hidden]{display:none}
-#auth .acard{width:min(420px,100%);background:#fff;color:#193129;border-radius:24px;padding:26px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#auth .acard{width:min(420px,100%);background:#fff;color:#0a3d52;border-radius:24px;padding:26px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 #auth .achip{font-weight:800;letter-spacing:.02em}
 #auth h2{margin:0;font-size:20px}
 #auth label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
 #auth label[hidden]{display:none}
-#auth input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:2px solid #193129;border-radius:12px}
+#auth input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:2px solid #0a3d52;border-radius:12px}
 #auth form{display:flex;flex-direction:column;gap:10px}
 #auth form #auBtn{margin-top:4px}
 #auth #auForgot{padding:0;margin-top:-2px}
 #authMsg{font-size:13px;color:#b3261e;line-height:1.4}
 #authMsg:empty{display:none}
-#authMsg.ok{color:#1b6b3a}
+#authMsg.ok{color:#0a3d52}
 #auth .btn{width:100%;box-sizing:border-box;min-height:50px;padding:13px 20px;font-size:16px;border-radius:14px;line-height:1.2}
 #auth .btn.pri{font-size:17px;font-weight:800}
 #auth .btn#auSwitch,#auth .btn#auOut{min-height:46px;margin-top:-2px}
@@ -282,7 +282,7 @@ body.ui-open{overflow:hidden}
 :root{--dot-warn:#ffd166;--dot-bad:#ff7a6b}
 #save[data-st=offline]::before,#save[data-st=local]::before{background:var(--dot-warn)}
 #save[data-st=error]::before,#save[data-st=noaccess]::before{background:var(--dot-bad)}
-#save[data-st=view]::before{background:#8fb3a2}
+#save[data-st=view]::before{background:#9ab8c6}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
 
@@ -369,8 +369,8 @@ nav button.rpt{background:#fff;border-color:#fff;color:var(--blue);font-weight:8
    (appended last so it wins over the earlier rules; app logic untouched)
    ===================================================================== */
 :root{
- --blue:#0d0d0d;--lime:#f6c744;--bg:#ececec;--paper:#f4f4f4;--ink:#0d0d0d;--olive:#0f7f70;--teal:#35c4ad;
- --tan:#e2e2e2;--line:#d6d6d6;--mut:#5c5c5c;--good:#0f7f70;--sheet:#ececec;--rule:#cdcdcd;
+ --blue:#0d0d0d;--lime:#f8a705;--bg:#ececec;--paper:#f4f4f4;--ink:#0d0d0d;--olive:#0a3d52;--teal:#4aa3c4;
+ --tan:#e2e2e2;--line:#d6d6d6;--mut:#5c5c5c;--good:#0a3d52;--sheet:#ececec;--rule:#cdcdcd;
  --ast:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d0d' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M2 12h20M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E");
  --spk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230d0d0d'%3E%3Cpath d='M12 1c.6 5.6 5.4 10.4 11 11-5.6.6-10.4 5.4-11 11-.6-5.6-5.4-10.4-11-11 5.6-.6 10.4-5.4 11-11z'/%3E%3C/svg%3E");
 }
@@ -497,10 +497,10 @@ section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .cf-plus[aria-expanded=true]{background:#0d0d0d;color:#fff}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .dh{color:#a8a8a8}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .dh:hover,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .dh:focus-visible{background:#2a2a2a;color:#fff}
-section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .hi{color:#35c4ad}
-section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .md{color:#f6c744}
+section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .hi{color:#4aa3c4}
+section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .md{color:#f8a705}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .lo{color:#ff7a6b}
-section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .bar i{background:#35c4ad}
+section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .bar i{background:#4aa3c4}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) svg text{fill:#ececec}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .set-d>summary:focus-visible,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .qt:focus-visible,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) a:focus-visible,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) button:focus-visible{outline-color:#fff}
 @media(max-width:700px){section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .wrap table th:first-child,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .wrap table td:first-child{background:#0d0d0d;box-shadow:1px 0 0 #2e2e2e}
@@ -511,8 +511,8 @@ section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d
    monospace type, pixel headline. Supersedes the earlier look (black list panels kept).
    ===================================================================== */
 :root{
- --lime:#a9c7b6;--orange:#2c5a47;--paper:#f2f1f0;--sheet:#e8e6e5;--chip:#dcdcdc;--line:#d2d0cf;--mut:#6b6b6b;--rule:#d9d7d6;
- --olive:#0f7f70;--mono:"Archivo","Noto Sans Arabic",Tahoma,sans-serif;--pix:"Archivo Black","Noto Sans Arabic",Impact,sans-serif;
+ --lime:#a9cfdd;--orange:#0a3d52;--paper:#f2f1f0;--sheet:#e8e6e5;--chip:#dcdcdc;--line:#d2d0cf;--mut:#6b6b6b;--rule:#d9d7d6;
+ --olive:#0a3d52;--mono:"Archivo","Noto Sans Arabic",Tahoma,sans-serif;--pix:"Archivo Black","Noto Sans Arabic",Impact,sans-serif;
 }
 ::selection{background:var(--orange);color:#fff}
 body{background:#e3e3e3;background-image:none;font:500 15px/1.45 var(--mono);padding:clamp(8px,2.4vw,30px)}
@@ -520,8 +520,8 @@ body{background:#e3e3e3;background-image:none;font:500 15px/1.45 var(--mono);pad
 /* frame + glow */
 .sheet{max-width:1180px;background:var(--sheet);border:6px solid #fff;border-radius:clamp(26px,3.6vw,38px);box-shadow:0 40px 80px -24px rgba(0,0,0,.22)}
 .orn{border:0;border-radius:0;aspect-ratio:auto;filter:blur(22px)}
-.orn-a{width:130%;height:46%;top:26%;inset-inline-start:-10%;inset-inline-end:auto;transform:rotate(-32deg);background:linear-gradient(90deg,rgba(90,150,120,0) 0,rgba(90,150,120,.7) 38%,rgba(44,90,71,.85) 66%,rgba(44,90,71,0) 100%);opacity:.9}
-.orn-b{width:60%;height:40%;top:auto;bottom:-10%;inset-inline-start:-12%;border-radius:50%;background:radial-gradient(closest-side,rgba(130,180,155,.6),rgba(130,180,155,0))}
+.orn-a{width:130%;height:46%;top:26%;inset-inline-start:-10%;inset-inline-end:auto;transform:rotate(-32deg);background:linear-gradient(90deg,rgba(60,130,165,0) 0,rgba(60,130,165,.7) 38%,rgba(10,61,82,.85) 66%,rgba(10,61,82,0) 100%);opacity:.9}
+.orn-b{width:60%;height:40%;top:auto;bottom:-10%;inset-inline-start:-12%;border-radius:50%;background:radial-gradient(closest-side,rgba(110,170,200,.6),rgba(110,170,200,0))}
 html[dir=rtl] .orn-a{transform:rotate(32deg)}
 
 /* header: white band of chips */
@@ -568,13 +568,13 @@ th{font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;borde
 .big{font-size:clamp(28px,3.6vw,40px)}
 .stats>div{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);border-radius:22px}
 .stats>div:nth-child(1){background:#111;color:#fff;border-color:#111}.stats>div:nth-child(1) .lb{color:#bdbdbd}
-.stats>div:nth-child(3){background:linear-gradient(135deg,#3f7a62,#2c5a47);border-color:transparent;color:#fff}.stats>div:nth-child(3) .lb{color:#d4e6dc}
+.stats>div:nth-child(3){background:linear-gradient(135deg,#1b6f92,#0a3d52);border-color:transparent;color:#fff}.stats>div:nth-child(3) .lb{color:#d3e6ee}
 .onb{border-inline-start:1px solid rgba(255,255,255,.9)}
 .lb{letter-spacing:.03em}
 
 /* controls */
 input,select,textarea{border:1px solid #cdcbca;border-radius:14px;background:#fff;font-family:var(--mono)}
-input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:#111;box-shadow:0 0 0 3px rgba(44,90,71,.35)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:#111;box-shadow:0 0 0 3px rgba(10,61,82,.35)}
 .btn{border:1.5px solid #111;border-radius:14px;background:transparent;padding:8px 16px;font:600 12px var(--mono);letter-spacing:.04em}
 .btn:hover{box-shadow:none;background:rgba(255,255,255,.7)}
 .btn.pri{background:#111;border:1.5px solid #111;color:#fff}
@@ -587,13 +587,13 @@ a.nm{font-weight:700}
 /* black list panels: keep, with orange hover */
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]){background:#111;border-color:#111;-webkit-backdrop-filter:none;backdrop-filter:none}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .btn:not(.pri):not([onclick^="del("]):not([onclick^="rmDemo"]):not([onclick*="wipe"]):not([onclick^="clrConflict"]){border-color:#8a8a8a}
-section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) a.nm:hover{color:#9bd0b3}
-section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .btn.pri{background:#cfe3d6;color:#111;border-color:#cfe3d6}
+section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) a.nm:hover{color:#8ec9e0}
+section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .btn.pri{background:#cde3ec;color:#111;border-color:#cde3ec}
 
 /* footer + sign-in */
 footer{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:22px 16px 26px}
 footer::before,footer::after{content:none}
-#auth{background-color:#e3e3e3;background-image:radial-gradient(60% 50% at 80% 70%,rgba(44,90,71,.5),transparent 70%),radial-gradient(40% 35% at 10% 90%,rgba(130,180,155,.5),transparent 70%)}
+#auth{background-color:#e3e3e3;background-image:radial-gradient(60% 50% at 80% 70%,rgba(10,61,82,.5),transparent 70%),radial-gradient(40% 35% at 10% 90%,rgba(110,170,200,.5),transparent 70%)}
 #auth .acard{background:#fff;border-radius:30px;box-shadow:0 30px 60px -20px rgba(0,0,0,.25)}
 #auth .achip::before{filter:none}
 #auth input{border:1px solid #cdcbca}
@@ -613,8 +613,8 @@ footer::before,footer::after{content:none}
 }
 
 /* olive tones inside the black list panels */
-section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) :is(.hi){color:#9bd0b3}
-section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .bar i{background:#8fb59f}
+section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) :is(.hi){color:#8ec9e0}
+section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .bar i{background:#7fb7cf}
 
 nav button{padding:0 12px;font-size:10.5px;letter-spacing:.04em}
 
@@ -626,26 +626,26 @@ section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) h2{color:#111}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .lb,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .mut{color:#6b6b6b}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) a.nm{color:#111;text-decoration-color:transparent}
-section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) a.nm:hover,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) a.nm:focus-visible{color:#2c5a47;text-decoration-color:#2c5a47}
+section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) a.nm:hover,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) a.nm:focus-visible{color:#0a3d52;text-decoration-color:#0a3d52}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) th{color:#6b6b6b;border-bottom-color:#111}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) td{border-bottom-color:#e2e0df;color:#111}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .li{border-bottom-color:#e2e0df}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .qt{color:#111}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .qt .lb{color:#6b6b6b}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) input,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) select,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) textarea{background:#fff;border-color:#cdcbca;color:#111}
-section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) input:focus-visible,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) select:focus-visible,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) textarea:focus-visible{border-color:#111;box-shadow:0 0 0 3px rgba(44,90,71,.35)}
+section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) input:focus-visible,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) select:focus-visible,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) textarea:focus-visible{border-color:#111;box-shadow:0 0 0 3px rgba(10,61,82,.35)}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) input::placeholder{color:#8a8a8a}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .btn:not(.pri):not([onclick^="del("]):not([onclick^="rmDemo"]):not([onclick*="wipe"]):not([onclick^="clrConflict"]){color:#111;border-color:#111}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .btn.pri,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .cf-plus{background:#111;color:#fff;border-color:#111}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .cf-plus[aria-expanded=true]{background:#fff;color:#111}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .dh{color:#6b6b6b}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .dh:hover,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .dh:focus-visible{background:#e2e0df;color:#111}
-section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .hi{color:#0f7f70}
+section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .hi{color:#0a3d52}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .md{color:#8a5a00}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .lo{color:#b42318}
-section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .bar i{background:#2c5a47}
+section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .bar i{background:#0a3d52}
 section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) svg text{fill:#111}
-section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .set-d>summary:focus-visible,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .qt:focus-visible,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) a:focus-visible,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) button:focus-visible{outline-color:#2c5a47}
+section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .set-d>summary:focus-visible,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .qt:focus-visible,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) a:focus-visible,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) button:focus-visible{outline-color:#0a3d52}
 @media(max-width:700px){section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .wrap table th:first-child,section:has(a.nm,.wrap table,.list,.qt,details[data-k^="lv_"],details[data-k^="d_"]) .wrap table td:first-child{background:#fff;box-shadow:1px 0 0 #e2e0df}
 }
 
@@ -682,7 +682,7 @@ main .row>.lb{color:#444}
 .tlsum b{font-size:17px}.tlsum.off{opacity:.55}
 .tlm{font:700 11px var(--mono);letter-spacing:.08em;color:var(--mut);margin:12px 0 4px}
 .tle{display:flex;gap:10px;align-items:baseline;padding:6px 0 6px 8px;border-bottom:1px solid rgba(0,0,0,.08);flex-wrap:wrap;border-inline-start:3px solid transparent}
-.tle.pos{border-inline-start-color:#2c5a47}.tle.neg{border-inline-start-color:#b42318}
+.tle.pos{border-inline-start-color:#0a3d52}.tle.neg{border-inline-start-color:#b42318}
 .tlk{border-bottom:3px solid;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.04em}
 .rec,.plan{border:1.5px solid #111;border-radius:18px;padding:14px;margin:10px 0;background:rgba(255,255,255,.8);color:#111}
 .rec.High{border-color:#b42318}
@@ -691,18 +691,32 @@ main .row>.lb{color:#444}
 .plact{list-style:none;padding:0;margin:8px 0}
 .plact label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;margin:4px 0}
 .plact input{margin-top:3px}
-.rtg{margin:8px 0;padding:8px 12px;border-radius:12px;background:rgba(44,90,71,.14)}
+.rtg{margin:8px 0;padding:8px 12px;border-radius:12px;background:rgba(10,61,82,.14)}
 .pbar{height:10px;border-radius:99px;background:rgba(0,0,0,.14);overflow:hidden;margin:8px 0}
-.pbar i{display:block;height:100%;background:#2c5a47;border-radius:99px}
-.plan.met{border-color:#0f7f70}.plan.overdue{border-color:#b42318}.plan.overdue .pbar i{background:#b42318}
+.pbar i{display:block;height:100%;background:#0a3d52;border-radius:99px}
+.plan.met{border-color:#0a3d52}.plan.overdue{border-color:#b42318}.plan.overdue .pbar i{background:#b42318}
 
 #app.enter svg.tlsvg *{animation:none!important;transform:none!important}
 svg.tlsvg path[fill=none]{fill:none}
+
+/* ---- round 2: delete button without outline, Report chip colour ---- */
+section.dz,.dz{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.cf-plus.del,.cf-plus.del[aria-expanded=true]{border:0!important;background:var(--bad)!important;color:#fff!important;width:auto;min-width:48px;height:48px;padding:0 16px;border-radius:999px;gap:8px;font:700 13px/1.2 var(--mono);transform:none;max-width:100%}
+.cf-plus.del.sure{background:#8f1d14!important}
+.cf-plus.del span{text-align:center}
+.ico-del,.dall .ico-del{border:0!important;background:var(--bad)!important;color:#fff!important}
+.ico-del.sure,.dall .ico-del.sure{background:#8f1d14!important}
+nav button.rpt,nav button.rpt:hover{background:#f8a705!important;color:#111!important}
+nav button.rpt[aria-current=true]{background:#f8a705!important;color:#111!important;box-shadow:inset 0 0 0 2px #111}
+.cf-plus.del svg{flex:none;width:22px;height:22px}
+
+/* the two-step prompt must stay visible while the page is locked for sign-in */
+body.locked>#mfaRoot{display:flex!important}
 </style><script>
 window.addEventListener('error',function(e){var b=document.getElementById('app');if(b&&!b.getAttribute('data-ok')){b.innerHTML='<section style="padding:16px"><b>The page hit an error:</b><br>'+String(e.message).replace(/</g,'&lt;')+' (line '+e.lineno+')<br><br>Please send this message to the developer.</section>'}});
 try{new Function('a','return a??1;')}catch(e){document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('app');if(b)b.innerHTML='<section style="padding:16px">This browser is too old for the app. Please update iOS / Safari, or open the link in Chrome.</section>'})}
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer onerror="window.XLSX_LEGACY=1;var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';document.head.appendChild(s)"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
 </head><body>
 <div id="auth" hidden><div class="acard">
@@ -717,6 +731,7 @@ try{new Function('a','return a??1;')}catch(e){document.addEventListener('DOMCont
 <label id="auPass2L" hidden><span id="auPass2T"></span><input id="auPass2" type="password" data-enter="1" autocomplete="new-password"></label>
 <button type="button" class="lnk" id="auForgot" onclick="setAuthMode('reset')"></button>
 <div id="authMsg" role="alert"></div>
+<div id="auCap" hidden style="margin:8px 0"></div>
 <button class="btn pri" id="auBtn" type="submit"></button>
 </form>
 <button class="btn" id="auSwitch" type="button" onclick="authSwitch()"></button>
@@ -736,13 +751,14 @@ try{new Function('a','return a??1;')}catch(e){document.addEventListener('DOMCont
 const SUPABASE_URL='https://otmqevveuqbmnjqioeew.supabase.co';        // e.g. https://abcdxyz.supabase.co
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im90bXFldnZldXFibW5qcWlvZWV3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1NDA4NzYsImV4cCI6MjEwODExNjg3Nn0.Z77gjH24zAyHy94kmvc-Oka6J__YsCk-Kr2F1ErAd0s';   // the "anon public" key (safe to keep in the page: access is protected by RLS)
 // While these two are not filled in, the app works exactly as before (local only, no accounts).
+const CAPTCHA_SITEKEY='';   // Cloudflare Turnstile SITE key. Fill it ONLY after turning CAPTCHA on in Supabase (Authentication > Attack Protection)
 const STANDALONE=/PASTE_|^\s*$/.test(SUPABASE_URL+SUPABASE_KEY);
 const KEY='wt_v1';
 const DEF={reports:[],exams:[],students:[],sessions:[],att:{},assess:[],events:[],audit:[],skills:[],skillAssess:[],plans:[],skillNotes:{},behavior:{},behHist:{},bonusLog:[],recPlans:[],setCustom:{},alertSt:{},classes:[],curClass:null,cur:null,
  set:{hi:80,mid:60,drop:15,low:50,minN:3,bonus:1,pen:-1,absN:2,lang:'en',liveCols:'auto',autoXls:true,behMax:10,
-  wQuiz:50,wExam:50,attLow:75,behHi:80,behMid:60,partTarget:3,partHi:70,partMid:40,skillLow:5,recDays:28}};
+  attLow:75,behHi:80,behMid:60,partTarget:3,partHi:70,partMid:40,skillLow:5,recDays:28}};
 let D,saveOK=true,rbT=null;
-try{D=Object.assign({},JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem(KEY)||'{}'));D.set=Object.assign({},DEF.set,D.set)}catch(e){D=JSON.parse(JSON.stringify(DEF));saveOK=false}
+try{D=Object.assign({},JSON.parse(JSON.stringify(DEF)),stripProto(JSON.parse(localStorage.getItem(KEY)||'{}')));D.set=Object.assign({},DEF.set,D.set)}catch(e){D=JSON.parse(JSON.stringify(DEF));saveOK=false}
 let FH=null,fhTimer=null;
 let RO=false,VIEW=null,ME={id:null,email:null,role:null,name:null};
 let SY={on:false,st:'local',dev:Math.random().toString(36).slice(2),chunks:null,ts:0,timer:null,busy:false,dirty:false,first:0,col:null,uid:null,conflict:null,unsub:null};
@@ -750,7 +766,7 @@ let undoStack=[],lastSnap=null,lastPush=0;
 function save(){_evM=null;const j=JSON.stringify(D);if(RO){roGuard(j);return}if(lastSnap!==null&&j!==lastSnap){if(Date.now()-lastPush>800){undoStack.push(lastSnap);lastPush=Date.now();if(undoStack.length>30)undoStack.shift();let tot=undoStack.reduce((a,x)=>a+x.length,0);while(tot>12e6&&undoStack.length>1)tot-=undoStack.shift().length}}lastSnap=j;try{localStorage.setItem(KEY,j);saveOK=true}catch(e){saveOK=false}
  const s=document.getElementById('save');stTxt();s.style.color=saveOK?'':'#b3261e';clearTimeout(rbT);rbT=setTimeout(()=>{try{renderBar()}catch(e){}},250);const u=document.getElementById('undoAll');if(u)u.disabled=!undoStack.length;syncSoon();fhSoon();idbSoon()}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const dt=d=>d?'\u2066'+d+'\u2069':'';// keep YYYY-MM-DD in order even next to Arabic text (RTL page)
+const dt=d=>d?'\u2066'+esc(d)+'\u2069':'';// keep YYYY-MM-DD in order even next to Arabic text (RTL page)
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // ids placed inside inline handlers / attributes: keep only safe characters, so data written by one account can never inject script into another (e.g. an admin viewing a trainer)
 const jsid=s=>String(s??'').replace(/[^\w.:|-]/g,'');
@@ -847,7 +863,7 @@ const today=()=>locDay(new Date());
 const act=()=>D.students.filter(s=>s.status==='Active'&&s.cls===D.curClass).sort((a,b)=>stuCmp(a,b));
 // ===================================================================
 //  SCORING CORE — four independent categories, each computed from its own data only
-//   Academic      : quiz + exam scores only            -> acadScore(id)
+//   Academic      : quiz scores and exam scores, each on its own -> quizAvg(id) / examAvg(id)
 //   Behavior      : D.behavior (+ dated history)        -> behRaw(id) / behPct(id)
 //   Participation : in-class events (D.events)          -> partPct(id)
 //   Bonus         : D.bonusLog (recognition only)       -> bonusTot(id)   (never added to anything else)
@@ -872,13 +888,13 @@ const sessScore=(sid,stid)=>{const o=sessEv(sid,stid);return o?Math.round(o.net*
 // ---- academic: quizzes + exams ----
 function results(stid){return D.assess.filter(a=>a.max>0).slice().sort(byDate).map(a=>{const v=a.scores[stid];return v==null||v===''||!isFinite(+v)?null:{date:a.date,p:100*v/a.max,t:a.title,v:+v,max:a.max,k:'quiz',id:a.id}}).filter(Boolean)}
 function exResults(stid){const s=D.students.find(x=>x.id===stid);return(D.exams||[]).filter(a=>a.max>0&&(!s||a.cls===s.cls)).slice().sort(byDate).map(a=>{const p=exPct(a,stid);return p==null?null:{date:a.date,p,t:a.title,v:+a.scores[stid],max:a.max,k:'exam',id:a.id}}).filter(Boolean)}
-const acadItems=id=>results(id).concat(exResults(id)).sort(byDate);
-const quizAvg=id=>avg(results(id)),examAvg=id=>avg(exResults(id));
-function acadScore(id){const q=quizAvg(id),e=examAvg(id);if(q==null&&e==null)return null;if(e==null)return q;if(q==null)return e;
- let wq=+D.set.wQuiz,we=+D.set.wExam;if(!(wq>=0)||!(we>=0)||wq+we===0){wq=1;we=1}return(q*wq+e*we)/(wq+we)}
-const qGrade=acadScore;
-function qGradeTxt(id){const p=acadScore(id);return p==null?'—':p.toFixed(1)+'%'}
-function rankQuiz(rows){let rk=0,last;return byQuiz(rows).map((r,i)=>{const p=acadScore(r.s.id),k=p!=null?Math.round(p*10)/10:null;if(k!==last)rk=i+1;last=k;return{r,rk:k==null?'—':rk}})}
+// Academic = quizzes and exams, always kept apart: they are never added together
+const kindItems=(id,k)=>k==='exam'?exResults(id):results(id);
+const kindAvg=(id,k)=>avg(kindItems(id,k));
+const quizAvg=id=>kindAvg(id,'quiz'),examAvg=id=>kindAvg(id,'exam');
+const KIND=k=>k==='exam'?L('exams','الامتحانات'):L('quizzes','الكويزات');
+const trendK=(id,k)=>trendOf(kindItems(id,k));
+function rankBy(rows,k){let rk=0,last;return byKind(rows,k).map((r,i)=>{const p=kindAvg(r.s.id,k),v=p!=null?Math.round(p*10)/10:null;if(v!==last)rk=i+1;last=v;return{r,rk:v==null?'—':rk}})}
 // ---- behavior (independent of bonus) ----
 const behRaw=id=>nv((D.behavior||{})[id]);
 const behTotal=behRaw;
@@ -910,7 +926,6 @@ function partRows(sc){return act().map(s=>{let P=partSessions(s.id);if(sc&&sc!==
 function trendOf(r,minN){const n=r.length;if(n<(minN||D.set.minN||3))return{c:'Insufficient Data',n};
  const k=Math.min(3,Math.max(1,Math.floor(n/2))),rec=avg(r.slice(-k)),old=avg(r.slice(-(k+3),-k)),d=rec-old;
  return{c:d>=5?'Improving':d<=-5?'Declining':'Stable',d,rec,old,n}}
-const trend=id=>trendOf(acadItems(id));
 // ---- attendance (Excused sessions are not counted for or against) ----
 function attRecs(id){return D.sessions.slice().sort(byDate).map(x=>{const v=(D.att[x.id]||{})[id];return v&&v!=='Excused'?{sid:x.id,date:x.date,st:v==='Absent'?'Absent':'Present',topic:x.topic}:null}).filter(Boolean)}
 function attStats(id){let p=0,ab=0,run=0;const R=attRecs(id);R.forEach(r=>{if(r.st==='Absent'){ab++;run++}else{run=0;p++}});const tot=R.length;return{pct:tot?100*p/tot:null,ab,cons:run,tot}}
@@ -921,13 +936,14 @@ function alerts(only){const out=[],S=only?D.students.filter(s=>s.id===only):act(
   const a=attStats(s.id);
   if(a.cons>=D.set.absN)out.push({s,key:'abs',sev:'High',k:'neg',sg:'abs'+a.cons,m:A(`${a.cons} consecutive scheduled sessions missed.`,`غاب ${a.cons} حصص متتالية.`),act:A('Contact the student about attendance.','تواصل مع الطالب بخصوص الغياب.')});
   else if(a.tot>=4&&a.pct<D.set.attLow)out.push({s,key:'att',sev:'Medium',k:'',sg:'att'+Math.floor(a.pct/5),m:A(`Low attendance: ${a.pct.toFixed(0)}% over ${a.tot} recorded sessions (alert below ${D.set.attLow}%).`,`حضور منخفض: ${a.pct.toFixed(0)}% خلال ${a.tot} حصص مسجلة (التنبيه تحت ${D.set.attLow}%).`),act:A('Find out what is stopping the student from attending.','اعرف السبب اللي بيمنع الطالب من الحضور.')});
-  const it=acadItems(s.id);
-  if(it.length>=2){const last=it[it.length-1],base=avg(it.slice(0,-1).slice(-3));
-   if(base-last.p>=D.set.drop)out.push({s,key:'drop',sev:'High',k:'neg',sg:'drop'+last.k+last.id,m:A(`Sudden drop: baseline ${base.toFixed(0)}% → ${last.p.toFixed(0)}% on "${last.t}" (−${(base-last.p).toFixed(0)} pts, rule ≥${D.set.drop}).`,`هبوط مفاجئ: المستوى السابق ${base.toFixed(0)}% ← ${last.p.toFixed(0)}% في "${last.t}" (−${(base-last.p).toFixed(0)} نقطة، الحد ≥${D.set.drop}).`),act:A('Review it with the student; consider an improvement plan.','راجع التقييم مع الطالب وفكر في خطة تحسين.')})}
-  if(it.length>=D.set.minN){const m=acadScore(s.id);if(m<D.set.low)out.push({s,key:'low',sev:'Medium',k:'',sg:'low'+Math.floor(m/5),m:A(`Persistent low academic performance: ${m.toFixed(0)}% over ${it.length} quizzes/exams (threshold ${D.set.low}%).`,`أداء أكاديمي منخفض باستمرار: ${m.toFixed(0)}% في ${it.length} كويز/امتحان (الحد ${D.set.low}%).`),act:A('Offer targeted practice or revision.','وفّر تدريب أو مراجعة موجّهة.')})}
-  const tr=trend(s.id);
-  if(tr.c==='Declining')out.push({s,key:'decl',sev:'Medium',k:'',sg:'decl'+Math.round(tr.d/5),m:A(`Declining academic trend: ${tr.old.toFixed(0)}% → ${tr.rec.toFixed(0)}% (${tr.d.toFixed(1)} pts, ${tr.n} quizzes/exams).`,`اتجاه أكاديمي هابط: ${tr.old.toFixed(0)}% ← ${tr.rec.toFixed(0)}% (${tr.d.toFixed(1)} نقطة، ${tr.n} كويز/امتحان).`),act:A('Monitor and discuss.','تابع وناقش مع الطالب.')});
-  if(tr.c==='Improving')out.push({s,key:'impr',sev:'Positive',k:'pos',sg:'impr'+Math.round(tr.d/5),m:A(`Improving: ${tr.old.toFixed(0)}% → ${tr.rec.toFixed(0)}% (+${tr.d.toFixed(1)} pts).`,`تحسّن: ${tr.old.toFixed(0)}% ← ${tr.rec.toFixed(0)}% (+${tr.d.toFixed(1)} نقطة).`),act:A('Acknowledge the progress.','قدّر التحسن.')});
+  ['quiz','exam'].forEach(k=>{const it=kindItems(s.id,k),x=k==='exam'?'x':'',kE=k==='exam'?'exams':'quizzes',kA=k==='exam'?'الامتحانات':'الكويزات',e1=k==='exam'?'exam':'quiz';
+   if(it.length>=2){const last=it[it.length-1],base=avg(it.slice(0,-1).slice(-3));
+    if(base-last.p>=D.set.drop)out.push({s,key:x+'drop',sev:'High',k:'neg',sg:x+'drop'+last.id,m:A(`Sudden drop in ${kE}: baseline ${base.toFixed(0)}% → ${last.p.toFixed(0)}% on "${last.t}" (−${(base-last.p).toFixed(0)} pts, rule ≥${D.set.drop}).`,`هبوط مفاجئ في ${kA}: المستوى السابق ${base.toFixed(0)}% ← ${last.p.toFixed(0)}% في "${last.t}" (−${(base-last.p).toFixed(0)} نقطة، الحد ≥${D.set.drop}).`),act:A('Review it with the student; consider an improvement plan.','راجع التقييم مع الطالب وفكر في خطة تحسين.')})}
+   if(it.length>=D.set.minN){const m=avg(it);if(m<D.set.low)out.push({s,key:x+'low',sev:'Medium',k:'',sg:x+'low'+Math.floor(m/5),m:A(`Persistent low ${e1} performance: ${m.toFixed(0)}% over ${it.length} ${kE} (threshold ${D.set.low}%).`,`أداء منخفض باستمرار في ${kA}: ${m.toFixed(0)}% في ${it.length} (الحد ${D.set.low}%).`),act:A('Offer targeted practice or revision.','وفّر تدريب أو مراجعة موجّهة.')})}
+   const tr=trendK(s.id,k);
+   if(tr.c==='Declining')out.push({s,key:x+'decl',sev:'Medium',k:'',sg:x+'decl'+Math.round(tr.d/5),m:A(`Declining ${e1} trend: ${tr.old.toFixed(0)}% → ${tr.rec.toFixed(0)}% (${tr.d.toFixed(1)} pts, ${tr.n} ${kE}).`,`اتجاه هابط في ${kA}: ${tr.old.toFixed(0)}% ← ${tr.rec.toFixed(0)}% (${tr.d.toFixed(1)} نقطة، ${tr.n}).`),act:A('Monitor and discuss.','تابع وناقش مع الطالب.')});
+   if(tr.c==='Improving')out.push({s,key:x+'impr',sev:'Positive',k:'pos',sg:x+'impr'+Math.round(tr.d/5),m:A(`Improving in ${kE}: ${tr.old.toFixed(0)}% → ${tr.rec.toFixed(0)}% (+${tr.d.toFixed(1)} pts).`,`تحسّن في ${kA}: ${tr.old.toFixed(0)}% ← ${tr.rec.toFixed(0)}% (+${tr.d.toFixed(1)} نقطة).`),act:A('Acknowledge the progress.','قدّر التحسن.')});
+  });
   const bp=behPct(s.id);
   if(bp!=null&&bp<D.set.behMid)out.push({s,key:'beh',sev:'Medium',k:'',sg:'beh'+Math.floor(bp/5),m:A(`Low behavior score: ${fmt(behRaw(s.id))}/${+D.set.behMax||10} (${bp.toFixed(0)}%, alert below ${D.set.behMid}%).`,`درجة السلوك منخفضة: ${fmt(behRaw(s.id))}/${+D.set.behMax||10} (${bp.toFixed(0)}%، التنبيه تحت ${D.set.behMid}%).`),act:A('Talk privately and agree on clear expectations.','تحدث معه على انفراد واتفقوا على توقعات واضحة.')});
   const P=partSessions(s.id);
@@ -939,11 +955,9 @@ function alerts(only){const out=[],S=only?D.students.filter(s=>s.id===only):act(
 //  RULES (settings): factory values  <  admin defaults (school / national)  <  trainer's own choices
 // ===================================================================
 const RULEGROUPS=[
- {id:'acad',en:'ACADEMIC PERFORMANCE (quizzes + exams only)',ar:'الأداء الأكاديمي (الكويزات والامتحانات فقط)',r:[
+ {id:'acad',en:'ACADEMIC PERFORMANCE (quizzes and exams, scored separately)',ar:'الأداء الأكاديمي (الكويزات والامتحانات منفصلين)',r:[
   ['hi','High level from (%)','مستوى مرتفع من (%)','80 and above','80 فأكثر',1,100,1],
   ['mid','Medium level from (%)','مستوى متوسط من (%)','also the pass mark','وهو درجة النجاح أيضاً',1,100,1],
-  ['wQuiz','Weight of quizzes','وزن الكويزات','share of the academic score','نسبته من الدرجة الأكاديمية',0,100,1],
-  ['wExam','Weight of exams','وزن الامتحانات','share of the academic score','نسبته من الدرجة الأكاديمية',0,100,1],
   ['drop','Sudden-drop (points)','هبوط مفاجئ (نقاط)','latest vs previous 3','آخر تقييم مقابل آخر 3',1,100,1],
   ['low','Persistent-low (%)','أداء منخفض مستمر (%)','average below this','المتوسط أقل من',1,100,1],
   ['minN','Minimum assessments','أقل عدد تقييمات','for trends and alerts','للاتجاه والتنبيهات',2,20,1]]},
@@ -974,7 +988,6 @@ function ruleErr(set){
  if(set.mid>=set.hi)return L('"Medium level" must be lower than "High level".','"المستوى المتوسط" لازم يكون أقل من "المستوى المرتفع".');
  if(set.behMid>=set.behHi)return L('Behavior: medium must be lower than high.','السلوك: المتوسط لازم يكون أقل من المرتفع.');
  if(set.partMid>=set.partHi)return L('Participation: medium must be lower than high.','المشاركة: المتوسط لازم يكون أقل من المرتفع.');
- if(!(set.wQuiz+set.wExam>0))return L('Quiz and exam weights cannot both be zero.','وزن الكويزات والامتحانات مينفعش يبقوا صفر الاتنين.');
  return''}
 function applyDefaults(){try{if(RO||!D||!D.set)return false}catch(e){return false}
  D.setCustom=D.setCustom||{};let ch=false;
@@ -988,7 +1001,7 @@ function resetRule(k){D.setCustom=D.setCustom||{};delete D.setCustom[k];D.set[k]
 function resetAllRules(){D.setCustom={};applyDefaults();save();toast(L('All rules are back to the defaults','كل القواعد رجعت للافتراضي'));go(true)}
 function ruleRow(r,mode){const[k,en,ar,hen,har,mn,mx,st]=r,cust=mode==='trainer'&&!!(D.setCustom||{})[k],val=mode==='default'?(window.dfEdit?dfEdit[k]:dfl(k)):D.set[k];
  const badge=mode==='trainer'?(cust?`<span class="tg md">${L('Customized','معدّل')}</span><a class="nm" role="button" tabindex="0" onclick="resetRule('${k}')" onkeydown="if(event.key==='Enter')resetRule('${k}')">${L('Reset','رجوع')} (${dfl(k)})</a>`:`<span class="tg">${L('Default','افتراضي')}</span>`):'';
- return `<label class="row rule"><span style="width:250px">${L(en,ar)}</span><input type="number" inputmode="decimal" min="${mn}" max="${mx}" step="${st}" value="${val}" aria-label="${esc(L(en,ar))}" onchange="${mode==='default'?'setDefaultRule':'setRule'}('${k}',this)"><span class="lb">${L(hen,har)}</span>${badge}</label>`}
+ return `<label class="row rule"><span style="width:250px">${L(en,ar)}</span><input type="number" inputmode="decimal" min="${mn}" max="${mx}" step="${st}" value="${esc(val)}" aria-label="${esc(L(en,ar))}" onchange="${mode==='default'?'setDefaultRule':'setRule'}('${k}',this)"><span class="lb">${L(hen,har)}</span>${badge}</label>`}
 function rulesSection(){const n=RULEKEYS.filter(k=>(D.setCustom||{})[k]).length;
  return `<section><div class="row"><h2 style="margin:0;flex:1">${L('RULES','القواعد')} <span class="lb">${L('every category has its own rules','لكل فئة قواعدها الخاصة')}</span></h2>${n?`<button class="btn" onclick="resetAllRules()">${L('Reset all to defaults','رجّع الكل للافتراضي')} (${n})</button>`:''}</div>
  <p class="lb">${L('Rules marked "Default" follow the defaults set by your admin. Change any rule to use your own value; it stays yours and "Reset" brings the default back.','القواعد المكتوب عليها "افتراضي" بتتبع الإعدادات اللي حددها المسؤول. غيّر أي قاعدة لتستخدم قيمتك، وتفضل خاصة بيك وزر "رجوع" بيرجع الافتراضي.')}</p>
@@ -1034,8 +1047,130 @@ function migrateV3(){D.bonusLog=D.bonusLog||[];D.behHist=D.behHist||{};D.recPlan
  applyDefaults()}
 function purgeStu(id){['behavior','behHist'].forEach(k=>{if(D[k])delete D[k][id]});D.bonusLog=(D.bonusLog||[]).filter(b=>b.stu!==id);D.recPlans=(D.recPlans||[]).filter(p=>p.stu!==id);D.events=D.events.filter(e=>e.stu!==id)}
 
+// ===================================================================
+//  DATA SANITIZER — runs on every load (own data, backups, and an admin viewing a trainer).
+//  A workspace is just JSON that its owner (or anyone with their token) can edit, so nothing in it is trusted:
+//  ids keep a safe alphabet, numbers must be finite numbers, dates must be YYYY-MM-DD, enums are checked, free text is
+//  forced to strings with a length limit. Anything that does not fit is repaired or dropped instead of reaching the screen.
+// ===================================================================
+function stripProto(o,d){d=d||0;if(!o||typeof o!=='object'||d>8)return o;
+ if(Object.prototype.hasOwnProperty.call(o,'__proto__'))delete o['__proto__'];
+ Object.keys(o).forEach(k=>{if(k==='constructor'||k==='prototype'){if(o[k]&&typeof o[k]==='object')delete o[k]}else stripProto(o[k],d+1)});return o}
+function sanitizeData(){
+ const SID=v=>typeof v==='string'&&/^[\w-]{1,64}$/.test(v);
+ const num=(v,lo,hi)=>{const x=typeof v==='number'?v:(typeof v==='string'&&/^\s*-?\d+(\.\d+)?\s*$/.test(v)?parseFloat(v):NaN);return isFinite(x)&&(lo==null||x>=lo)&&(hi==null||x<=hi)?x:null};
+ const str=(v,m)=>typeof v==='string'?v.slice(0,m||300):(typeof v==='number'&&isFinite(v)?String(v):'');
+ const DT=/^\d{4}-\d{2}-\d{2}$/,dte=v=>typeof v==='string'&&DT.test(v)?v:'1970-01-01',dte0=v=>v===''||v==null?'':dte(v);
+ const obj=k=>{if(!D[k]||typeof D[k]!=='object'||Array.isArray(D[k]))D[k]={}};
+ const list=(k,keep)=>{if(!Array.isArray(D[k]))D[k]=[];D[k]=D[k].filter(x=>x&&typeof x==='object'&&!Array.isArray(x)&&keep(x))};
+ const bool=v=>v===true;
+ if(!D.set||typeof D.set!=='object'||Array.isArray(D.set))D.set={};
+ ['att','behavior','behHist','skillNotes','alertSt','setCustom'].forEach(obj);
+ // ---- settings ----
+ Object.keys(D.set).forEach(k=>{const v=D.set[k];
+  if(RULEDEF[k]){const r=RULEDEF[k],x=num(v,r[5],r[6]);D.set[k]=x==null?DEF.set[k]:x}
+  else if(k==='lang')D.set.lang=v==='ar'?'ar':'en';
+  else if(k==='liveCols')D.set.liveCols=['auto','1','2','3'].includes(String(v))?String(v):'auto';
+  else if(typeof v==='number'){if(!isFinite(v))delete D.set[k]}
+  else if(typeof v!=='boolean')delete D.set[k]});
+ RULEKEYS.forEach(k=>{if(D.set[k]===undefined)D.set[k]=DEF.set[k]});
+ if(ruleErr(D.set))RULEKEYS.forEach(k=>D.set[k]=DEF.set[k]);   // an inconsistent set (e.g. medium >= high) falls back to the factory values
+ Object.keys(D.setCustom).forEach(k=>{if(!RULEDEF[k]||D.setCustom[k]!==true)delete D.setCustom[k]});
+ // ---- entities ----
+ list('classes',x=>SID(x.id));D.classes.forEach(x=>{x.name=str(x.name,80)||'Class'});
+ list('students',x=>SID(x.id)&&(x.cls==null||SID(x.cls)));
+ D.students.forEach(x=>{x.name=str(x.name,120);x.status=/^[A-Za-z]{1,20}$/.test(String(x.status))?x.status:'Active';if(x.code!=null)x.code=str(x.code,40);if(x.notes!=null)x.notes=str(x.notes,4000);if(x.cls==null)delete x.cls});
+ list('sessions',x=>SID(x.id)&&(x.cls==null||SID(x.cls)));
+ D.sessions.forEach(x=>{x.date=dte(x.date);x.topic=str(x.topic,160);x.status=x.status==='Active'?'Active':'Ended';if(x.cls==null)delete x.cls});
+ const scoreMap=(a,mx)=>{const o={};if(a.scores&&typeof a.scores==='object'&&!Array.isArray(a.scores))Object.keys(a.scores).forEach(k=>{if(!SID(k))return;const v=a.scores[k];if(v===''||v==null)return;const x=num(v,0,mx*10);if(x!=null)o[k]=x});a.scores=o};
+ list('assess',x=>SID(x.id)&&num(x.max,0.000001)!=null&&(x.cls==null||SID(x.cls)));
+ D.assess.forEach(x=>{x.max=num(x.max);x.title=str(x.title,160);x.date=dte(x.date);scoreMap(x,x.max);if(x.cls==null)delete x.cls});
+ const EXIDS=EXK.map(k=>k[0]);
+ list('exams',x=>SID(x.id)&&num(x.max,0.000001)!=null&&(x.cls==null||SID(x.cls)));
+ D.exams.forEach(x=>{x.max=num(x.max);x.title=str(x.title,160);x.date=dte(x.date);x.kind=EXIDS.includes(x.kind)?x.kind:'other';scoreMap(x,x.max);
+  const ab={};if(x.absent&&typeof x.absent==='object'&&!Array.isArray(x.absent))Object.keys(x.absent).forEach(k=>{if(SID(k)&&x.absent[k]===true)ab[k]=true});x.absent=ab;x.closed=bool(x.closed);if(x.cls==null)delete x.cls});
+ list('skills',x=>SID(x.id)&&(x.cls==null||SID(x.cls)));D.skills.forEach(x=>{x.name=str(x.name,120);if(x.arch!=null)x.arch=bool(x.arch);if(x.cls==null)delete x.cls});
+ list('skillAssess',x=>SID(x.stu)&&SID(x.skill)&&num(x.lvl,1,10)!=null);D.skillAssess.forEach(x=>{x.lvl=num(x.lvl);x.n=num(x.n)??10;x.ts=num(x.ts)??0;x.id=SID(x.id)?x.id:uid()});
+ Object.keys(D.skillNotes).forEach(k=>{if(!/^[\w.:|-]{1,140}$/.test(k))delete D.skillNotes[k];else D.skillNotes[k]=str(D.skillNotes[k],2000)});
+ list('plans',x=>SID(x.id)&&SID(x.stu));D.plans.forEach(x=>{['title','problem','target','note'].forEach(k=>x[k]=str(x[k],1000));x.status=/^[A-Za-z]{1,20}$/.test(String(x.status))?x.status:'Active';x.due=dte0(x.due);x.created=dte0(x.created)});
+ // ---- events and the three non-academic categories ----
+ list('events',x=>SID(x.stu)&&SID(x.sess)&&num(x.pts,-1000,1000)!=null);D.events.forEach(x=>{x.pts=num(x.pts);x.ts=num(x.ts)??0;x.reversed=bool(x.reversed);x.dim=['part','eng','team'].includes(x.dim)?x.dim:'part';x.id=SID(x.id)?x.id:uid()});
+ Object.keys(D.behavior).forEach(k=>{const x=num(D.behavior[k],0,100000);if(!SID(k)||x==null)delete D.behavior[k];else D.behavior[k]=x});
+ Object.keys(D.behHist).forEach(k=>{if(!SID(k)||!Array.isArray(D.behHist[k])){delete D.behHist[k];return}
+  D.behHist[k]=D.behHist[k].filter(h=>h&&typeof h==='object'&&num(h.v,0,100000)!=null).map(h=>({d:dte0(h.d),v:num(h.v)}))});
+ list('bonusLog',x=>SID(x.stu)&&num(x.pts,-100000,100000)!=null);D.bonusLog.forEach(x=>{x.pts=num(x.pts);x.date=dte0(x.date);x.reason=str(x.reason,160);x.ts=num(x.ts)??0;x.id=SID(x.id)?x.id:uid()});
+ // ---- attendance: {session:{student:status}} ----
+ Object.keys(D.att).forEach(sk=>{const m=D.att[sk];if(!SID(sk)||!m||typeof m!=='object'||Array.isArray(m)){delete D.att[sk];return}
+  Object.keys(m).forEach(k=>{if(!SID(k)||!['Present','Absent','Excused','Late'].includes(m[k]))delete m[k]})});
+ // ---- alert states and improvement plans ----
+ Object.keys(D.alertSt).forEach(k=>{const r=D.alertSt[k];if(!/^[\w.:|-]{1,140}$/.test(k)||!r||typeof r!=='object'||!['ack','resolved'].includes(r.st))delete D.alertSt[k];else D.alertSt[k]={st:r.st,sig:str(r.sig,300)}});
+ const METRIC=['att','quiz','exam','beh','part','skill','cov'];
+ list('recPlans',x=>SID(x.id)&&SID(x.stu)&&x.metric&&typeof x.metric==='object'&&METRIC.includes(x.metric.type)&&num(x.baseline)!=null&&num(x.target)!=null);
+ D.recPlans.forEach(x=>{x.key=/^[\w:.-]{1,80}$/.test(String(x.key))?x.key:x.metric.type;x.area=/^[a-z]{1,10}$/.test(String(x.area))?x.area:'acad';x.title=str(x.title,200);x.start=dte(x.start);x.due=dte(x.due);x.closedOn=dte0(x.closedOn);if(!x.closedOn)delete x.closedOn;
+  x.baseline=num(x.baseline);x.target=num(x.target);x.unit=/^(%|\/\d{1,3})$/.test(String(x.unit))?x.unit:'%';x.metric={type:x.metric.type,skill:SID(x.metric.skill)?x.metric.skill:undefined};x.need=str(x.need,200);
+  x.actions=(Array.isArray(x.actions)?x.actions:[]).filter(a=>a&&typeof a==='object').slice(0,12).map(a=>({t:str(a.t,500),done:bool(a.done)}));
+  x.causes=(Array.isArray(x.causes)?x.causes:[]).slice(0,12).map(c=>str(c,500));x.evidence=(Array.isArray(x.evidence)?x.evidence:[]).slice(0,12).map(c=>str(c,500));
+  x.status=x.status==='closed'?'closed':'active';x.outcome=x.outcome==='met'?'met':(x.status==='closed'?'closed':undefined);x.note=str(x.note,1000);x.ts0=num(x.ts0)??0;if(x.finalValue!=null)x.finalValue=num(x.finalValue);else delete x.finalValue});
+ // ---- weekly reports / audit: keep only primitives ----
+ ['reports','audit'].forEach(k=>{D[k].forEach(r=>Object.keys(r).forEach(f=>{const v=r[f];if(v!==null&&typeof v==='object'){if(f==='v'||f==='vals'){/* nested answers: reduce to primitives */const o={};Object.keys(v).forEach(q=>{const w=v[q];o[q]=typeof w==='number'||typeof w==='boolean'?w:str(w,2000)});r[f]=o}else delete r[f]}else if(typeof v==='string')r[f]=v.slice(0,4000)}))});
+ if(!SID(D.curClass))D.curClass=null;if(D.cur!=null&&!SID(D.cur))D.cur=null;
+ D.lastBackup=num(D.lastBackup)??0}
+
+// SheetJS: files are READ only with the patched library (0.20.2 or newer). If it could not load, the older copy is used for
+// writing only, and importing files is switched off (the old versions can be attacked through a crafted file).
+window.addEventListener('DOMContentLoaded',()=>{if(window.XLSX&&!window.XLSX_LEGACY)window.XLSX_SAFE=window.XLSX});
+function xlsxReader(){const R=window.XLSX_SAFE;if(!R||window.XLSX_LEGACY||!R.version)return null;const v=String(R.version).split('.').map(Number),m=[0,20,2];for(let i=0;i<3;i++){if((v[i]||0)>m[i])return R;if((v[i]||0)<m[i])return null}return R}
+const READER_OFF=()=>L('Reading Excel files is switched off until the safe Excel library loads. Check your connection and reload, or save the sheet as CSV.','قراءة ملفات Excel متوقفة لحين تحميل مكتبة Excel الآمنة. اتأكد من النت وأعد فتح الصفحة، أو احفظ الملف CSV.');
+// ===================================================================
+//  TWO-STEP LOGIN (authenticator app, TOTP) — mandatory for admin and ministry accounts.
+//  The database also refuses admin/ministry access to sessions that have not passed it (see 004_require_mfa.sql).
+// ===================================================================
+function mfaPrompt(o){return new Promise(res=>{
+ const root=document.createElement('div');root.className='ui-ov';root.id='mfaRoot';root.style.zIndex=300;
+ const dlg=document.createElement('div');dlg.className='ui-dlg';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.tabIndex=-1;dlg.style.cssText='max-height:92vh;overflow:auto';
+ const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+ const enroll=o.mode==='enroll';
+ dlg.append(el('h2',enroll?L('Set up two-step login','إعداد تسجيل الدخول بخطوتين'):L('Two-step login','تسجيل الدخول بخطوتين')));
+ dlg.append(el('p',enroll?L('Admin accounts must use an authenticator app (Google Authenticator, Microsoft Authenticator, Authy…). 1) Scan the code with the app. 2) Type the 6 digits it shows.','حسابات الأدمن لازم تستخدم تطبيق مصادقة (Google Authenticator أو Microsoft Authenticator أو Authy…). 1) امسح الكود بالتطبيق. 2) اكتب الـ 6 أرقام اللي بيعرضها.'):L('Type the 6-digit code from your authenticator app.','اكتب الكود المكوّن من 6 أرقام من تطبيق المصادقة.'),'lb'));
+ if(enroll){const im=document.createElement('img');im.alt=L('QR code for the authenticator app','كود QR لتطبيق المصادقة');im.width=180;im.height=180;im.style.cssText='display:block;margin:8px auto;background:#fff';
+  if(/^data:image\/(svg\+xml|png)/i.test(String(o.qr||'')))im.src=o.qr;dlg.append(im);
+  const sc=el('p',null,'lb');sc.append(document.createTextNode(L('Cannot scan? Type this key in the app: ','مش قادر تمسح؟ اكتب المفتاح ده في التطبيق: ')));const cd=el('code',String(o.secret||''));cd.style.cssText='user-select:all;word-break:break-all';sc.append(cd);dlg.append(sc)}
+ const inp=document.createElement('input');inp.id='mfaCode';inp.inputMode='numeric';inp.autocomplete='one-time-code';inp.maxLength=7;inp.placeholder='000000';inp.setAttribute('aria-label',L('6-digit code','الكود (6 أرقام)'));inp.style.cssText='width:100%;font-size:22px;letter-spacing:.3em;text-align:center;margin:8px 0';dlg.append(inp);
+ const msg=el('div',null,'lb');msg.setAttribute('role','alert');dlg.append(msg);
+ const row=el('div',null,'row'),ok=el('button',L('Verify','تحقق'),'btn pri'),no=el('button',L('Cancel and log out','إلغاء وتسجيل الخروج'),'btn');ok.type=no.type='button';ok.id='mfaOk';row.append(ok,no);dlg.append(row);
+ root.append(dlg);document.body.append(root);setTimeout(()=>inp.focus(),30);
+ let busy=false;const done=v=>{root.remove();res(v)};
+ const go_=async()=>{if(busy)return;const code=inp.value.replace(/\s/g,'');if(!/^\d{6}$/.test(code)){msg.textContent=L('Enter the 6 digits.','اكتب الـ 6 أرقام.');return}
+  busy=true;ok.disabled=true;msg.textContent='';
+  try{const M=SB.auth.mfa,ch=await M.challenge({factorId:o.factorId});if(ch.error)throw ch.error;const v=await M.verify({factorId:o.factorId,challengeId:ch.data.id,code});if(v.error)throw v.error;done(true);return}
+  catch(e){msg.textContent=/invalid|expired|incorrect/i.test(String((e&&e.message)||''))?L('Wrong or expired code. Try the code shown now.','الكود غلط أو منتهي. جرّب الكود الظاهر دلوقتي.'):L('Could not verify: ','تعذّر التحقق: ')+((e&&e.message)||e);inp.select()}
+  busy=false;ok.disabled=false};
+ ok.onclick=go_;no.onclick=()=>done(false);inp.addEventListener('keydown',e=>{if(e.key==='Enter')go_()})})}
+let mfaP=null;
+function mfaGate(){if(mfaP)return mfaP;mfaP=mfaGate_().finally(()=>{mfaP=null});return mfaP}
+async function mfaGate_(){const M=SB&&SB.auth&&SB.auth.mfa;if(!M)return false;
+ try{const lv=await M.getAuthenticatorAssuranceLevel();if(lv.error)return false;if(lv.data.currentLevel==='aal2'){ME.mfa=true;return true}
+  const fl=await M.listFactors();if(fl.error)return false;const ver=(fl.data.totp||[])[0];
+  if(ver){const ok=await mfaPrompt({mode:'verify',factorId:ver.id});ME.mfa=!!ok;return ok}
+  for(const f of(fl.data.all||[]).filter(f=>f.status==='unverified')){try{await M.unenroll({factorId:f.id})}catch(e){}}
+  const en=await M.enroll({factorType:'totp',friendlyName:'Workshop Tracker '+Date.now().toString(36)});if(en.error)return false;
+  const ok=await mfaPrompt({mode:'enroll',factorId:en.data.id,qr:en.data.totp.qr_code,secret:en.data.totp.secret});ME.mfa=!!ok;return ok}
+ catch(e){return false}}
+// ===================================================================
+//  OPTIONAL human check (Cloudflare Turnstile). Leave CAPTCHA_SITEKEY empty until CAPTCHA is also switched on in Supabase,
+//  otherwise sign-in would be refused. When both are on, every sign-in / sign-up / password-reset must pass it.
+// ===================================================================
+let capTok=null,capWid=null;
+function capSetup(){const box=document.getElementById('auCap');if(!CAPTCHA_SITEKEY||!box)return;box.hidden=false;
+ const draw=()=>{if(!window.turnstile||capWid!==null)return;capWid=window.turnstile.render(box,{sitekey:CAPTCHA_SITEKEY,callback:t=>{capTok=t},'expired-callback':()=>{capTok=null},'error-callback':()=>{capTok=null}})};
+ if(window.turnstile)draw();else if(!document.getElementById('capjs')){const s=document.createElement('script');s.id='capjs';s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.onload=draw;document.head.appendChild(s)}}
+const capNeeded=m=>!!CAPTCHA_SITEKEY&&(m==='in'||m==='up'||m==='reset');
+const capOpt=()=>capTok?{captchaToken:capTok}:{};
+function capReset(){capTok=null;try{if(window.turnstile&&capWid!==null)window.turnstile.reset(capWid)}catch(e){}}
+async function capCall(f){try{return await f()}finally{capReset()}}
+
 function nextCode(){const u=new Set(D.students.map(s=>s.code));let n=D.students.length+1;while(u.has('S'+n))n++;return 'S'+n}
-function byQuiz(rows){return rows.map((r,i)=>({r,i,p:acadScore(r.s.id)})).sort((a,b)=>((a.p==null)-(b.p==null))||(b.p-a.p)||(a.i-b.i)).map(x=>x.r)}
+function byKind(rows,k){return rows.map((r,i)=>({r,i,p:kindAvg(r.s.id,k)})).sort((a,b)=>((a.p==null)-(b.p==null))||(b.p-a.p)||(a.i-b.i)).map(x=>x.r)}
 // ---- manual student order ----
 const clsList=()=>D.students.filter(s=>s.cls===D.curClass).sort(stuCmp);
 function applyOrd(L){L.forEach((s,i)=>s.ord=i+1);save();go()}
@@ -1081,15 +1216,14 @@ const nm=s=>`<a class="nm" tabindex="0" onclick="openStu('${jsid(s.id)}')" onkey
 window.tlRange=window.tlRange||'all';window.tlOff=window.tlOff||{};window.tlAll=false;
 const addDays=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return locDay(x)};
 const WKD=[['Sunday','الأحد'],['Monday','الإثنين'],['Tuesday','الثلاثاء'],['Wednesday','الأربعاء'],['Thursday','الخميس'],['Friday','الجمعة'],['Saturday','السبت']];
-const wkName=d=>{const w=WKD[new Date(d+'T12:00:00').getDay()];return L(w[0],w[1])};
-const TLC=[['att','Attendance','الحضور','#2c5a47',''],['acad','Academic','الأكاديمي','#111111',''],['beh','Behavior','السلوك','#b45309','6 4'],['part','Participation','المشاركة','#c2410c','2 4'],['skill','Practical skills','المهارات العملية','#1d4ed8','8 3 2 3']];
-function tlData(id){const ser={att:[],acad:[],beh:[],part:[],skill:[]},evs=[],mx=+D.set.behMax||10,sg=(date,k,txt,tone)=>evs.push({date,k,txt,tone:tone||''});
+const wkName=d=>{const w=WKD[new Date(d+'T12:00:00').getDay()];return w?L(w[0],w[1]):'?'};
+const TLC=[['att','Attendance','الحضور','#1b8fb5',''],['quiz','Quizzes','الكويزات','#111111',''],['exam','Exams','الامتحانات','#6d28d9','12 3'],['beh','Behavior','السلوك','#b45309','6 4'],['part','Participation','المشاركة','#c2410c','2 4'],['skill','Practical skills','المهارات العملية','#be185d','8 3 2 3']];
+function tlData(id){const ser={att:[],quiz:[],exam:[],beh:[],part:[],skill:[]},evs=[],mx=+D.set.behMax||10,sg=(date,k,txt,tone)=>evs.push({date,k,txt,tone:tone||''});
  const R=attRecs(id);
  R.forEach((r,i)=>{const w=R.slice(Math.max(0,i-4),i+1),p=100*w.filter(x=>x.st==='Present').length/w.length;ser.att.push({date:r.date,v:p,tip:L(`Attendance (last ${w.length} sessions): ${p.toFixed(0)}%`,`الحضور (آخر ${w.length} حصص): ${p.toFixed(0)}%`)});
   sg(r.date,'att',(r.st==='Present'?L('Present','حضر'):L('Absent','غاب'))+(r.topic?' — '+r.topic:''),r.st==='Present'?'pos':'neg')});
- const it=acadItems(id);
- it.forEach((x,i)=>{const pv=it[i-1],dl=pv?x.p-pv.p:null;ser.acad.push({date:x.date,v:x.p,tip:`${x.t}: ${x.p.toFixed(0)}%`});
-  sg(x.date,'acad',`${x.k==='exam'?L('Exam','امتحان'):L('Quiz','كويز')}: ${x.t} — ${x.v}/${x.max} (${x.p.toFixed(0)}%)`+(dl==null?'':` ${dl>=0?'▲ +':'▼ '}${dl.toFixed(0)}`),dl==null?'':dl>=0?'pos':'neg')});
+ ['quiz','exam'].forEach(k=>{const it=kindItems(id,k);it.forEach((x,i)=>{const pv=it[i-1],dl=pv?x.p-pv.p:null;ser[k].push({date:x.date,v:x.p,tip:`${x.t}: ${x.p.toFixed(0)}%`});
+  sg(x.date,k,`${k==='exam'?L('Exam','امتحان'):L('Quiz','كويز')}: ${x.t} — ${x.v}/${x.max} (${x.p.toFixed(0)}%)`+(dl==null?'':` ${dl>=0?'▲ +':'▼ '}${dl.toFixed(0)}`),dl==null?'':dl>=0?'pos':'neg')})});
  behSeries(id).forEach((x,i,a)=>{const pv=a[i-1];ser.beh.push({date:x.date,v:x.p,tip:`${L('Behavior','السلوك')}: ${x.v}/${mx}`});
   sg(x.date,'beh',L('Behavior','السلوك')+`: ${x.v}/${mx} (${x.p.toFixed(0)}%)`+(pv?` ${x.p>=pv.p?'▲':'▼'}`:''),pv?(x.p>=pv.p?'pos':'neg'):'')});
  partSessions(id).forEach(x=>{ser.part.push({date:x.date,v:x.p,tip:`${L('Participation','المشاركة')}: ${x.p.toFixed(0)}%`});
@@ -1104,11 +1238,11 @@ function tlSet(k){window.tlOff[k]=!window.tlOff[k];go(true)}
 function tlRng(v){window.tlRange=v;window.tlAll=false;go(true)}
 function tlChart(ser,from,to){const W=640,H=250,pl=34,pr=14,pt=12,pb=28,t0=+new Date(from+'T12:00:00'),t1=+new Date(to+'T12:00:00'),sp=Math.max(1,t1-t0);
  const x=d=>t1===t0?pl+(W-pl-pr)/2:pl+(W-pl-pr)*((+new Date(d+'T12:00:00')-t0)/sp),y=v=>pt+(H-pt-pb)*(1-clamp(v,0,100)/100);
- const mk=(i,cx,cy,c)=>[`<circle cx="${cx}" cy="${cy}" r="3.6" fill="${c}"/>`,`<rect x="${cx-3.4}" y="${cy-3.4}" width="6.8" height="6.8" fill="${c}"/>`,`<path d="M${cx} ${cy-4.6}L${cx+4.6} ${cy}L${cx} ${cy+4.6}L${cx-4.6} ${cy}Z" fill="${c}"/>`,`<path d="M${cx} ${cy-4.4}L${cx+4.2} ${cy+3.4}L${cx-4.2} ${cy+3.4}Z" fill="${c}"/>`,`<path d="M${cx-3.6} ${cy-3.6}L${cx+3.6} ${cy+3.6}M${cx+3.6} ${cy-3.6}L${cx-3.6} ${cy+3.6}" stroke="${c}" stroke-width="2.4" fill="none"/>`][i];
+ const mk=(i,cx,cy,c)=>[`<circle cx="${cx}" cy="${cy}" r="3.6" fill="${c}"/>`,`<rect x="${cx-3.4}" y="${cy-3.4}" width="6.8" height="6.8" fill="${c}"/>`,`<path d="M${cx} ${cy-4.6}L${cx+4.6} ${cy}L${cx} ${cy+4.6}L${cx-4.6} ${cy}Z" fill="${c}"/>`,`<path d="M${cx} ${cy-4.4}L${cx+4.2} ${cy+3.4}L${cx-4.2} ${cy+3.4}Z" fill="${c}"/>`,`<path d="M${cx-3.6} ${cy-3.6}L${cx+3.6} ${cy+3.6}M${cx+3.6} ${cy-3.6}L${cx-3.6} ${cy+3.6}" stroke="${c}" stroke-width="2.4" fill="none"/>`,`<path d="M${cx-4.4} ${cy}H${cx+4.4}M${cx} ${cy-4.4}V${cy+4.4}" stroke="${c}" stroke-width="2.4" fill="none"/>`][i];
  let g='';[0,25,50,75,100].forEach(v=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#bdbdbd" stroke-width="${v===0?1.2:.6}"/><text x="${pl-6}" y="${y(v)+3.5}" text-anchor="end" font-size="10" fill="#555">${v}</text>`});
  g+=`<text x="${pl}" y="${H-8}" font-size="10" fill="#555">${dt(from)}</text><text x="${W-pr}" y="${H-8}" text-anchor="end" font-size="10" fill="#555">${dt(to)}</text>`;
  TLC.forEach((c,i)=>{const pts=(ser[c[0]]||[]).filter(p=>p.date>=from&&p.date<=to);if(window.tlOff[c[0]]||!pts.length)return;
-  if(pts.length>1)g+=`<path d="${pts.map((p,j)=>(j?'L':'M')+x(p.date).toFixed(1)+' '+y(p.v).toFixed(1)).join(' ')}" fill="none" stroke="${c[3]}" stroke-width="${i===1?2.6:1.8}" ${c[4]?`stroke-dasharray="${c[4]}"`:''} stroke-linejoin="round"/>`;
+  if(pts.length>1)g+=`<path d="${pts.map((p,j)=>(j?'L':'M')+x(p.date).toFixed(1)+' '+y(p.v).toFixed(1)).join(' ')}" fill="none" stroke="${c[3]}" stroke-width="${i===1||i===2?2.6:1.8}" ${c[4]?`stroke-dasharray="${c[4]}"`:''} stroke-linejoin="round"/>`;
   pts.forEach(p=>g+=`<g>${mk(i,+x(p.date).toFixed(1),+y(p.v).toFixed(1),c[3])}<title>${esc(dt(p.date)+' · '+p.tip)}</title></g>`)});
  return `<svg class="tlsvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:300px" role="img" aria-label="${esc(L('Student development over time, each category as a percentage','تطور الطالب عبر الزمن، كل فئة كنسبة مئوية'))}">${g}</svg>`}
 function tlSection(id){const{ser,evs}=tlData(id),all=Object.values(ser).flat().map(p=>p.date).concat(evs.map(e=>e.date)).filter(Boolean).sort();
@@ -1135,15 +1269,16 @@ const sdev=a=>{if(a.length<2)return 0;const m=mean(a);return Math.sqrt(a.reduce(
 const up5=x=>Math.ceil(x/5)*5;
 const pc0=x=>Math.round(x)+'%';
 // do scores right after an absence run lower? (assessment within 7 days after an absence)
-function absEffect(id){const A=attRecs(id).filter(r=>r.st==='Absent').map(r=>r.date),it=acadItems(id);if(!A.length||it.length<4)return null;
+function absEffect(id,k){const A=attRecs(id).filter(r=>r.st==='Absent').map(r=>r.date),it=kindItems(id,k);if(!A.length||it.length<4)return null;
  const aft=[],oth=[];it.forEach(x=>{const lo=addDays(x.date,-7);(A.some(d=>d>=lo&&d<=x.date)?aft:oth).push(x.p)});
- if(aft.length<2||oth.length<2)return null;return{after:mean(aft),other:mean(oth),nA:aft.length,nO:oth.length}}
+ if(aft.length<2||oth.length<2)return null;return{k,after:mean(aft),other:mean(oth),nA:aft.length,nO:oth.length}}
 function skillAvgOf(id){const sk=skillLatest(id),s=D.students.find(x=>x.id===id),ks=D.skills.filter(k=>!k.arch&&k.cls===(s&&s.cls));const v=ks.map(k=>sk[k.id]).filter(x=>x!=null);return{avg:v.length?mean(v):null,n:v.length,total:ks.length,ks,sk}}
 function recs(id){const s=D.students.find(x=>x.id===id);if(!s)return{items:[],gaps:[],strengths:[]};
- const A=attStats(id),R=attRecs(id),it=acadItems(id),ac=acadScore(id),qa=quizAvg(id),ea=examAvg(id),tr=trend(id),bp=behPct(id),bs=behSeries(id),P=partSessions(id),pp=avg(P),SK=skillAvgOf(id),ae=absEffect(id),
+ const A=attStats(id),R=attRecs(id),qa=quizAvg(id),ea=examAvg(id),bp=behPct(id),bs=behSeries(id),P=partSessions(id),pp=avg(P),SK=skillAvgOf(id),ae=absEffect(id,'quiz')||absEffect(id,'exam'),
   mn=D.set.minN,items=[],gaps=[],strengths=[],T=pTarget(),days=D.set.recDays||28,
   due=addDays(today(),days),active=k=>(D.recPlans||[]).some(p=>p.stu===id&&p.key===k&&p.status==='active');
- const lowAtt=A.tot>=4&&A.pct<D.set.attLow,lowAcad=ac!=null&&it.length>=mn&&ac<D.set.mid,lowBeh=bp!=null&&bp<D.set.behMid,lowPart=pp!=null&&P.length>=mn&&pp<D.set.partMid;
+ const ACAD=['quiz','exam'].map(k=>{const it=kindItems(id,k),ac=avg(it);return{k,it,ac,low:ac!=null&&it.length>=mn&&ac<D.set.mid}}),lowAcad=ACAD.some(x=>x.low),wA=ACAD.filter(x=>x.low).sort((a,b)=>a.ac-b.ac)[0],okAcad=ACAD.some(x=>x.ac!=null)&&ACAD.every(x=>x.ac==null||x.ac>=D.set.mid),acTxt=ACAD.filter(x=>x.ac!=null).map(x=>L(`${x.k==='exam'?'exams':'quizzes'} ${pc0(x.ac)}`,`${x.k==='exam'?'الامتحانات':'الكويزات'} ${pc0(x.ac)}`)).join(' · ');
+ const lowAtt=A.tot>=4&&A.pct<D.set.attLow,lowBeh=bp!=null&&bp<D.set.behMid,lowPart=pp!=null&&P.length>=mn&&pp<D.set.partMid;
  // ---------------- attendance ----------------
  if(A.tot<3)gaps.push(L(`Attendance: needs at least 3 recorded sessions (has ${A.tot}).`,`الحضور: محتاج 3 حصص مسجلة على الأقل (الموجود ${A.tot}).`));
  else if(A.pct<D.set.attLow||A.cons>=D.set.absN){
@@ -1152,9 +1287,9 @@ function recs(id){const s=D.students.find(x=>x.id===id);if(!s)return{items:[],ga
   let early=null,late=null;if(R.length>=6){const h=Math.floor(R.length/2);early=100*R.slice(0,h).filter(r=>r.st==='Present').length/h;late=100*R.slice(h).filter(r=>r.st==='Present').length/(R.length-h);
    if(late<=early-15)ev.push(L(`Attendance fell from ${pc0(early)} (first half) to ${pc0(late)} (second half).`,`الحضور نزل من ${pc0(early)} (النصف الأول) إلى ${pc0(late)} (النصف الثاني).`))}
   const ab=R.filter(r=>r.st==='Absent'),byDay={};ab.forEach(r=>{const w=new Date(r.date+'T12:00:00').getDay();byDay[w]=(byDay[w]||0)+1});
-  const top=Object.entries(byDay).sort((a,b)=>b[1]-a[1])[0],topDate=top?ab.find(r=>new Date(r.date+'T12:00:00').getDay()==top[0]).date:null;
+  const top=Object.entries(byDay).sort((a,b)=>b[1]-a[1])[0],topDate=top?((ab.find(r=>new Date(r.date+'T12:00:00').getDay()==top[0])||{}).date||null):null;
   if(top&&ab.length>=3&&top[1]/ab.length>=0.5)ca.push(L(`Absences cluster on ${wkName(topDate)} (${top[1]} of ${ab.length}): probably a recurring conflict on that day (transport, work or another commitment).`,`الغياب متركز يوم ${wkName(topDate)} (${top[1]} من ${ab.length}): غالباً في ظرف متكرر في اليوم ده (مواصلات أو شغل أو التزام تاني).`));
-  if(ae&&ae.other-ae.after>=10)ca.push(L(`Quiz/exam scores within a week after an absence average ${pc0(ae.after)} versus ${pc0(ae.other)} otherwise: missed content is hurting results.`,`درجات الكويزات/الامتحانات خلال أسبوع بعد الغياب متوسطها ${pc0(ae.after)} مقابل ${pc0(ae.other)} في باقي الأوقات: المحتوى الفايت بيأثر على النتايج.`));
+  if(ae&&ae.other-ae.after>=10)ca.push(L(`${ae.k==='exam'?'Exam':'Quiz'} scores within a week after an absence average ${pc0(ae.after)} versus ${pc0(ae.other)} otherwise: missed content is hurting results.`,`درجات ${ae.k==='exam'?'الامتحانات':'الكويزات'} خلال أسبوع بعد الغياب متوسطها ${pc0(ae.after)} مقابل ${pc0(ae.other)} في باقي الأوقات: المحتوى الفايت بيأثر على النتايج.`));
   if(early!=null&&late<=early-15)ca.push(L('A recent decline after a good start suggests something changed recently (health, family, motivation) rather than a long-standing habit.','النزول الأخير بعد بداية كويسة معناه إن حاجة اتغيرت قريب (صحة أو أسرة أو دافع) مش عادة قديمة.'));
   else if(A.cons>=D.set.absN&&A.pct>=75)ca.push(L('Good overall attendance but a recent streak of absences points to a new, temporary barrier (illness or an event).','حضور عام كويس بس سلسلة غياب أخيرة بتدل على عائق جديد ومؤقت (مرض أو ظرف).'));
   if(!ca.length)ca.push(L('The data shows no weekday or timing pattern, so the reason must be asked directly.','البيانات مبتبينش نمط في يوم أو توقيت، فالسبب لازم يتسأل عنه مباشرة.'));
@@ -1166,19 +1301,20 @@ function recs(id){const s=D.students.find(x=>x.id===id);if(!s)return{items:[],ga
     L(`Agree an attendance target of ${tg}% and review it on ${dt(due)}.`,`اتفقوا على هدف حضور ${tg}% وراجعوه يوم ${dt(due)}.`)],
     metric:{type:'att'},baseline:Math.round(A.pct),target:tg,unit:'%',need:L('4 sessions after the plan starts','4 حصص بعد بداية الخطة')}})}
  else if(A.pct>=90)strengths.push(L(`Attendance ${pc0(A.pct)}`,`الحضور ${pc0(A.pct)}`));
- // ---------------- academic ----------------
- if(it.length<mn)gaps.push(L(`Academic: needs at least ${mn} quizzes/exams (has ${it.length}).`,`الأكاديمي: محتاج ${mn} كويز/امتحان على الأقل (الموجود ${it.length}).`));
+ // ---------------- academic: quizzes and exams, each on its own (never added together) ----------------
+ ['quiz','exam'].forEach(k=>{const it=kindItems(id,k),ac=avg(it),tr=trendK(id,k),ae=absEffect(id,k),kE=k==='exam'?'exams':'quizzes',kA=k==='exam'?'الامتحانات':'الكويزات',KC=k==='exam'?'Exam':'Quiz',kN=k==='exam'?'exam':'quiz';
+ if(it.length<mn){if(it.length>0||(k==='exam'?(D.exams||[]):D.assess).some(a=>a.cls===s.cls))gaps.push(L(`${KC}s: needs at least ${mn} ${kE} (has ${it.length}).`,`${kA}: محتاج ${mn} على الأقل (الموجود ${it.length}).`))}
  else{const last=it[it.length-1],base=avg(it.slice(0,-1).slice(-3)),dropped=it.length>=2&&base-last.p>=D.set.drop;
   if(ac<D.set.mid||tr.c==='Declining'||dropped){
-   const ev=[L(`Academic score ${pc0(ac)} from ${results(id).length} quizzes and ${exResults(id).length} exams (pass mark ${D.set.mid}%).`,`الدرجة الأكاديمية ${pc0(ac)} من ${results(id).length} كويز و${exResults(id).length} امتحان (درجة النجاح ${D.set.mid}%).`)],ca=[];
+   const ev=[L(`${KC} average ${pc0(ac)} over ${it.length} ${kE} (pass mark ${D.set.mid}%).`,`متوسط ${kA} ${pc0(ac)} في ${it.length} (درجة النجاح ${D.set.mid}%).`)],ca=[];
    if(tr.c==='Declining'||tr.c==='Improving')ev.push(L(`Trend ${tr.c.toLowerCase()}: ${pc0(tr.old)} → ${pc0(tr.rec)}.`,`الاتجاه ${tr.c==='Declining'?'هابط':'صاعد'}: ${pc0(tr.old)} ← ${pc0(tr.rec)}.`));
    if(dropped)ev.push(L(`Sudden drop on "${last.t}": ${pc0(base)} → ${pc0(last.p)}.`,`هبوط مفاجئ في "${last.t}": ${pc0(base)} ← ${pc0(last.p)}.`));
    const low=it.slice().sort((a,b)=>a.p-b.p).slice(0,2);ev.push(L('Lowest: ','الأقل: ')+low.map(x=>`"${x.t}" ${pc0(x.p)}`).join('، '));
    if(qa!=null&&ea!=null&&Math.abs(qa-ea)>=12)ev.push(L(`Quizzes ${pc0(qa)} vs exams ${pc0(ea)}.`,`الكويزات ${pc0(qa)} مقابل الامتحانات ${pc0(ea)}.`));
    if(lowAtt)ca.push(L(`Attendance is ${pc0(A.pct)}: missed teaching time is a likely contributor.`,`الحضور ${pc0(A.pct)}: فوات الحصص سبب محتمل.`));
    if(ae&&ae.other-ae.after>=10)ca.push(L(`Results right after absences are ${pc0(ae.other-ae.after)} lower on average (${pc0(ae.after)} vs ${pc0(ae.other)}).`,`النتايج بعد الغياب مباشرة أقل بمتوسط ${pc0(ae.other-ae.after)} (${pc0(ae.after)} مقابل ${pc0(ae.other)}).`));
-   if(qa!=null&&ea!=null&&ea<=qa-12)ca.push(L(`Exams (${pc0(ea)}) are much lower than quizzes (${pc0(qa)}): more likely exam technique or revision than missing knowledge.`,`الامتحانات (${pc0(ea)}) أقل بكتير من الكويزات (${pc0(qa)}): غالباً المشكلة في أسلوب الامتحان أو المراجعة مش في المعرفة.`));
-   if(qa!=null&&ea!=null&&qa<=ea-12)ca.push(L(`Quizzes (${pc0(qa)}) are lower than exams (${pc0(ea)}): probably little practice between assessments.`,`الكويزات (${pc0(qa)}) أقل من الامتحانات (${pc0(ea)}): غالباً مفيش تدريب كفاية بين التقييمات.`));
+   if(k==='exam'&&qa!=null&&ea!=null&&ea<=qa-12)ca.push(L(`Exams (${pc0(ea)}) are much lower than quizzes (${pc0(qa)}): more likely exam technique or revision than missing knowledge.`,`الامتحانات (${pc0(ea)}) أقل بكتير من الكويزات (${pc0(qa)}): غالباً المشكلة في أسلوب الامتحان أو المراجعة مش في المعرفة.`));
+   if(k==='quiz'&&qa!=null&&ea!=null&&qa<=ea-12)ca.push(L(`Quizzes (${pc0(qa)}) are lower than exams (${pc0(ea)}): probably little practice between assessments.`,`الكويزات (${pc0(qa)}) أقل من الامتحانات (${pc0(ea)}): غالباً مفيش تدريب كفاية بين التقييمات.`));
    if(SK.avg!=null&&SK.n>=2&&SK.avg*10-ac>=15)ca.push(L(`Practical skills (${SK.avg.toFixed(1)}/10) are much stronger than theory scores: a theory or reading gap; connect theory to the tasks he already does well.`,`المهارات العملية (${SK.avg.toFixed(1)}/10) أقوى بكتير من النظري: فجوة في النظري أو القراءة؛ اربط النظري بالمهام اللي بيجيدها.`));
    if(SK.avg!=null&&SK.n>=2&&ac-SK.avg*10>=15)ca.push(L(`Theory (${pc0(ac)}) is stronger than practical skills (${SK.avg.toFixed(1)}/10): needs more supervised hands-on time.`,`النظري (${pc0(ac)}) أقوى من المهارات العملية (${SK.avg.toFixed(1)}/10): محتاج وقت عملي أكتر تحت إشراف.`));
    if(lowPart)ca.push(L(`Participation is only ${pc0(pp)}: fewer chances to practise and ask questions.`,`المشاركة ${pc0(pp)} بس: فرص أقل للتدريب والسؤال.`));
@@ -1188,20 +1324,21 @@ function recs(id){const s=D.students.find(x=>x.id===id);if(!s)return{items:[],ga
    const tg=Math.min(100,up5(Math.max(D.set.mid+5,ac+10))),wk=Math.max(2,Math.round(days/7)),acts=[
     L(`Re-teach the topics of ${low.map(x=>'"'+x.t+'"').join(' and ')}: two 20-minute targeted practice sessions per week for ${wk} weeks.`,`أعد شرح مواضيع ${low.map(x=>'"'+x.t+'"').join(' و')}: جلستين تدريب موجّه 20 دقيقة أسبوعياً لمدة ${wk} أسابيع.`),
     L(`Give a short follow-up quiz on the same topics in 2 weeks; the goal is ${tg}% or more.`,`اعمل كويز قصير على نفس المواضيع بعد أسبوعين؛ الهدف ${tg}% أو أكتر.`)];
-   if(qa!=null&&ea!=null&&ea<=qa-12)acts.push(L('Practise under exam conditions: one timed set from previous exam questions every week.','تدرّب بظروف الامتحان: مجموعة أسئلة امتحانات سابقة بزمن محدد كل أسبوع.'));
+   if(k==='exam'&&qa!=null&&ea!=null&&ea<=qa-12)acts.push(L('Practise under exam conditions: one timed set from previous exam questions every week.','تدرّب بظروف الامتحان: مجموعة أسئلة امتحانات سابقة بزمن محدد كل أسبوع.'));
    if(lowAtt)acts.push(L('Hand him the notes for missed sessions (see the attendance plan) before the follow-up quiz.','اديله ملخصات الحصص اللي فاتته (شوف خطة الحضور) قبل الكويز التتبعي.'));
    if(lowPart||lowBeh||sd>=15)acts.push(L('Pair him with a stronger classmate for 10 minutes of peer explanation at the start of each session.','اجمعه مع زميل أقوى 10 دقايق شرح متبادل في بداية كل حصة.'));
-   items.push({key:'acad',area:'acad',sev:ac<D.set.low||dropped?'High':'Medium',gap:D.set.mid-ac+(dropped?10:0),title:L('Improve academic results','تحسين النتائج الأكاديمية'),ev,ca,
-    plan:{actions:acts,metric:{type:'acad'},baseline:Math.round(ac),target:tg,unit:'%',need:L('at least 1 quiz or exam after the plan starts','كويز أو امتحان واحد على الأقل بعد بداية الخطة')}})}
-  else if(ac>=D.set.hi)strengths.push(L(`Academic ${pc0(ac)}`,`الأكاديمي ${pc0(ac)}`))}
- // ---------------- behavior ----------------
+   items.push({key:k,area:'acad',sev:ac<D.set.low||dropped?'High':'Medium',gap:D.set.mid-ac+(dropped?10:0),title:L(`Improve ${kN} results`,`تحسين نتائج ${kA}`),ev,ca,
+    plan:{actions:acts,metric:{type:k},baseline:Math.round(ac),target:tg,unit:'%',need:L(`at least 1 ${kN} after the plan starts`,`${k==='exam'?'امتحان':'كويز'} واحد على الأقل بعد بداية الخطة`)}})}
+  else if(ac>=D.set.hi)strengths.push(L(`${KC}s ${pc0(ac)}`,`${kA} ${pc0(ac)}`))}});
+ 
+// ---------------- behavior ----------------
  if(bp==null)gaps.push(L('Behavior: not recorded yet.','السلوك: لم يُسجّل بعد.'));
  else{const pv=bs.length>=2?bs[bs.length-2]:null,lt=bs.length?bs[bs.length-1]:null,fell=pv&&lt.p<=pv.p-15;
   if(lowBeh||fell){const ev=[L(`Behavior score ${fmt(behRaw(id))}/${+D.set.behMax||10} (${pc0(bp)}); the alert level is ${D.set.behMid}%.`,`درجة السلوك ${fmt(behRaw(id))}/${+D.set.behMax||10} (${pc0(bp)})؛ حد التنبيه ${D.set.behMid}%.`)],ca=[];
    if(fell)ev.push(L(`It fell from ${fmt(pv.v)} to ${fmt(lt.v)} on ${dt(lt.date)}.`,`نزلت من ${fmt(pv.v)} إلى ${fmt(lt.v)} يوم ${dt(lt.date)}.`));
    if(lowAtt)ca.push(L(`Attendance is also low (${pc0(A.pct)}): irregular presence often shows up as lateness or disengagement.`,`الحضور كمان منخفض (${pc0(A.pct)}): الحضور المتقطع غالباً بيظهر كتأخير أو انسحاب.`));
    if(lowPart)ca.push(L(`Participation is low too (${pc0(pp)}): this looks like disengagement rather than active disruption.`,`المشاركة منخفضة كمان (${pc0(pp)}): ده شكله انسحاب مش إزعاج نشط.`));
-   if(lowAcad)ca.push(L(`Academic scores are also low (${pc0(ac)}): frustration with the content can drive off-task behavior.`,`الدرجات الأكاديمية منخفضة كمان (${pc0(ac)}): الإحباط من المحتوى ممكن يسبب سلوك خارج المهمة.`));
+   if(lowAcad)ca.push(L(`${wA.k==='exam'?'Exam':'Quiz'} average is also low (${pc0(wA.ac)}): frustration with the content can drive off-task behavior.`,`متوسط ${wA.k==='exam'?'الامتحانات':'الكويزات'} منخفض كمان (${pc0(wA.ac)}): الإحباط من المحتوى ممكن يسبب سلوك خارج المهمة.`));
    const negs=P.reduce((a,x)=>a+(x.o?x.o.p:0),0);if(negs<=-2)ca.push(L(`${Math.abs(negs)} negative participation points were recorded, which supports a conduct issue in class.`,`اتسجل ${Math.abs(negs)} نقطة مشاركة سلبية، وده بيدعم وجود مشكلة سلوك داخل الحصة.`));
    if(!ca.length)ca.push(L('No other category in the data explains the score, so it is probably a conduct issue to address directly.','مفيش فئة تانية في البيانات بتفسر الدرجة، فغالباً مشكلة سلوك لازم تتعالج مباشرة.'));
    const tg=Math.min(100,up5(Math.max(D.set.behMid+10,bp+15)));
@@ -1216,10 +1353,8 @@ function recs(id){const s=D.students.find(x=>x.id===id);if(!s)return{items:[],ga
  if(P.length<mn)gaps.push(L(`Participation: needs at least ${mn} tracked sessions (has ${P.length}).`,`المشاركة: محتاج ${mn} حصص متتبعة على الأقل (الموجود ${P.length}).`));
  else if(pp<D.set.partMid){const zeros=P.filter(x=>x.net<=0).length,ev=[L(`Participation ${pc0(pp)} over ${P.length} tracked sessions (${T} points in a session = 100%; alert below ${D.set.partMid}%).`,`المشاركة ${pc0(pp)} خلال ${P.length} حصص متتبعة (${T} نقاط في الحصة = 100%؛ التنبيه تحت ${D.set.partMid}%).`)],ca=[];
   if(zeros)ev.push(L(`${zeros} of ${P.length} sessions ended with a net participation score of zero or below.`,`${zeros} من ${P.length} حصص انتهت بصافي مشاركة صفر أو أقل.`));
-  const dm={part:0,eng:0,team:0};P.forEach(x=>x.o&&PDIMS.forEach(d=>dm[d[0]]+=x.o.d[d[0]]));const used=PDIMS.filter(d=>P.some(x=>x.o&&x.o.d[d[0]]!==0)),weak=used.length>1?used.slice().sort((a,b)=>dm[a[0]]-dm[b[0]])[0]:null;
-  if(weak&&dm[weak[0]]<=0)ev.push(L(`Weakest dimension: ${weak[1].toLowerCase()} (net ${fmt(dm[weak[0]])}).`,`أضعف بُعد: ${weak[2]} (الصافي ${fmt(dm[weak[0]])}).`));
-  if(lowAtt)ca.push(L(`Low attendance (${pc0(A.pct)}) limits the sessions in which he can take part.`,`الحضور المنخفض (${pc0(A.pct)}) بيقلل الحصص اللي ممكن يشارك فيها.`));
-  if(lowAcad)ca.push(L(`Academic scores are low (${pc0(ac)}): he may hold back when unsure of the content.`,`الدرجات الأكاديمية منخفضة (${pc0(ac)}): ممكن يتجنب المشاركة لما مش متأكد من المحتوى.`));
+    if(lowAtt)ca.push(L(`Low attendance (${pc0(A.pct)}) limits the sessions in which he can take part.`,`الحضور المنخفض (${pc0(A.pct)}) بيقلل الحصص اللي ممكن يشارك فيها.`));
+  if(lowAcad)ca.push(L(`${wA.k==='exam'?'Exam':'Quiz'} average is low (${pc0(wA.ac)}): he may hold back when unsure of the content.`,`متوسط ${wA.k==='exam'?'الامتحانات':'الكويزات'} منخفض (${pc0(wA.ac)}): ممكن يتجنب المشاركة لما مش متأكد من المحتوى.`));
   const negs=P.reduce((a,x)=>a+(x.o?x.o.p:0),0);if(negs<=-2)ca.push(L(`${Math.abs(negs)} negative points mean the participation is disruptive more than absent.`,`${Math.abs(negs)} نقطة سلبية معناها إن مشاركته مزعجة أكتر من كونها غايبة.`));
   if(lowBeh&&!ca.length)ca.push(L(`Behavior is low too (${pc0(bp)}): likely disengagement.`,`السلوك منخفض كمان (${pc0(bp)}): غالباً انسحاب.`));
   if(!ca.length)ca.push(L('Nothing else in the data explains it; he may be quiet or unsure how to join in, so give him a clear role.','مفيش حاجة تانية في البيانات بتفسره؛ ممكن يكون هادي أو مش عارف يشارك إزاي، فاديله دور واضح.'));
@@ -1227,7 +1362,7 @@ function recs(id){const s=D.students.find(x=>x.id===id);if(!s)return{items:[],ga
   items.push({key:'part',area:'part',sev:pp<D.set.partMid/2?'High':'Medium',gap:D.set.partMid-pp,title:L('Increase participation','زيادة المشاركة'),ev,ca,
    plan:{actions:[L('For the next 4 sessions give him a fixed role in his practical team (tool lead, recorder or safety checker).','في الـ 4 حصص الجاية اديله دور ثابت في فريقه العملي (مسؤول أدوات أو مسجّل أو مسؤول سلامة).'),
     L('Ask him 2 direct, level-appropriate questions per session and record each answer with +.','اسأله سؤالين مباشرين على مستواه في كل حصة وسجّل كل إجابة بـ +.'),
-    weak&&dm[weak[0]]<=0&&weak[0]==='team'?L('Run one pair task per session and score teamwork.','اعمل مهمة ثنائية في كل حصة وقيّم العمل الجماعي.'):L(`Goal: at least ${need} points per session.`,`الهدف: ${need} نقطة على الأقل في كل حصة.`)],
+    L(`Goal: at least ${need} points per session.`,`الهدف: ${need} نقطة على الأقل في كل حصة.`)],
     metric:{type:'part'},baseline:Math.round(pp),target:tg,unit:'%',need:L('3 tracked sessions after the plan starts','3 حصص متتبعة بعد بداية الخطة')}})}
  else if(pp>=D.set.partHi)strengths.push(L(`Participation ${pc0(pp)}`,`المشاركة ${pc0(pp)}`));
  // ---------------- practical skills ----------------
@@ -1239,7 +1374,7 @@ function recs(id){const s=D.students.find(x=>x.id===id);if(!s)return{items:[],ga
     ev=[L(`"${k.name}": ${r}/10 (weak at ${D.set.skillLow}/10 or below)${h.length>1?'; history '+h.join(' → '):''}.`,`"${k.name}": ${r}/10 (ضعيف عند ${D.set.skillLow}/10 أو أقل)${h.length>1?'؛ التاريخ '+h.join(' ← '):''}.`)],ca=[];
    if(note)ev.push(L('Note: ','ملاحظة: ')+note);
    if(flat)ca.push(L(`No improvement over the last ${Math.min(h.length,3)} assessments: the current way of practising is not working, so change the method.`,`مفيش تحسن في آخر ${Math.min(h.length,3)} تقييمات: طريقة التدريب الحالية مش بتنفع، غيّر الأسلوب.`));
-   if(ac!=null&&ac>=D.set.mid&&r<=D.set.skillLow)ca.push(L(`Theory is fine (${pc0(ac)}), so the gap is in hands-on practice rather than understanding.`,`النظري كويس (${pc0(ac)}) فالفجوة في الممارسة العملية مش في الفهم.`));
+   if(okAcad&&r<=D.set.skillLow)ca.push(L(`Theory is fine (${acTxt}), so the gap is in hands-on practice rather than understanding.`,`النظري كويس (${acTxt}) فالفجوة في الممارسة العملية مش في الفهم.`));
    if(lowAtt)ca.push(L(`Attendance is ${pc0(A.pct)}: practical sessions may have been missed.`,`الحضور ${pc0(A.pct)}: ممكن حصص عملية فاتته.`));
    if(!ca.length)ca.push(L('Too little history to name a cause: the first step is repeated supervised practice and a fresh assessment.','التاريخ قليل لتحديد سبب: أول خطوة تدريب مكرر تحت إشراف وتقييم جديد.'));
    const tg=Math.min(10,Math.max(D.set.skillLow+1,r+2));
@@ -1258,7 +1393,7 @@ function recs(id){const s=D.students.find(x=>x.id===id);if(!s)return{items:[],ga
 // ---------------- tracking ----------------
 function planProgress(p){const id=p.stu,m=p.metric||{};let cur=null,n=0,need=1;
  if(m.type==='att'){const R=attRecs(id).filter(r=>r.date>p.start);n=R.length;need=4;cur=n?100*R.filter(r=>r.st==='Present').length/n:null}
- else if(m.type==='acad'){const it=acadItems(id).filter(x=>x.date>p.start);n=it.length;cur=avg(it)}
+ else if(m.type==='quiz'||m.type==='exam'){const it=kindItems(id,m.type).filter(x=>x.date>p.start);n=it.length;cur=avg(it)}
  else if(m.type==='beh'){const h=behSeries(id).filter(x=>x.date>=p.start);n=h.length;cur=h.length?h[h.length-1].p:null}
  else if(m.type==='part'){const P=partSessions(id).filter(x=>x.date>p.start);n=P.length;need=3;cur=avg(P)}
  else if(m.type==='skill'){const h=D.skillAssess.filter(x=>x.stu===id&&x.skill===m.skill&&x.n===10&&x.ts>(p.ts0||0)).sort((a,b)=>a.ts-b.ts);n=h.length;cur=h.length?h[h.length-1].lvl:null}
@@ -1278,7 +1413,7 @@ function planCard(p){const pr=planProgress(p),st=STL[pr.state],u=p.unit||'%',pct
  return `<div class="plan ${pr.state}"><div class="row"><b style="flex:1">${esc(p.title)}</b><span class="tg ${st[0]}">${st[1](L)}</span></div>
  <div class="lb">${L('Baseline','نقطة البداية')} <b>${fv(p.baseline)}</b> → ${L('now','الآن')} <b>${fv(pr.cur)}</b> → ${L('target','الهدف')} <b>${fv(p.target)}</b> · ${L('started','بدأت')} ${dt(p.start)} · ${L('review on','المراجعة يوم')} ${dt(p.due)}</div>
  <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${L('Progress to target','التقدم نحو الهدف')}"><i style="width:${pct}%"></i></div>
- <div class="lb">${pr.enough?L(`Measured from ${pr.n} record(s) after the start.`,`مقاسة من ${pr.n} سجل بعد البداية.`):L(`Not measurable yet: needs ${p.need||''} (has ${pr.n}).`,`لسه مينفعش القياس: محتاج ${p.need||''} (الموجود ${pr.n}).`)}</div>
+ <div class="lb">${pr.enough?L(`Measured from ${pr.n} record(s) after the start.`,`مقاسة من ${pr.n} سجل بعد البداية.`):L(`Not measurable yet: needs ${esc(p.need||'')} (has ${pr.n}).`,`لسه مينفعش القياس: محتاج ${esc(p.need||'')} (الموجود ${pr.n}).`)}</div>
  <ul class="plact">${p.actions.map((a,i)=>`<li><label><input type="checkbox" ${a.done?'checked':''} onchange="planAct('${jsid(p.id)}',${i},this.checked)"> <span>${esc(a.t)}</span></label></li>`).join('')}</ul><div class="lb">${L('Actions done','إجراءات تمت')}: ${done}/${p.actions.length}</div>
  <div class="row noexp"><input placeholder="${L('Progress note','ملاحظة تقدم')}" value="${esc(p.note||'')}" onchange="planNote('${jsid(p.id)}',this.value)" style="flex:1;min-width:160px">${pr.met?`<button class="btn pri" onclick="planClose('${jsid(p.id)}','met')">${L('Close: target reached','إغلاق: تحقق الهدف')}</button>`:''}<button class="btn" onclick="planClose('${jsid(p.id)}','closed')">${L('Close plan','إغلاق الخطة')}</button><button class="btn" onclick="planDel('${jsid(p.id)}')">${L('Delete','حذف')}</button></div></div>`}
 function recSection(id){const R=recs(id),act_=(D.recPlans||[]).filter(p=>p.stu===id&&p.status==='active'),old=(D.recPlans||[]).filter(p=>p.stu===id&&p.status!=='active'),sevT={High:L('High priority','أولوية عالية'),Medium:L('Medium priority','أولوية متوسطة'),Low:L('Low priority','أولوية منخفضة')};
@@ -1301,16 +1436,16 @@ function plansBoard(){const ids=new Set(act().map(s=>s.id)),P=(D.recPlans||[]).f
  return `<section><h2>${L('IMPROVEMENT PLANS','خطط التحسين')} <span class="lb">${L(`${P.length} active · ${c.met} reached target · ${c.overdue} past review date`,`${P.length} نشطة · ${c.met} حققت الهدف · ${c.overdue} عدّى موعدها`)}</span></h2>${rows.slice(0,8).map(r=>`<div class="li"><span class="n">${nm(r.s)} <span class="lb">${esc(r.p.title)}</span></span><span class="tg ${STL[r.pr.state][0]}">${STL[r.pr.state][1](L)}</span><b>${Math.round(r.pr.frac*100)}%</b></div>`).join('')}</section>`}
 
 function profile(id){const s=D.students.find(x=>x.id===id);if(!s){pid=null;return V.Students()}
- const r=results(id),it=acadItems(id),m=acadScore(id),tr=trend(id),a=attStats(id),sk=skillLatest(id),A=alerts(id).filter(x=>x.st!=='resolved'),P=D.plans.filter(p=>p.stu===id);
+ const r=results(id),ex=exResults(id),it=r.concat(ex).sort(byDate),qa=quizAvg(id),ea=examAvg(id),trq=trendK(id,'quiz'),tre=trendK(id,'exam'),a=attStats(id),sk=skillLatest(id),A=alerts(id).filter(x=>x.st!=='resolved'),P=D.plans.filter(p=>p.stu===id);
  const ses=D.sessions.slice().sort((x,y)=>x.date.localeCompare(y.date));
  return `<p class="noexp"><a class="nm" onclick="pid=null;go()">← Back</a></p><section><h2>STUDENT RECORD</h2><div class="row"><input value="${esc(s.name)}" aria-label="Student name" style="flex:1;min-width:160px;font-size:20px;font-weight:700" onchange="renStu('${jsid(id)}',this.value)"><button class="btn pri noexp" onclick="stuReport('${jsid(id)}')">Report</button><button class="btn noexp" onclick="exportStu('${jsid(id)}')">Student data (Excel)</button><button class="btn noexp" onclick="exportView('stu','pdf','${jsid(id)}',this)">Dashboard (PDF)</button></div>
- <div class="stats"><div><div class="lb">${L('ACADEMIC SCORE','الدرجة الأكاديمية')}</div><div class="big">${m==null?'—':m.toFixed(0)+'%'}</div></div><div><div class="lb">LEVEL</div><div class="big ${m==null?'':tier(m)[1]}" style="font-size:22px">${m==null?'—':tier(m)[0]}</div></div><div><div class="lb">TREND</div><div style="font-size:18px;font-weight:600">${tr.c}</div></div><div><div class="lb">ATTENDANCE</div><div class="big">${a.pct==null?'—':a.pct.toFixed(0)+'%'}</div><div class="lb">${a.ab} absent</div></div></div><p class="lb">${L('Academic score = quizzes and exams only','الدرجة الأكاديمية = الكويزات والامتحانات فقط')}: ${L('quizzes','كويزات')} ${quizAvg(id)==null?'—':quizAvg(id).toFixed(0)+'%'} (${L('weight','وزن')} ${D.set.wQuiz}) · ${L('exams','امتحانات')} ${examAvg(id)==null?'—':examAvg(id).toFixed(0)+'%'} (${L('weight','وزن')} ${D.set.wExam})</p></section>
+ <div class="stats"><div><div class="lb">${L('QUIZ AVERAGE','متوسط الكويزات')}</div><div class="big">${qa==null?'—':qa.toFixed(0)+'%'}</div><div class="lb">${qa==null?'':`<span class="tg ${tier(qa)[1]}">${tier(qa)[0]}</span> ${trq.c}`}</div></div><div><div class="lb">${L('EXAM AVERAGE','متوسط الامتحانات')}</div><div class="big">${ea==null?'—':ea.toFixed(0)+'%'}</div><div class="lb">${ea==null?'':`<span class="tg ${tier(ea)[1]}">${tier(ea)[0]}</span> ${tre.c}`}</div></div><div><div class="lb">ATTENDANCE</div><div class="big">${a.pct==null?'—':a.pct.toFixed(0)+'%'}</div><div class="lb">${a.ab} absent</div></div></div><p class="lb">${L('Quizzes and exams are two separate measures; they are never added together.','الكويزات والامتحانات مقياسان منفصلان ولا يُجمعان معاً.')}</p></section>
  <section><h2>${L('PARTICIPATION','المشاركة')} <span class="lb">${L('kept separate from academic, behavior and bonus','منفصلة عن الأكاديمي والسلوك والمكافآت')}</span></h2>${(()=>{const RR=partRows('all'),me=RR.find(x=>x.s.id===id);if(!me||me.pct==null)return `<span class="mut">${L('No participation tracked for this student yet.','لا توجد مشاركة متتبعة لهذا الطالب بعد.')}</span>`;const rk=RR.filter(x=>x.pct!=null&&x.pct>me.pct+1e-9).length+1,tot=RR.filter(x=>x.pct!=null).length;
- return `<div class="stats"><div><div class="lb">${L('PARTICIPATION','المشاركة')}</div><div class="big">${Math.round(me.pct)}%</div><div class="lb"><span class="tg ${me.tier[1]}">${me.tier[0]}</span></div></div><div><div class="lb">${L('POSITIVE','إيجابية')}</div><div class="big">${me.b}</div></div><div><div class="lb">${L('NEGATIVE','سلبية')}</div><div class="big">${me.p}</div></div><div><div class="lb">${L('RANK IN CLASS','الترتيب في الفصل')}</div><div class="big">${rk}/${tot}</div></div></div><p class="lb">${PDIMS.map(d=>L(d[1],d[2])+' '+fmt(me.d[d[0]])).join(' · ')} · ${me.n} ${L('tracked sessions','حصص متتبعة')}</p>`})()}</section>
+ return `<div class="stats"><div><div class="lb">${L('PARTICIPATION','المشاركة')}</div><div class="big">${Math.round(me.pct)}%</div><div class="lb"><span class="tg ${me.tier[1]}">${me.tier[0]}</span></div></div><div><div class="lb">${L('POSITIVE','إيجابية')}</div><div class="big">${me.b}</div></div><div><div class="lb">${L('NEGATIVE','سلبية')}</div><div class="big">${me.p}</div></div><div><div class="lb">${L('RANK IN CLASS','الترتيب في الفصل')}</div><div class="big">${rk}/${tot}</div></div></div><p class="lb">${me.n} ${L('tracked sessions','حصص متتبعة')}</p>`})()}</section>
  <section><h2>${L('BEHAVIOR','السلوك')} <span class="lb">${L('independent of every other category','مستقل عن باقي الفئات')}</span></h2><div class="stats"><div><div class="lb">${L('SCORE','الدرجة')}</div><div class="big">${behTxt(id)}</div></div><div><div class="lb">${L('LEVEL','المستوى')}</div><div class="big" style="font-size:22px">${behPct(id)==null?'—':behTier(behPct(id))[0]}</div></div></div></section>
  <section><h2>${L('BONUS','المكافآت')} <span class="lb">${L('recognition only — changes no score','تقدير فقط — لا يغيّر أي درجة')}</span></h2>${(()=>{const l=bonusList(id);return l.length?`<div class="stats"><div><div class="lb">${L('TOTAL','الإجمالي')}</div><div class="big">${fmt(bonusTot(id))}</div></div><div><div class="lb">${L('ENTRIES','سجلات')}</div><div class="big">${l.length}</div></div></div>${l.slice(-5).reverse().map(b=>`<div class="lb">${b.date?dt(b.date):L('earlier','سابقاً')} · <b>${b.pts>0?'+':''}${fmt(b.pts)}</b> ${esc(b.reason||'')}</div>`).join('')}`:`<span class="mut">${L('No bonus recorded.','لا توجد مكافآت.')}</span>`})()}</section>
  <section><h2>NOTES</h2><textarea rows="3" style="width:100%" aria-label="Notes" onchange="setNoteS('${jsid(id)}',this.value)">${esc(s.notes||'')}</textarea></section>
- <div class="ch"><section><h2>${L('QUIZ &amp; EXAM SCORES','درجات الكويزات والامتحانات')}</h2>${line(it.map(x=>({l:x.t,v:x.p})))}<table><tr><th>${L('ASSESSMENT','التقييم')}</th><th>DATE</th><th>SCORE</th><th>%</th></tr>${it.map(x=>`<tr><td>${esc(x.t)} <span class="lb">${x.k==='exam'?L('exam','امتحان'):L('quiz','كويز')}</span></td><td class="mono">${dt(x.date)}</td><td>${x.v}/${x.max}</td><td>${x.p.toFixed(0)}%</td></tr>`).join('')||'<tr><td class="mut">No grades.</td></tr>'}</table></section>
+ <div class="ch"><section><h2>${L('QUIZ &amp; EXAM SCORES','درجات الكويزات والامتحانات')}</h2><div class="ch"><div><div class="lb">${L('Quizzes','الكويزات')}</div>${line(r.map(x=>({l:x.t,v:x.p})))}</div><div><div class="lb">${L('Exams','الامتحانات')}</div>${line(ex.map(x=>({l:x.t,v:x.p})))}</div></div><table><tr><th>${L('ASSESSMENT','التقييم')}</th><th>DATE</th><th>SCORE</th><th>%</th></tr>${it.map(x=>`<tr><td>${esc(x.t)} <span class="lb">${x.k==='exam'?L('exam','امتحان'):L('quiz','كويز')}</span></td><td class="mono">${dt(x.date)}</td><td>${x.v}/${x.max}</td><td>${x.p.toFixed(0)}%</td></tr>`).join('')||'<tr><td class="mut">No grades.</td></tr>'}</table></section>
  <section><h2>${L('PARTICIPATION BY SESSION','المشاركة لكل حصة')}</h2>${bars(partSessions(id).slice(-8).map(x=>({l:x.date,v:x.p,t:Math.round(x.p)+'%'})),100)}
  <h2 style="margin-top:14px">PRACTICAL SKILLS (1–10)</h2><table>${D.skills.filter(k=>!k.arch&&k.cls===s.cls).map(k=>`<tr><td>${esc(k.name)}</td><td><b>${sk[k.id]??'—'}</b></td><td class="mut">${esc((D.skillNotes||{})[id+'_'+k.id]||'')}</td></tr>`).join('')||'<tr><td class="mut">No skills defined.</td></tr>'}</table>${D.skills.filter(k=>!k.arch&&k.cls===s.cls).map(k=>{const h=D.skillAssess.filter(x=>x.stu===id&&x.skill===k.id&&x.n===10);return h.length>1?`<div class="lb" style="margin-top:8px">${esc(k.name)} — progress</div>${line(h.map(x=>({l:locDay(new Date(x.ts)),v:x.lvl})),110,10,'/10')}`:''}).join('')}</section></div>
  ${A.length?`<section><h2>ALERTS</h2>${A.map(x=>`<div class="al ${x.k}"><span class="tg">${x.sev}</span> ${esc(x.m)}</div>`).join('')}</section>`:''}
@@ -1322,8 +1457,8 @@ function profile(id){const s=D.students.find(x=>x.id===id);if(!s){pid=null;retur
 V.Students=()=>{if(pid)return profile(pid);const val=s=>stuSort==='avg'?avg(results(s.id)):stuSort==='att'?attStats(s.id).pct:null;const S=D.students.filter(s=>s.cls===D.curClass&&s.name.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>{if(stuSort==='name')return stuCmp(a,b);return (val(b)??-1)-(val(a)??-1)});
  return `${impP?impPrev():''}<section data-cf="stu"><h2>ADD STUDENT — type a name, press Enter</h2><div class="row"><input id="sn" data-enter="1" onkeydown="if(event.key==='Enter'){event.preventDefault();addStu()}" placeholder="Student name"><button class="btn pri" onclick="addStu()">Add</button></div>
  <div class="row"><label class="lb">SMART IMPORT (Excel / CSV: names, attendance, quiz grades) <input type="file" accept=".xlsx,.xls,.csv,.txt" onchange="imp(this)"></label><button class="btn" onclick="expStu()">Export CSV (this class)</button><button class="btn" onclick="expAllStu()">Export all classes (file per class)</button>${DA('allstudents','Delete all students')}</div></section>
- <section><h2>STUDENTS (${S.length})</h2><div class="row"><input data-enter="1" placeholder="Search" value="${esc(q)}" oninput="q=this.value;go(true)"><select aria-label="Sort" onchange="stuSort=this.value;go()">${[['name','Sort: list order'],['avg','Sort: quiz average'],['att','Sort: attendance']].map(o=>`<option value="${o[0]}" ${stuSort===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><button class="btn" onclick="resetOrd()">Reset order (A→Z)</button></div><p class="lb noexp">Drag the ⠿ handle to reorder (or focus it and press ↑ ↓). The order is used everywhere: attendance, quizzes, live and exports.</p><div class="wrap"><table><tr><th>#</th><th>NAME</th><th>AVG</th><th>TREND</th><th>ATT.</th><th></th></tr>
- ${S.map((s,i)=>{const m=avg(results(s.id));return `<tr data-id="${jsid(s.id)}"><td class="noexp" style="white-space:nowrap">${ordCtl(s,i,S.length)}</td><td>${nm(s)}</td><td>${m==null?'—':m.toFixed(1)+'%'}</td><td>${trend(s.id).c}</td><td>${(()=>{const p=attStats(s.id).pct;return p==null?'—':p.toFixed(0)+'%'})()}</td><td><button class="btn" onclick="del('student','${jsid(s.id)}',this)">Delete</button></td></tr>`}).join('')||'<tr><td class="mut">No students yet.</td></tr>'}</table></div></section>`};
+ <section><h2>STUDENTS (${S.length})</h2><div class="row"><input data-enter="1" placeholder="Search" value="${esc(q)}" oninput="q=this.value;go(true)"><select aria-label="Sort" onchange="stuSort=this.value;go()">${[['name','Sort: list order'],['avg','Sort: quiz average'],['att','Sort: attendance']].map(o=>`<option value="${o[0]}" ${stuSort===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><button class="btn" onclick="resetOrd()">Reset order (A→Z)</button></div><p class="lb noexp">Drag the ⠿ handle to reorder (or focus it and press ↑ ↓). The order is used everywhere: attendance, quizzes, live and exports.</p><div class="wrap"><table><tr><th>#</th><th>NAME</th><th>QUIZ AVG</th><th>EXAM AVG</th><th>QUIZ TREND</th><th>ATT.</th><th></th></tr>
+ ${S.map((s,i)=>{const m=avg(results(s.id));return `<tr data-id="${jsid(s.id)}"><td class="noexp" style="white-space:nowrap">${ordCtl(s,i,S.length)}</td><td>${nm(s)}</td><td>${m==null?'—':m.toFixed(1)+'%'}</td><td>${(()=>{const e=examAvg(s.id);return e==null?'—':e.toFixed(1)+'%'})()}</td><td>${trendK(s.id,'quiz').c}</td><td>${(()=>{const p=attStats(s.id).pct;return p==null?'—':p.toFixed(0)+'%'})()}</td><td><button class="btn" onclick="del('student','${jsid(s.id)}',this)">Delete</button></td></tr>`}).join('')||'<tr><td class="mut">No students yet.</td></tr>'}</table></div></section>`};
 let attSid=null,attMon=null,qOpen=null,stuSort='name',bkHide=(()=>{try{return Date.now()-(+localStorage.getItem('wt_bkLater')||0)<864e5}catch(e){return false}})(),impP=null,lvSess='all';
 V.Attendance=()=>{const ss=D.sessions.filter(x=>x.cls===D.curClass).sort((a,b)=>b.date.localeCompare(a.date));const ok=id=>id&&D.sessions.find(x=>x.id===id&&x.cls===D.curClass);const sid=ok(attSid)?attSid:ok(D.cur)?D.cur:(ss[0]||{}).id;const cs=D.sessions.find(x=>x.id===sid);const m=D.att[sid]||{};
  const cb=(s,v)=>`<td style="text-align:center"><input type="checkbox" aria-label="${v} ${esc(s.name)}" ${m[s.id]===v||(v==='Present'&&m[s.id]==='Late')?'checked':''} onchange="setAtt(this,'${sid}','${jsid(s.id)}','${v}')"></td>`;
@@ -1335,7 +1470,7 @@ V.Quiz=()=>`<section data-cf="quiz"><div class="row"><h2 style="margin:0;flex:1"
  ${D.assess.filter(a=>a.cls===D.curClass).slice().reverse().map((a,i)=>{const op=qOpen===null?i===0:qOpen===a.id;const v=Object.values(a.scores).filter(x=>x!==''&&x!=null).map(Number),sd=v.slice().sort((x,y)=>x-y),med=v.length?(sd[Math.floor((v.length-1)/2)]+sd[Math.ceil((v.length-1)/2)])/2:null,dis=a.closed?'disabled':'';
  return `<section><div class="row"><button class="qt" aria-expanded="${op}" onclick="qOpen=${op}?'':'${jsid(a.id)}';go()">${op?'▾':'▸'} ${esc(a.title)} <span class="lb">${dt(a.date)} · MAX ${a.max} · ${a.closed?'CLOSED':'OPEN'} · ${v.length} graded</span></button><button class="btn ${a.closed?'':'pri'}" onclick="togQ('${jsid(a.id)}')">${a.closed?'Edit':'End'}</button>${DI('quiz',a.id)}</div>
  ${op?`<p class="lb">GRADED ${v.length}/${act().length} · MEAN ${v.length?(v.reduce((x,y)=>x+y,0)/v.length).toFixed(1):'—'} · MEDIAN ${med??'—'} · HIGH ${v.length?Math.max(...v):'—'} · LOW ${v.length?Math.min(...v):'—'} · PASS ${v.length?(100*v.filter(x=>100*x/a.max>=D.set.mid).length/v.length).toFixed(0)+'%':'—'}</p>
- <div class="list">${act().map(s=>`<div class="li"><span class="n">${esc(s.name)}</span><input type="number" step="any" style="width:80px" ${dis} value="${a.scores[s.id]??''}" placeholder="—" onchange="setSc('${jsid(a.id)}','${jsid(s.id)}',this)"></div>`).join('')}</div>`:''}</section>`}).join('')||'<section class="mut">No quizzes yet. Blank scores stay missing, never zero.</section>'}${D.assess.some(a=>a.cls===D.curClass)?DIALL('allquiz',L('Delete all quizzes','حذف كل الكويزات')):''}`;
+ <div class="list">${act().map(s=>`<div class="li"><span class="n">${esc(s.name)}</span><input type="number" step="any" style="width:80px" ${dis} value="${esc(a.scores[s.id]??'')}" placeholder="—" onchange="setSc('${jsid(a.id)}','${jsid(s.id)}',this)"></div>`).join('')}</div>`:''}</section>`}).join('')||'<section class="mut">No quizzes yet. Blank scores stay missing, never zero.</section>'}${D.assess.some(a=>a.cls===D.curClass)?DIALL('allquiz',L('Delete all quizzes','حذف كل الكويزات')):''}`;
 // ===================================================================
 //  BEHAVIOR  — independent: only the behavior score, with a dated history
 // ===================================================================
@@ -1370,16 +1505,15 @@ function bonDel(eid){D.bonusLog=(D.bonusLog||[]).filter(b=>b.id!==eid);save();go
 window.partDim=window.partDim||'part';
 const sessPct=net=>Math.round(100*clamp(net,0,pTarget())/pTarget());
 V.Live=()=>{const cur=D.sessions.find(x=>x.id===D.cur&&x.cls===D.curClass);
- const dimBar=`<div class="row dimbar" role="group" aria-label="${L('What are you scoring?','بتقيّم إيه؟')}"><span class="lb">${L('Scoring','التقييم')}</span>${PDIMS.map(d=>`<button type="button" class="btn${window.partDim===d[0]?' pri':''}" aria-pressed="${window.partDim===d[0]}" onclick="window.partDim='${d[0]}';go(true)">${L(d[1],d[2])}</button>`).join('')}</div>`;
- if(!cur||cur.status==='Ended')return `<section><div class="row"><h2 style="margin:0;flex:1">${L('PARTICIPATION TRACKER','تتبع المشاركة')}</h2></div><p class="lb">${L('Tap + or − per student during a session: participation, engagement and teamwork. Absent students are never scored, and this tracker never changes behavior, academic or bonus scores.','اضغط + أو − لكل طالب أثناء الحصة: مشاركة وتفاعل وعمل جماعي. الغايب مبيتقيّمش، والتتبع ده مبيغيّرش درجات السلوك أو الأكاديمي أو المكافآت.')}</p><div class="row"><input type="date" id="sd" value="${today()}"><input id="st" data-enter="1" onkeydown="if(event.key==='Enter')newSess()" placeholder="${L('Topic (optional)','الموضوع (اختياري)')}"><button class="btn pri" onclick="newSess()">${L('Start session','ابدأ حصة')}</button></div>
+ if(!cur||cur.status==='Ended')return `<section><div class="row"><h2 style="margin:0;flex:1">${L('PARTICIPATION TRACKER','تتبع المشاركة')}</h2></div><p class="lb">${L('Tap + or − per student during a session to record participation. Absent students are never scored, and this tracker never changes behavior, academic or bonus scores.','اضغط + أو − لكل طالب أثناء الحصة لتسجيل المشاركة. الغايب مبيتقيّمش، والتتبع ده مبيغيّرش درجات السلوك أو الأكاديمي أو المكافآت.')}</p><div class="row"><input type="date" id="sd" value="${today()}"><input id="st" data-enter="1" onkeydown="if(event.key==='Enter')newSess()" placeholder="${L('Topic (optional)','الموضوع (اختياري)')}"><button class="btn pri" onclick="newSess()">${L('Start session','ابدأ حصة')}</button></div>
  ${D.sessions.filter(x=>x.cls===D.curClass).reverse().map(s=>`<div class="li"><span class="n">${dt(s.date)} ${esc(s.topic||'')} <span class="lb">${s.status}</span></span><button class="btn" onclick="D.cur='${jsid(s.id)}';save();go()">${L('Open','فتح')}</button>${DI('session',s.id)}</div>`).join('')||`<span class="mut">${L('No sessions yet.','لا توجد حصص بعد.')}</span>`}${D.sessions.some(x=>x.cls===D.curClass)?DIALL('allsessions',L('Delete all sessions','حذف كل الحصص')):''}</section>`+(cur?logView(cur):'');
- return `<section><div class="row livebar"><b>${L('SESSION','الحصة')} ${cur.date} ${esc(cur.topic||'')}</b><input data-enter="1" placeholder="${L('Search','بحث')}" value="${esc(q)}" oninput="q=this.value;go(true)"><button class="btn" onclick="undo()">${L('Undo last','تراجع')}</button><select aria-label="${L('Columns','الأعمدة')}" onchange="D.set.liveCols=this.value;save();go()">${['auto','1','2','3'].map(o=>`<option value="${o}" ${(D.set.liveCols||'auto')===o?'selected':''}>${o==='auto'?L('Columns: auto','أعمدة: تلقائي'):L('Columns: ','أعمدة: ')+o}</option>`).join('')}</select><button class="btn" onclick="endS()">${L('End session','إنهاء الحصة')}</button></div>${dimBar}
+ return `<section><div class="row livebar"><b>${L('SESSION','الحصة')} ${esc(cur.date)} ${esc(cur.topic||'')}</b><input data-enter="1" placeholder="${L('Search','بحث')}" value="${esc(q)}" oninput="q=this.value;go(true)"><button class="btn" onclick="undo()">${L('Undo last','تراجع')}</button><select aria-label="${L('Columns','الأعمدة')}" onchange="D.set.liveCols=this.value;save();go()">${['auto','1','2','3'].map(o=>`<option value="${o}" ${(D.set.liveCols||'auto')===o?'selected':''}>${o==='auto'?L('Columns: auto','أعمدة: تلقائي'):L('Columns: ','أعمدة: ')+o}</option>`).join('')}</select><button class="btn" onclick="endS()">${L('End session','إنهاء الحصة')}</button></div>
  <div class="lg" style="grid-template-columns:${!D.set.liveCols||D.set.liveCols==='auto'?'repeat(auto-fill,minmax(300px,1fr))':`repeat(${D.set.liveCols},1fr)`}">${act().filter(s=>s.name.toLowerCase().includes(q.toLowerCase())).map(s=>{const ab=((D.att[cur.id]||{})[s.id]==='Absent');
-  return `<div class="li" id="st${jsid(s.id)}"><span class="n">${esc(s.name)}${ab?` <span class="tg lo">${L('absent','غائب')}</span>`:''}</span><button class="pm minus" aria-label="${L('Negative note for','ملاحظة سلبية لـ')} ${esc(s.name)}" onclick="ev('${jsid(s.id)}',-1)">−</button><span class="sc" id="sc${jsid(s.id)}">${sessScore(cur.id,s.id)}</span><button class="pm plus" aria-label="${L('Positive note for','ملاحظة إيجابية لـ')} ${esc(s.name)}" onclick="ev('${jsid(s.id)}',1)">+</button><span class="lb pp" id="pp${jsid(s.id)}" title="${L('Share of the full-marks target','نسبة من الهدف')}">${sessPct(sessScore(cur.id,s.id))}%</span></div>`}).join('')||`<span class="mut">${L('Add students first.','ضيف طلاب الأول.')}</span>`}</div></section>`+logView(cur)};
+  return `<div class="li" id="st${jsid(s.id)}"><span class="n">${esc(s.name)}${ab?` <span class="tg lo">${L('absent','غائب')}</span>`:''}</span><button class="pm minus" aria-label="${L('Negative note for','ملاحظة سلبية لـ')} ${esc(s.name)}" onclick="ev('${jsid(s.id)}',-1)">−</button><span class="sc" id="sc${jsid(s.id)}">${sessScore(cur.id,s.id)}</span><button class="pm plus" aria-label="${L('Positive note for','ملاحظة إيجابية لـ')} ${esc(s.name)}" onclick="ev('${jsid(s.id)}',1)">+</button></div>`}).join('')||`<span class="mut">${L('Add students first.','ضيف طلاب الأول.')}</span>`}</div></section>`+logView(cur)};
 V.Participation=V.Live;
 function ev(stu,sign){const cur=D.sessions.find(x=>x.id===D.cur);if(!cur||cur.status!=='Active')return;const k=stu+sign;if(busy[k]&&Date.now()-busy[k]<80)return;busy[k]=Date.now();
- D.events.push({id:uid(),stu,sess:cur.id,pts:sign>0?D.set.bonus:D.set.pen,ts:Date.now(),reversed:false,dim:window.partDim||'part'});save();
- const el=document.getElementById('sc'+stu);if(el){const n=sessScore(cur.id,stu);el.textContent=n;const pp=document.getElementById('pp'+stu);if(pp)pp.textContent=sessPct(n)+'%';const r=document.getElementById('st'+stu);r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),250)}
+ D.events.push({id:uid(),stu,sess:cur.id,pts:sign>0?D.set.bonus:D.set.pen,ts:Date.now(),reversed:false,dim:'part'});save();
+ const el=document.getElementById('sc'+stu);if(el){const n=sessScore(cur.id,stu);el.textContent=n;const r=document.getElementById('st'+stu);r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),250)}
  const lg=document.getElementById('log');if(lg)lg.outerHTML=logView(cur)}
 // ---- dashboard board for participation ----
 function partBoard(){const ss=D.sessions.filter(x=>x.cls===D.curClass&&partTracked(D.curClass).some(y=>y.id===x.id)).sort((a,b)=>b.date.localeCompare(a.date));
@@ -1390,31 +1524,37 @@ function partBoard(){const ss=D.sessions.filter(x=>x.cls===D.curClass&&partTrack
  <div class="stats"><div><div class="lb">${L('CLASS PARTICIPATION','مشاركة الفصل')}</div><div class="big">${avgP==null?'—':Math.round(avgP)+'%'}</div></div><div><div class="lb">${L('TRACKED SESSIONS','حصص متتبعة')}</div><div class="big">${partTracked(D.curClass).length}</div></div><div><div class="lb">${L('PARTICIPATING','مشاركين')}</div><div class="big">${good.length}/${R.length}</div></div><div><div class="lb">${L('NEED ENCOURAGEMENT','محتاجين تشجيع')}</div><div class="big">${low.length}</div></div><div><div class="lb">${L('NOT TRACKED YET','لم يتم تتبعهم')}</div><div class="big">${N.length}</div></div></div>
  <div class="ch"><section><h2>${L('Top participants','الأكثر مشاركة')}</h2>${bars(W.slice(0,10).map(r=>({l:r.s.name,v:r.pct,t:Math.round(r.pct)+'%',c:`openStu('${jsid(r.s.id)}')`})),100)}</section>
  <section><h2>${L('Needs encouragement','محتاجين تشجيع')} (${low.length+N.length})</h2>${low.slice().reverse().map(r=>`<div class="li"><span class="n">${nm(r.s)}</span><b>${Math.round(r.pct)}%</b></div>`).join('')}${N.map(r=>`<div class="li"><span class="n">${nm(r.s)}</span><span class="lb">${L('not tracked yet','لم يتم تتبعه')}</span></div>`).join('')||''}${low.length+N.length?'':`<span class="mut">${L('Everyone is at or above the participation mark.','الكل فوق حد المشاركة.')}</span>`}</section></div>
- <section><h2>${L('Participation ranking','ترتيب المشاركة')}</h2><div class="wrap"><table><tr><th>#</th><th>${L('NAME','الاسم')}</th><th>${L('PARTICIPATION','المشاركة')}</th><th>${L('LEVEL','المستوى')}</th><th>+</th><th>−</th><th>${PDIMS.map(d=>L(d[1].slice(0,4).toUpperCase(),d[2])).join(' / ')}</th><th>${L('SESSIONS','الحصص')}</th></tr>${(()=>{let rk=0,last;return W.map((r,i)=>{const k=Math.round(r.pct);if(k!==last)rk=i+1;last=k;return `<tr><td>${rk}</td><td>${nm(r.s)}</td><td><b>${k}%</b></td><td><span class="tg ${r.tier[1]}">${L(r.tier[0],{High:'مرتفع',Medium:'متوسط',Low:'منخفض'}[r.tier[0]])}</span></td><td>${r.b}</td><td>${r.p}</td><td>${PDIMS.map(d=>fmt(r.d[d[0]])).join(' / ')}</td><td>${r.n}</td></tr>`}).join('')})()||`<tr><td class="mut">${L('No participation tracked yet.','لا توجد مشاركة متتبعة بعد.')}</td></tr>`}</table></div></section>`}
+ <section><h2>${L('Participation ranking','ترتيب المشاركة')}</h2><div class="wrap"><table><tr><th>#</th><th>${L('NAME','الاسم')}</th><th>${L('PARTICIPATION','المشاركة')}</th><th>${L('LEVEL','المستوى')}</th><th>+</th><th>−</th><th>${L('SESSIONS','الحصص')}</th></tr>${(()=>{let rk=0,last;return W.map((r,i)=>{const k=Math.round(r.pct);if(k!==last)rk=i+1;last=k;return `<tr><td>${rk}</td><td>${nm(r.s)}</td><td><b>${k}%</b></td><td><span class="tg ${r.tier[1]}">${L(r.tier[0],{High:'مرتفع',Medium:'متوسط',Low:'منخفض'}[r.tier[0]])}</span></td><td>${r.b}</td><td>${r.p}</td><td>${r.n}</td></tr>`}).join('')})()||`<tr><td class="mut">${L('No participation tracked yet.','لا توجد مشاركة متتبعة بعد.')}</td></tr>`}</table></div></section>`}
 // ===================================================================
 //  DASHBOARD — academic ranking (Top 5 / Bottom 5), attendance, participation, behavior. PDF export only.
 // ===================================================================
-V.Dashboard=()=>{const S=act(),rows=S.map(s=>({s,m:acadScore(s.id),tr:trend(s.id)}));
- const ranked=rows.filter(x=>x.m!=null).sort((a,b)=>b.m-a.m||String(a.s.name).localeCompare(String(b.s.name),'ar'));
+window.acadView=window.acadView||'quiz';
+V.Dashboard=()=>{const S=act(),hasQ=D.assess.some(a=>a.cls===D.curClass&&a.max>0),hasE=(D.exams||[]).some(a=>a.cls===D.curClass&&a.max>0);
+ let K=window.acadView||'quiz';if(K==='exam'&&!hasE&&hasQ)K='quiz';if(K==='quiz'&&!hasQ&&hasE)K='exam';
+ const KT=K==='exam'?L('EXAMS','الامتحانات'):L('QUIZZES','الكويزات'),KL=K==='exam'?L('Exams','الامتحانات'):L('Quizzes','الكويزات');
+ const rows=S.map(s=>({s,m:kindAvg(s.id,K),tr:trendK(s.id,K)})),ranked=rows.filter(x=>x.m!=null).sort((a,b)=>b.m-a.m||String(a.s.name).localeCompare(String(b.s.name),'ar'));
  const tiers={High:[],Medium:[],Low:[]};ranked.forEach(x=>tiers[tier(x.m)[0]].push(x));
- const clsAvg=ranked.length?mean(ranked.map(x=>x.m)):null,ats=S.map(s=>attStats(s.id).pct).filter(x=>x!=null),bps=S.map(s=>behPct(s.id)).filter(x=>x!=null),pps=S.map(s=>partPct(s.id)).filter(x=>x!=null);
+ const cm=k=>{const v=S.map(s=>kindAvg(s.id,k)).filter(x=>x!=null);return v.length?mean(v):null},pc=v=>v==null?'—':v.toFixed(0)+'%';
+ const ats=S.map(s=>attStats(s.id).pct).filter(x=>x!=null),bps=S.map(s=>behPct(s.id)).filter(x=>x!=null),pps=S.map(s=>partPct(s.id)).filter(x=>x!=null);
  const ss=D.sessions.filter(x=>x.cls===D.curClass).sort(byDate);
- const asm=D.assess.filter(a=>a.cls===D.curClass&&a.max>0).map(a=>({a,ex:false})).concat((D.exams||[]).filter(a=>a.cls===D.curClass&&a.max>0).map(a=>({a,ex:true}))).sort((x,y)=>byDate(x.a,y.a));
- const qa=asm.map(({a,ex})=>{const v=S.map(s=>ex?exPct(a,s.id):(a.scores[s.id]===''||a.scores[s.id]==null||!isFinite(+a.scores[s.id])?null:100*a.scores[s.id]/a.max)).filter(x=>x!=null);return v.length?{l:a.title,v:mean(v)}:null}).filter(Boolean);
+ const src=K==='exam'?(D.exams||[]).filter(a=>a.cls===D.curClass&&a.max>0).sort(byDate):D.assess.filter(a=>a.cls===D.curClass&&a.max>0).sort(byDate);
+ const qa=src.map(a=>{const v=S.map(s=>K==='exam'?exPct(a,s.id):(a.scores[s.id]===''||a.scores[s.id]==null||!isFinite(+a.scores[s.id])?null:100*a.scores[s.id]/a.max)).filter(x=>x!=null);return v.length?{l:a.title,v:mean(v)}:null}).filter(Boolean);
  const att=ss.map(s=>{const m=D.att[s.id]||{},p=S.filter(x=>m[x.id]==='Present'||m[x.id]==='Late').length,ab=S.filter(x=>m[x.id]==='Absent').length,tt=p+ab;return tt?{l:s.date,v:100*p/tt,t:Math.round(100*p/tt)+'%'}:null}).filter(Boolean);
  const li=a=>a.map((x,i)=>`<div class="li"><span class="mono mut">${i+1}</span><span class="n">${nm(x.s)}</span><b>${x.m.toFixed(1)}%</b></div>`).join('')||`<span class="mut">${L('No graded students yet.','لا يوجد طلاب لديهم درجات بعد.')}</span>`;
  const top5=ranked.slice(0,5),bot5=ranked.length>5?ranked.slice(Math.max(5,ranked.length-5)).reverse():[];
+ const vb=(k,t,on)=>`<button type="button" class="btn${K===k?' pri':''}" aria-pressed="${K===k}" ${on?'':'disabled'} onclick="window.acadView='${k}';go(true)">${t}</button>`;
  return `<div class="row noexp"><button class="btn" onclick="clsReport()">${L('Class report','تقرير الفصل')}</button><button class="btn" onclick="exportXlsx()">${L('Export Excel','تصدير Excel')}</button><button class="btn pri" onclick="exportView('dash','pdf',null,this)">${L('Dashboard PDF','لوحة المعلومات PDF')}</button><span class="lb">${L('Opens as a file — print it or save as PDF','بيفتح كملف — اطبعه أو احفظه PDF')}</span></div>
- <div class="stats"><div><div class="lb">${L('ACTIVE STUDENTS','الطلاب النشطين')}</div><div class="big">${S.length}</div></div><div><div class="lb">${L('ACADEMIC AVERAGE','المتوسط الأكاديمي')}</div><div class="big">${clsAvg==null?'—':clsAvg.toFixed(0)+'%'}</div></div><div><div class="lb">${L('ATTENDANCE','الحضور')}</div><div class="big">${ats.length?mean(ats).toFixed(0)+'%':'—'}</div></div><div><div class="lb">${L('BEHAVIOR','السلوك')}</div><div class="big">${bps.length?mean(bps).toFixed(0)+'%':'—'}</div></div><div><div class="lb">${L('PARTICIPATION','المشاركة')}</div><div class="big">${pps.length?mean(pps).toFixed(0)+'%':'—'}</div></div><div><div class="lb">${L('OPEN ALERTS','تنبيهات مفتوحة')}</div><div class="big">${alerts().filter(a=>a.k!=='pos'&&a.st!=='resolved').length}</div></div></div>
- <div class="ch"><section><h2>${L('Performance levels','مستويات الأداء')}</h2>${donut([{l:'High',col:'#1fae98'},{l:'Medium',col:'#f6c744'},{l:'Low',col:'#111111'}].map(x=>({...x,v:tiers[x.l].length,c:`dTier='${x.l}';go()`})))}
- <p class="lb">${L('Academic score (quizzes + exams): High','الدرجة الأكاديمية (كويزات + امتحانات): مرتفع')} ≥ ${D.set.hi}% · ${L('Medium','متوسط')} ≥ ${D.set.mid}% · ${L('Low below. Click a slice for names.','منخفض أقل. اضغط على جزء لعرض الأسماء.')}</p></section>
- <section><h2>${L('Academic average over time (%)','المتوسط الأكاديمي عبر الزمن (%)')}</h2>${line(qa)}</section>
+ <div class="stats"><div><div class="lb">${L('ACTIVE STUDENTS','الطلاب النشطين')}</div><div class="big">${S.length}</div></div><div><div class="lb">${L('QUIZ AVERAGE','متوسط الكويزات')}</div><div class="big">${pc(cm('quiz'))}</div></div><div><div class="lb">${L('EXAM AVERAGE','متوسط الامتحانات')}</div><div class="big">${pc(cm('exam'))}</div></div><div><div class="lb">${L('ATTENDANCE','الحضور')}</div><div class="big">${ats.length?pc(mean(ats)):'—'}</div></div><div><div class="lb">${L('BEHAVIOR','السلوك')}</div><div class="big">${bps.length?pc(mean(bps)):'—'}</div></div><div><div class="lb">${L('PARTICIPATION','المشاركة')}</div><div class="big">${pps.length?pc(mean(pps)):'—'}</div></div><div><div class="lb">${L('OPEN ALERTS','تنبيهات مفتوحة')}</div><div class="big">${alerts().filter(a=>a.k!=='pos'&&a.st!=='resolved').length}</div></div></div>
+ <div class="row noexp" role="group" aria-label="${L('Academic view','العرض الأكاديمي')}"><span class="lb">${L('Academic view (quizzes and exams are never added together)','العرض الأكاديمي (الكويزات والامتحانات لا تُجمع معاً)')}</span>${vb('quiz',L('Quizzes','الكويزات'),hasQ)}${vb('exam',L('Exams','الامتحانات'),hasE)}</div>
+ <div class="ch"><section><h2>${L('Performance levels','مستويات الأداء')} — ${KL}</h2>${donut([{l:'High',col:'#0a3d52'},{l:'Medium',col:'#f8a705'},{l:'Low',col:'#111111'}].map(x=>({...x,v:tiers[x.l].length,c:`dTier='${x.l}';go()`})))}
+ <p class="lb">${KL}: ${L('High','مرتفع')} ≥ ${D.set.hi}% · ${L('Medium','متوسط')} ≥ ${D.set.mid}% · ${L('Low below. Click a slice for names.','منخفض أقل. اضغط على جزء لعرض الأسماء.')}</p></section>
+ <section><h2>${L('Average over time (%)','المتوسط عبر الزمن (%)')} — ${KL}</h2>${line(qa)}</section>
  <section><h2>${L('Attendance per session (%)','الحضور لكل حصة (%)')}</h2>${cols(att.slice(-8),0,100)}</section></div>
- ${dTier?`<section><h2>${dTier.toUpperCase()} LEVEL STUDENTS <a class="nm" onclick="dTier=null;go()">clear</a></h2>${li(tiers[dTier])}</section>`:''}
+ ${dTier?`<section><h2>${dTier.toUpperCase()} LEVEL STUDENTS — ${KT} <a class="nm" onclick="dTier=null;go()">clear</a></h2>${li(tiers[dTier])}</section>`:''}
  ${partBoard()}
  ${typeof plansBoard==='function'?plansBoard():''}
- <div class="ch"><section><h2>TOP 5 — ${L('ACADEMIC SCORE','الدرجة الأكاديمية')}</h2>${li(top5)}</section><section><h2>BOTTOM 5 — ${L('ACADEMIC SCORE','الدرجة الأكاديمية')}</h2>${bot5.length?li(bot5):`<span class="mut">${L('Shown when more than 5 students are graded.','بتظهر لما يكون عدد الطلاب المصححين أكتر من 5.')}</span>`}</section></div>
- <section><h2>ALL STUDENTS — ${L('ranked by academic score · click a name for the full record','مرتبين حسب الدرجة الأكاديمية · اضغط على الاسم لعرض السجل الكامل')}</h2><div class="wrap"><table><tr><th>#</th><th>${L('NAME','الاسم')}</th><th>${L('ACADEMIC','أكاديمي')}</th><th>${L('QUIZ','كويز')}</th><th>${L('EXAM','امتحان')}</th><th>${L('LEVEL','المستوى')}</th><th>${L('TREND','الاتجاه')}</th><th>${L('ATT.','حضور')}</th><th>${L('BEHAVIOR','السلوك')}</th><th>${L('PARTICIP.','المشاركة')}</th><th>${L('BONUS','مكافآت')}</th></tr>${rankQuiz(rows).map(({r,rk})=>{const a=attStats(r.s.id),q=quizAvg(r.s.id),e=examAvg(r.s.id),pp=partPct(r.s.id),bt=bonusTot(r.s.id);return `<tr><td>${rk}</td><td>${nm(r.s)}</td><td><b>${r.m==null?'—':r.m.toFixed(1)+'%'}</b></td><td>${q==null?'—':q.toFixed(0)+'%'}</td><td>${e==null?'—':e.toFixed(0)+'%'}</td><td>${r.m==null?'—':`<span class="tg ${tier(r.m)[1]}">${tier(r.m)[0]}</span>`}</td><td>${r.tr.c}</td><td>${a.pct==null?'—':a.pct.toFixed(0)+'%'}</td><td>${behTxt(r.s.id)}</td><td>${pp==null?'—':pp.toFixed(0)+'%'}</td><td>${bt==null?'—':fmt(bt)}</td></tr>`}).join('')||`<tr><td class="mut">${L('No students yet.','لا يوجد طلاب بعد.')}</td></tr>`}</table></div></section>`};
+ <div class="ch"><section><h2>TOP 5 — ${KT}</h2>${li(top5)}</section><section><h2>BOTTOM 5 — ${KT}</h2>${bot5.length?li(bot5):`<span class="mut">${L('Shown when more than 5 students are graded.','بتظهر لما يكون عدد الطلاب المصححين أكتر من 5.')}</span>`}</section></div>
+ <section><h2>ALL STUDENTS — ${L('ranked by','مرتبين حسب')} ${K==='exam'?L('exam','امتحان'):L('quiz','كويز')} ${L('average · click a name for the full record','· اضغط على الاسم لعرض السجل الكامل')}</h2><div class="wrap"><table><tr><th>#</th><th>${L('NAME','الاسم')}</th><th>${L('QUIZ','كويز')}</th><th>${L('EXAM','امتحان')}</th><th>${L('LEVEL','المستوى')} (${KL})</th><th>${L('TREND','الاتجاه')} (${KL})</th><th>${L('ATT.','حضور')}</th><th>${L('BEHAVIOR','السلوك')}</th><th>${L('PARTICIP.','المشاركة')}</th><th>${L('BONUS','مكافآت')}</th></tr>${rankBy(rows,K).map(({r,rk})=>{const a=attStats(r.s.id),q=quizAvg(r.s.id),e=examAvg(r.s.id),pp=partPct(r.s.id),bt=bonusTot(r.s.id);return `<tr><td>${rk}</td><td>${nm(r.s)}</td><td>${q==null?'—':(K==='quiz'?'<b>'+q.toFixed(1)+'%</b>':q.toFixed(1)+'%')}</td><td>${e==null?'—':(K==='exam'?'<b>'+e.toFixed(1)+'%</b>':e.toFixed(1)+'%')}</td><td>${r.m==null?'—':`<span class="tg ${tier(r.m)[1]}">${tier(r.m)[0]}</span>`}</td><td>${r.tr.c}</td><td>${a.pct==null?'—':a.pct.toFixed(0)+'%'}</td><td>${behTxt(r.s.id)}</td><td>${pp==null?'—':pp.toFixed(0)+'%'}</td><td>${bt==null?'—':fmt(bt)}</td></tr>`}).join('')||`<tr><td class="mut">${L('No students yet.','لا يوجد طلاب بعد.')}</td></tr>`}</table></div></section>`};
 
 function logView(cur){return '';const L=D.events.filter(e=>e.sess===cur.id).slice().reverse();
  return `<section id="log"><h2>EVENT LOG</h2><table>${L.slice(0,40).map(e=>`<tr class="${e.reversed?'mut':''}"><td class="mono">${new Date(e.ts).toLocaleTimeString('en-GB',{timeZone:'Africa/Cairo'})}</td><td>${esc((D.students.find(s=>s.id===e.stu)||{}).name)}</td><td>${e.pts>0?'Bonus +':'Penalty '}${e.pts}</td><td>${e.reversed?'reversed':''}</td></tr>`).join('')||'<tr><td class="mut">No events yet.</td></tr>'}</table></section>`}
@@ -1445,14 +1585,14 @@ function newSess(){const s={id:uid(),date:document.getElementById('sd').value||t
 function endS(){D.sessions.find(x=>x.id===D.cur).status='Ended';save();go();if(D.set.autoXls!==false)exportXlsx(true)}
 function addStu(){const n=sn.value.trim();if(!n)return;
  const cl=D.students.filter(s=>s.cls===D.curClass),ns={id:uid(),name:n,code:nextCode(),cls:D.curClass,status:'Active'};if(cl.length&&cl.every(s=>s.ord!=null))ns.ord=Math.max(...cl.map(s=>s.ord))+1;D.students.push(ns);save();go();document.getElementById('sn').focus()}
-function togStu(id){const s=D.students.find(x=>x.id===id);s.status=s.status==='Active'?'Inactive':'Active';save();go()}
+function togStu(id){const s=D.students.find(x=>x.id===id);if(!s)return;s.status=s.status==='Active'?'Inactive':'Active';save();go()}
 function openStu(id){pid=id;tab='Students';go();window.scrollTo(0,0)}
 function setAtt(el,s,st,v){const box=el.closest('tr');if(el.checked)box.querySelectorAll('input').forEach(i=>{if(i!==el)i.checked=false});
  D.att[s]=D.att[s]||{};const old=D.att[s][st];if(el.checked)D.att[s][st]=v;else delete D.att[s][st];D.audit.push({ts:Date.now(),act:'att',s,st,old,v:D.att[s][st]});save()}
 function allP(s){act().forEach(x=>{D.att[s]=D.att[s]||{};if(!D.att[s][x.id])D.att[s][x.id]='Present'});save();go()}
 function setNote(stu,skill,v){D.skillNotes=D.skillNotes||{};D.skillNotes[stu+'_'+skill]=v;save()}
 function addCls(){const n=cn.value.trim();if(!n)return;if(D.classes.some(c=>c.name.toLowerCase()===n.toLowerCase())){alert('Class name already exists');return}const c={id:uid(),name:n};D.classes.push(c);D.curClass=c.id;save();go();document.getElementById('cn').focus()}
-function fixData(){D.reports=D.reports||[];D.exams=D.exams||[];D.behavior=D.behavior||{};if(!D.set.v3){D.bonusB=D.bonusB||{};D.bonusQ=D.bonusQ||{};D.bonusNote=D.bonusNote||{}}if(D.bonus&&!D.set.bv2){const m=D.set.bonusTo==='quiz'?D.bonusQ:D.bonusB;Object.keys(D.bonus).forEach(k=>{if(m[k]==null)m[k]=D.bonus[k]})}D.set.bv2=1;delete D.bonus;if(!D.set.xv2){D.set.xv2=1;D.set.autoXls=false}D.students.forEach(x=>delete x.photo);if(!D.classes.length){const c={id:uid(),name:'Class 1'};D.classes.push(c);D.curClass=c.id}
+function fixData(){stripProto(D);sanitizeData();D.reports=D.reports||[];D.exams=D.exams||[];D.behavior=D.behavior||{};if(!D.set.v3){D.bonusB=D.bonusB||{};D.bonusQ=D.bonusQ||{};D.bonusNote=D.bonusNote||{}}if(D.bonus&&!D.set.bv2){const m=D.set.bonusTo==='quiz'?D.bonusQ:D.bonusB;Object.keys(D.bonus).forEach(k=>{if(m[k]==null)m[k]=D.bonus[k]})}D.set.bv2=1;delete D.bonus;if(!D.set.xv2){D.set.xv2=1;D.set.autoXls=false}D.students.forEach(x=>delete x.photo);if(!D.classes.length){const c={id:uid(),name:'Class 1'};D.classes.push(c);D.curClass=c.id}
  if(!D.classes.find(c=>c.id===D.curClass))D.curClass=D.classes[0].id;
  [D.students,D.sessions,D.assess,D.skills].forEach(a=>a.forEach(x=>{if(!x.cls||!D.classes.find(c=>c.id===x.cls))x.cls=D.curClass}));migrateV3()}
 function renCls(id,v){v=v.trim();if(v){D.classes.find(c=>c.id===id).name=v;save();go()}}
@@ -1460,18 +1600,20 @@ function globalUndo(){if(RO||!undoStack.length)return;const snap=undoStack.pop()
 function setAl(i,st){const a=window.alv[i];D.alertSt=D.alertSt||{};if(st)D.alertSt[a.id]={st,sig:a.sg||a.m};else delete D.alertSt[a.id];save();go()}
 function RH0(title,body){return `<!DOCTYPE html><html dir="${D.set.lang==='ar'?'rtl':'ltr'}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:14px/1.5 "Segoe UI",Tahoma,sans-serif;max-width:800px;margin:24px auto;padding:0 16px;color:#111}h1{margin:0 0 4px}h2{font-size:15px;border-bottom:2px solid #111;padding-bottom:3px;margin-top:22px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:start}.k{display:inline-block;margin-inline-end:26px}.k b{display:block;font-size:22px}@media print{.np{display:none}}</style></head><body><button class="np" onclick="print()">Print / Save as PDF</button>${body}<p style="color:#666;font-size:12px">Made by mostafa saeed · ${dt(today())}</p></body></html>`}
 function RH(title,body){const h=RH0(title,body);return D.set.lang==='ar'?trHTML(h):h}
-function stuReport(id){const s=D.students.find(x=>x.id===id),it=acadItems(id),m=acadScore(id),tr=trend(id),a=attStats(id),sk=skillLatest(id),P=D.plans.filter(p=>p.stu===id),c=D.classes.find(x=>x.id===s.cls),pp=partPct(id),bt=bonusTot(id),RP=(D.recPlans||[]).filter(p=>p.stu===id);
- const body=`<h1>${esc(s.name)}</h1><p>${esc(c?c.name:'')}</p><div><span class="k">${L('Academic score','الدرجة الأكاديمية')}<b>${m==null?'—':m.toFixed(1)+'%'}</b></span><span class="k">${L('Level','المستوى')}<b>${m==null?'—':tier(m)[0]}</b></span><span class="k">${L('Trend','الاتجاه')}<b>${tr.c}</b></span><span class="k">${L('Attendance','الحضور')}<b>${a.pct==null?'—':a.pct.toFixed(0)+'%'}</b></span></div>
- <div><span class="k">${L('Behavior','السلوك')}<b>${behTxt(id)}</b></span><span class="k">${L('Participation','المشاركة')}<b>${pp==null?'—':pp.toFixed(0)+'%'}</b></span><span class="k">${L('Bonus (recognition only)','المكافآت (تقدير فقط)')}<b>${bt==null?'—':fmt(bt)}</b></span></div>
+function stuReport(id){const s=D.students.find(x=>x.id===id),r=results(id),ex=exResults(id),it=r.concat(ex).sort(byDate),qa=quizAvg(id),ea=examAvg(id),trq=trendK(id,'quiz'),tre=trendK(id,'exam'),a=attStats(id),sk=skillLatest(id),P=D.plans.filter(p=>p.stu===id),c=D.classes.find(x=>x.id===s.cls),pp=partPct(id),bt=bonusTot(id),RP=(D.recPlans||[]).filter(p=>p.stu===id);
+ const lv=v=>v==null?'—':tier(v)[0];
+ const body=`<h1>${esc(s.name)}</h1><p>${esc(c?c.name:'')}</p><div><span class="k">${L('Quiz average','متوسط الكويزات')}<b>${qa==null?'—':qa.toFixed(1)+'%'}</b></span><span class="k">${L('Quiz level / trend','مستوى / اتجاه الكويزات')}<b>${lv(qa)} · ${trq.c}</b></span><span class="k">${L('Exam average','متوسط الامتحانات')}<b>${ea==null?'—':ea.toFixed(1)+'%'}</b></span><span class="k">${L('Exam level / trend','مستوى / اتجاه الامتحانات')}<b>${lv(ea)} · ${tre.c}</b></span></div>
+ <div><span class="k">${L('Attendance','الحضور')}<b>${a.pct==null?'—':a.pct.toFixed(0)+'%'}</b></span><span class="k">${L('Behavior','السلوك')}<b>${behTxt(id)}</b></span><span class="k">${L('Participation','المشاركة')}<b>${pp==null?'—':pp.toFixed(0)+'%'}</b></span><span class="k">${L('Bonus (recognition only)','المكافآت (تقدير فقط)')}<b>${bt==null?'—':fmt(bt)}</b></span></div>
  <h2>${L('Quizzes and exams','الكويزات والامتحانات')}</h2><table><tr><th>${L('Assessment','التقييم')}</th><th>${L('Type','النوع')}</th><th>${L('Date','التاريخ')}</th><th>${L('Score','الدرجة')}</th><th>%</th></tr>${it.map(x=>`<tr><td>${esc(x.t)}</td><td>${x.k==='exam'?L('Exam','امتحان'):L('Quiz','كويز')}</td><td>${dt(x.date)}</td><td>${x.v}/${x.max}</td><td>${x.p.toFixed(0)}%</td></tr>`).join('')||`<tr><td>${L('No grades','لا توجد درجات')}</td></tr>`}</table>
  <h2>${L('Practical skills (1–10)','المهارات العملية (من 10)')}</h2><table>${D.skills.filter(k=>!k.arch&&k.cls===s.cls).map(k=>`<tr><td>${esc(k.name)}</td><td>${sk[k.id]??'—'}</td><td>${esc((D.skillNotes||{})[id+'_'+k.id]||'')}</td></tr>`).join('')||`<tr><td>${L('None','لا يوجد')}</td></tr>`}</table>
  <h2>${L('Alerts','التنبيهات')}</h2>${alerts(id).filter(x=>x.st!=='resolved').map(x=>`<p>• ${esc(x.m)}</p>`).join('')||`<p>${L('None','لا يوجد')}</p>`}
  <h2>${L('Improvement plans (tracked)','خطط التحسين (متتبعة)')}</h2>${RP.map(p=>{const pr=planProgress(p),u=p.unit||'%',f=v=>v==null?'—':(u==='%'?Math.round(v)+'%':fmt(v)+u);return `<p><b>${esc(p.title)}</b> (${p.status==='active'?STL[pr.state][1](L):(p.outcome==='met'?L('target reached','تحقق الهدف'):L('closed','أُغلقت'))}): ${L('baseline','البداية')} ${f(p.baseline)} → ${L('now','الآن')} ${f(pr.cur)} → ${L('target','الهدف')} ${f(p.target)} · ${L('review on','المراجعة')} ${dt(p.due)}<br>${p.actions.map(x=>(x.done?'☑ ':'☐ ')+esc(x.t)).join('<br>')}</p>`}).join('')||`<p>${L('None','لا يوجد')}</p>`}
  <h2>${L('Development plans','خطط التطوير')}</h2>${P.map(p=>`<p><b>${esc(p.title)}</b> (${esc(p.status)}, due ${esc(p.due||'—')})<br>${esc(p.problem||'')}<br>Target: ${esc(p.target||'—')}<br>${esc(p.note||'')}</p>`).join('')||`<p>${L('None','لا يوجد')}</p>`}${s.notes?`<h2>${L('Instructor notes','ملاحظات المدرب')}</h2><p>${esc(s.notes)}</p>`:''}`;
  dl('report-'+s.name.replace(/[^\w\u0600-\u06FF]+/g,'_')+'.html',RH(s.name,body),'text/html')}
-function clsReport(){const S=act(),c=D.classes.find(x=>x.id===D.curClass),rows=S.map(s=>({s,m:acadScore(s.id),tr:trend(s.id),a:attStats(s.id),bp:behPct(s.id),pp:partPct(s.id),bt:bonusTot(s.id)})).sort((x,y)=>(y.m??-1)-(x.m??-1)),tc={High:0,Medium:0,Low:0};rows.forEach(x=>{if(x.m!=null)tc[tier(x.m)[0]]++});
- const body=`<h1>${esc(c?c.name:'Class')} — ${L('class report','تقرير الفصل')}</h1><p>${today()}</p><div><span class="k">${L('Students','الطلاب')}<b>${S.length}</b></span><span class="k">${L('High','مرتفع')}<b>${tc.High}</b></span><span class="k">${L('Medium','متوسط')}<b>${tc.Medium}</b></span><span class="k">${L('Low','منخفض')}<b>${tc.Low}</b></span></div>
- <h2>${L('Students','الطلاب')}</h2><table><tr><th>#</th><th>${L('Name','الاسم')}</th><th>${L('Academic','أكاديمي')}</th><th>${L('Level','المستوى')}</th><th>${L('Trend','الاتجاه')}</th><th>${L('Attendance','الحضور')}</th><th>${L('Behavior','السلوك')}</th><th>${L('Participation','المشاركة')}</th><th>${L('Bonus','مكافآت')}</th></tr>${rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.s.name)}</td><td>${x.m==null?'—':x.m.toFixed(1)+'%'}</td><td>${x.m==null?'—':tier(x.m)[0]}</td><td>${x.tr.c}</td><td>${x.a.pct==null?'—':x.a.pct.toFixed(0)+'%'}</td><td>${x.bp==null?'—':x.bp.toFixed(0)+'%'}</td><td>${x.pp==null?'—':x.pp.toFixed(0)+'%'}</td><td>${x.bt==null?'—':fmt(x.bt)}</td></tr>`).join('')}</table>
+function clsReport(){const S=act(),c=D.classes.find(x=>x.id===D.curClass),rows=S.map(s=>({s,q:quizAvg(s.id),e:examAvg(s.id),tq:trendK(s.id,'quiz'),te:trendK(s.id,'exam'),a:attStats(s.id),bp:behPct(s.id),pp:partPct(s.id),bt:bonusTot(s.id)})).sort((x,y)=>(y.q??-1)-(x.q??-1)),tc={High:0,Medium:0,Low:0};rows.forEach(x=>{if(x.q!=null)tc[tier(x.q)[0]]++});
+ const cm=k=>{const v=rows.map(x=>x[k]).filter(x=>x!=null);return v.length?(mean(v)).toFixed(1)+'%':'—'};
+ const body=`<h1>${esc(c?c.name:'Class')} — ${L('class report','تقرير الفصل')}</h1><p>${today()}</p><div><span class="k">${L('Students','الطلاب')}<b>${S.length}</b></span><span class="k">${L('Quiz average','متوسط الكويزات')}<b>${cm('q')}</b></span><span class="k">${L('Exam average','متوسط الامتحانات')}<b>${cm('e')}</b></span><span class="k">${L('Quiz levels High / Medium / Low','مستويات الكويزات مرتفع / متوسط / منخفض')}<b>${tc.High} / ${tc.Medium} / ${tc.Low}</b></span></div>
+ <h2>${L('Students','الطلاب')}</h2><table><tr><th>#</th><th>${L('Name','الاسم')}</th><th>${L('Quiz %','كويز %')}</th><th>${L('Quiz trend','اتجاه الكويز')}</th><th>${L('Exam %','امتحان %')}</th><th>${L('Exam trend','اتجاه الامتحان')}</th><th>${L('Attendance','الحضور')}</th><th>${L('Behavior','السلوك')}</th><th>${L('Participation','المشاركة')}</th><th>${L('Bonus','مكافآت')}</th></tr>${rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.s.name)}</td><td>${x.q==null?'—':x.q.toFixed(1)+'%'}</td><td>${x.tq.c}</td><td>${x.e==null?'—':x.e.toFixed(1)+'%'}</td><td>${x.te.c}</td><td>${x.a.pct==null?'—':x.a.pct.toFixed(0)+'%'}</td><td>${x.bp==null?'—':x.bp.toFixed(0)+'%'}</td><td>${x.pp==null?'—':x.pp.toFixed(0)+'%'}</td><td>${x.bt==null?'—':fmt(x.bt)}</td></tr>`).join('')}</table>
  <h2>${L('Alerts','التنبيهات')}</h2>${alerts().filter(a=>a.st!=='resolved'&&a.k!=='pos').map(a=>`<p>• <b>${esc(a.s.name)}</b>: ${esc(a.m)}</p>`).join('')||`<p>${L('None','لا يوجد')}</p>`}`;
  dl('class-report-'+today()+'.html',RH('Class report',body),'text/html')}
 function renStu(id,v){v=v.trim();if(v){D.students.find(x=>x.id===id).name=v;save();go()}}
@@ -1508,8 +1650,8 @@ function buildXlsx(){const wb=XLSX.utils.book_new(),S=act(),ss=D.sessions.filter
  // behavior columns are written only when someone has a behavior grade or bonus; bonus is already added into the grades
  const hasB=S.some(s=>behRaw(s.id)!=null),hasBo=S.some(s=>bonusTot(s.id)!=null);
  const OPT=(hasB?[{h:'Behavior',w:12,f:s=>C(behRaw(s.id)==null?'':pc(behRaw(s.id)),ST.cen)},{h:'Behavior %',w:12,f:s=>C(behPct(s.id)==null?'':Math.round(behPct(s.id)),ST.cen,PCT0)}]:[]).concat(hasBo?[{h:'Bonus (recognition only)',w:14,f:s=>C(bonusTot(s.id)==null?'':bonusTot(s.id),ST.cen)}]:[]);
- const head=fixHead(['#','Name'].concat(uniq(ss.map(slab)),['Present','Absent','Attendance %'],uniq(Q.map(a=>qTitle(a)+' (/'+a.max+')')),['Academic %','Participation %'],OPT.map(o=>o.h)));
- const body=S.map((s,i)=>{const m=ss.map(x=>{const v=(D.att[x.id]||{})[s.id]||'';return v==='Late'?'Present':v==='Excused'?'':v}),a=attStats(s.id),r=R.find(x=>x.s.id===s.id)||{pct:null},qa=acadScore(s.id);
+ const head=fixHead(['#','Name'].concat(uniq(ss.map(slab)),['Present','Absent','Attendance %'],uniq(Q.map(a=>qTitle(a)+' (/'+a.max+')')),['Quiz avg %','Participation %'],OPT.map(o=>o.h)));
+ const body=S.map((s,i)=>{const m=ss.map(x=>{const v=(D.att[x.id]||{})[s.id]||'';return v==='Late'?'Present':v==='Excused'?'':v}),a=attStats(s.id),r=R.find(x=>x.s.id===s.id)||{pct:null},qa=quizAvg(s.id);
   return[C(i+1,ST.cen),C(s.name,ST.val)].concat(m.map(v=>C(v,cs(ST.cen,v==='Present'?'C6EFCE':v==='Absent'?'FFC7CE':null))),
    [C(m.filter(v=>v==='Present'||v==='Late').length,ST.cen),C(m.filter(v=>v==='Absent').length,ST.cen),C(a.pct==null?'':Math.round(a.pct),ST.cen,PCT0)],
    Q.map(q=>{const v=q.scores[s.id],ok=okv(v);return C(ok?v:'',cs(ST.cen,ok?tf(100*v/q.max):null))}),
@@ -1517,13 +1659,13 @@ function buildXlsx(){const wb=XLSX.utils.book_new(),S=act(),ss=D.sessions.filter
  const nc=head.length,w0=[5,26].concat(ss.map(()=>14),[10,10,14],Q.map(()=>16),[14,14],OPT.map(o=>o.w)),ws0=mkws([head.map(x=>C(x,ST.th))].concat(body),w0,null,{0:{hpt:44}});
  ws0['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:Math.max(1,body.length),c:nc-1}})};XLSX.utils.book_append_sheet(wb,ws0,'Class data');
  // ---- sheet 2: Dashboard (same rows and order as before) ----
- const W=S.map(s=>({s,m:qGrade(s.id)})),G=W.filter(x=>x.m!=null).sort((a,b)=>b.m-a.m),all=Q.flatMap(q=>S.map(s=>q.scores[s.id]).filter(okv).map(v=>100*v/q.max)),at=S.map(s=>attStats(s.id).pct).filter(x=>x!=null),tc={High:0,Medium:0,Low:0};G.forEach(x=>tc[tier(x.m)[0]]++);
+ const W=S.map(s=>({s,m:quizAvg(s.id)})),G=W.filter(x=>x.m!=null).sort((a,b)=>b.m-a.m),all=Q.flatMap(q=>S.map(s=>q.scores[s.id]).filter(okv).map(v=>100*v/q.max)),at=S.map(s=>attStats(s.id).pct).filter(x=>x!=null),tc={High:0,Medium:0,Low:0};G.forEach(x=>tc[tier(x.m)[0]]++);
  const NC=5,rows=[],mg=[],hs={},Rw=(cells,h)=>{rows.push(cells);if(h)hs[rows.length-1]={hpt:h}},M=(c,n)=>mg.push({s:{r:rows.length-1,c},e:{r:rows.length-1,c:c+n-1}}),
  B=()=>Rw([C('')]),sec=t=>{Rw(span(t,ST.sec,NC),22);M(0,NC)},kv=(k,v,z)=>Rw([C(k,ST.lab),C(v,ST.val,z)],20),
  th=(...h)=>Rw(h.map(x=>C(x,ST.th)),24),
  lv={High:'C6EFCE',Medium:'FFEB9C',Low:'FFC7CE'};
  Rw(span('CLASS DASHBOARD',ST.title,NC),36);M(0,NC);kv('Class',cname(D.curClass));kv('Date',today());B();
- kv('Students',S.length);kv('Quizzes',Q.length);kv('Sessions',ss.length);kv('Class academic average %',G.length?pc(mean(G.map(x=>x.m))):'',PCT);kv('Attendance %',at.length?Math.round(at.reduce((a,b)=>a+b,0)/at.length):'',PCT0);B();
+ kv('Students',S.length);kv('Quizzes',Q.length);kv('Sessions',ss.length);kv('Class quiz average %',G.length?pc(mean(G.map(x=>x.m))):'',PCT);kv('Attendance %',at.length?Math.round(at.reduce((a,b)=>a+b,0)/at.length):'',PCT0);B();
  sec('PERFORMANCE LEVELS');th('Level','Students');
  ['High','Medium','Low'].forEach(k=>Rw([C(k,cs(ST.lab,lv[k])),C(tc[k],ST.cen)]));Rw([C('Not graded',ST.lab),C(S.length-G.length,ST.cen)]);B();
  const qr=[['Quiz','Date','Max','Graded','Average %','Highest %','Lowest %','Pass rate %'].map(x=>C(x,ST.th))];
@@ -1532,8 +1674,8 @@ function buildXlsx(){const wb=XLSX.utils.book_new(),S=act(),ss=D.sessions.filter
  sec('ATTENDANCE PER DAY');th('Day','Present','Absent','Not recorded','Present %');
  const SL=uniq(ss.map(slab));ss.forEach((x,i)=>{const m=D.att[x.id]||{},p=S.filter(s=>m[s.id]==='Present'||m[s.id]==='Late').length,ab=S.filter(s=>m[s.id]==='Absent').length;
   Rw([C(SL[i],ST.val),C(p,cs(ST.cen,p?'C6EFCE':null)),C(ab,cs(ST.cen,ab?'FFC7CE':null)),C(S.length-p-ab,ST.cen),C(p+ab?Math.round(100*p/(p+ab)):'',ST.cen,PCT0)])});B();
- sec('TOP 5 (academic score)');th('#','Name','Average %');G.slice(0,5).forEach((x,i)=>Rw([C(i+1,ST.cen),C(x.s.name,ST.val),C(pc(x.m),cs(ST.cen,tf(x.m)),PCT)]));B();
- sec('BOTTOM 5 (academic score)');th('#','Name','Average %');(G.length>5?G.slice(Math.max(5,G.length-5)).reverse():[]).forEach((x,i)=>Rw([C(i+1,ST.cen),C(x.s.name,ST.val),C(pc(x.m),cs(ST.cen,tf(x.m)),PCT)]));B();
+ sec('TOP 5 (quiz average)');th('#','Name','Average %');G.slice(0,5).forEach((x,i)=>Rw([C(i+1,ST.cen),C(x.s.name,ST.val),C(pc(x.m),cs(ST.cen,tf(x.m)),PCT)]));B();
+ sec('BOTTOM 5 (quiz average)');th('#','Name','Average %');(G.length>5?G.slice(Math.max(5,G.length-5)).reverse():[]).forEach((x,i)=>Rw([C(i+1,ST.cen),C(x.s.name,ST.val),C(pc(x.m),cs(ST.cen,tf(x.m)),PCT)]));B();
  sec('NEEDS ATTENTION');alerts().filter(a=>a.k!=='pos'&&a.st!=='resolved').forEach(a=>{Rw([C(a.s.name,ST.val)].concat(span(a.m,ST.val,NC-1)),Math.max(20,16*Math.ceil(len(a.m)/80)));M(1,NC-1)});B();
  const L2=R.filter(r=>r.pct!=null).sort((a,b)=>b.pct-a.pct);sec('PARTICIPATION (separate from academic, behavior and bonus)');th('#','Name','Participation %','Positive','Negative');
  L2.slice(0,5).forEach((r,i)=>Rw([C(i+1,ST.cen),C(r.s.name,ST.val),C(Math.round(r.pct),ST.cen,PCT0),C(r.b,ST.cen),C(r.p,ST.cen)]));
@@ -1544,8 +1686,8 @@ function buildXlsx(){const wb=XLSX.utils.book_new(),S=act(),ss=D.sessions.filter
 let xsTried=false;
 async function loadStyledXlsx(){if(xsTried)return;xsTried=true;await new Promise(r=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';s.onload=r;s.onerror=r;document.head.appendChild(s)})}
 function buildStuXlsx(id){const wb=XLSX.utils.book_new(),s=D.students.find(x=>x.id===id),ss=D.sessions.filter(x=>x.cls===s.cls).sort((a,b)=>a.date.localeCompare(b.date)),Q=D.assess.filter(a=>a.cls===s.cls).sort((a,b)=>a.date.localeCompare(b.date)),
- r=results(id),m=qGrade(id),tr=trend(id),a=attStats(id),sk=skillLatest(id),R0=partRows('all'),me=R0.find(x=>x.s.id===id)||{b:0,p:0,net:0,n:0,pct:null,d:{part:0,eng:0,team:0}},
- G=act().map(x=>({x,m:qGrade(x.id)})).filter(x=>x.m!=null).sort((p,q)=>q.m-p.m),rk=G.filter(x=>x.m>(m??-1)).length+1,lr=R0.filter(x=>x.pct!=null&&x.pct>(me.pct??-1)).length+1;
+ r=results(id),m=quizAvg(id),tr=trendK(id,'quiz'),a=attStats(id),sk=skillLatest(id),R0=partRows('all'),me=R0.find(x=>x.s.id===id)||{b:0,p:0,net:0,n:0,pct:null,d:{part:0,eng:0,team:0}},
+ G=act().map(x=>({x,m:quizAvg(x.id)})).filter(x=>x.m!=null).sort((p,q)=>q.m-p.m),rk=G.filter(x=>x.m>(m??-1)).length+1,lr=R0.filter(x=>x.pct!=null&&x.pct>(me.pct??-1)).length+1;
  const ARB=D.set.lang==='ar',L=(e,x)=>ARB?x:e,
  VV={Present:'حاضر',Absent:'غائب',Excused:'بعذر','Not Recorded':'غير مسجل',High:'مرتفع',Medium:'متوسط',Low:'منخفض',Improving:'في تحسن',Declining:'في تراجع',Stable:'مستقر','Insufficient Data':'بيانات غير كافية',Active:'جاري',Positive:'إيجابي'},
  tv=x=>ARB&&VV[x]?VV[x]:x,AL=ARB?'right':'left',
@@ -1581,8 +1723,9 @@ function buildStuXlsx(id){const wb=XLSX.utils.book_new(),s=D.students.find(x=>x.
  // key numbers (cards)
  sec(L('KEY NUMBERS','الملخص السريع'));
  const trf={Improving:'C6EFCE',Declining:'FFC7CE',Stable:'FFEB9C'}[tr.c]||null;
- R([L('Academic score','الدرجة الأكاديمية'),L('Level','المستوى'),L('Trend','الاتجاه'),L('Attendance','نسبة الحضور'),L('Rank in class','الترتيب في الفصل')].map(x=>C(x,ST.kl)),24);
+ R([L('Quiz average','متوسط الكويزات'),L('Level','المستوى'),L('Trend','الاتجاه'),L('Attendance','نسبة الحضور'),L('Rank in class','الترتيب في الفصل')].map(x=>C(x,ST.kl)),24);
  R([C(m==null?'—':pc(m),cs(ST.kv,tf(m)),PCT),C(m==null?'—':tv(tier(m)[0]),cs(ST.kv,tf(m))),C(tv(tr.c),cs(ST.kv,trf)),C(a.pct==null?'—':pc(a.pct),ST.kv,PCT),C(m==null?'—':rk+' / '+G.length,ST.kv)],32);
+kv(L('Exam average','متوسط الامتحانات'),examAvg(id)==null?'—':pc(examAvg(id)),PCT);
 {const bt=behTotal(id),bp=behPct(id);if(bt!=null){sec(L('BEHAVIOR','السلوك'));kv(L('Behavior','السلوك'),pc(bt));kv(L('Behavior %','نسبة السلوك'),pc(bp),PCT)}}
  // student info
  sec(L('STUDENT INFO','بيانات الطالب'));
@@ -1601,7 +1744,7 @@ function buildStuXlsx(id){const wb=XLSX.utils.book_new(),s=D.students.find(x=>x.
  kv(L('Recorded sessions','الحصص المسجلة'),a.tot);kv(L('Present','حاضر'),a.tot-a.ab);kv(L('Absent','غائب'),a.ab,null,a.ab?'FFC7CE':null);kv(L('Excused (not counted)','بعذر (غير محسوب)'),exc);kv(L('Not recorded (not counted)','غير مسجل (غير محسوب)'),ss.length-a.tot-exc);kv(L('Attendance % (recorded sessions only)','نسبة الحضور % (الحصص المسجلة فقط)'),a.pct==null?'—':pc(a.pct),PCT);
  // participation (separate from every other category)
  sec(L('PARTICIPATION (separate from academic, behavior and bonus)','المشاركة (منفصلة عن الأكاديمي والسلوك والمكافآت)'));
- kv(L('Participation %','نسبة المشاركة'),me.pct==null?L('Not tracked yet','لم تتتبع بعد'):pc(me.pct),PCT);kv(L('Positive points','نقاط إيجابية'),me.b);kv(L('Negative points','نقاط سلبية'),me.p);kv(L('Participation / Engagement / Teamwork (net)','المشاركة / التفاعل / العمل الجماعي (الصافي)'),PDIMS.map(d=>fmt(me.d[d[0]])).join(' / '));kv(L('Rank in class','الترتيب في الفصل'),me.pct!=null?lr+' / '+R0.filter(x=>x.pct!=null).length:L('Not tracked yet','لم تتتبع بعد'));
+ kv(L('Participation %','نسبة المشاركة'),me.pct==null?L('Not tracked yet','لم تتتبع بعد'):pc(me.pct),PCT);kv(L('Positive points','نقاط إيجابية'),me.b);kv(L('Negative points','نقاط سلبية'),me.p);kv(L('Rank in class','الترتيب في الفصل'),me.pct!=null?lr+' / '+R0.filter(x=>x.pct!=null).length:L('Not tracked yet','لم تتتبع بعد'));
  {const bl=bonusList(id);if(bl.length){sec(L('BONUS (recognition only)','المكافآت (تقدير فقط)'));kv(L('Total','الإجمالي'),bonusTot(id));bl.slice(-8).forEach(b=>kv(b.date||'—',(b.pts>0?'+':'')+b.pts+' '+(b.reason||'')))}}
  // practical skills
  sec(L('PRACTICAL SKILLS (1-10)','المهارات العملية (من 10)'));
@@ -1646,9 +1789,10 @@ function buildStuXlsx(id){const wb=XLSX.utils.book_new(),s=D.students.find(x=>x.
  if(ARB)wb.Workbook={Views:[{RTL:true}]};
  return wb}
 async function exportStu(id){await loadStyledXlsx();if(!window.XLSX){toast('The Excel library did not load. Check your connection and try again.','err');return}const s=D.students.find(x=>x.id===id);if(!s)return;try{const fn=fname(s.name)+'_Student_Data.xlsx';const ok=await dl(fn,wbBlob(buildStuXlsx(id)),'');toast(ok?'Saved '+fn:'Export was cancelled','ok')}catch(e){toast('Excel export failed: '+(e&&e.message||e),'err')}}
-async function mergeXlsx(el){const f=el.files[0];if(!f)return;await loadStyledXlsx();if(!window.XLSX){alert('The Excel library did not load. Check your connection and try again.');return}
- f.arrayBuffer().then(b=>{const old=XLSX.read(b,{type:'array'}),nw=buildXlsx();
-  old.SheetNames.filter(n=>/^(Quiz - .*|Students|Attendance|Live points|Participation|Bonus|Quizzes|Exams|Practical skills)$/.test(n)).forEach(n=>{delete old.Sheets[n]});old.SheetNames=old.SheetNames.filter(n=>!/^(Quiz - .*|Students|Attendance|Live points|Quizzes|Exams|Practical skills)$/.test(n));
+async function mergeXlsx(el){const f=el.files[0];if(!f)return;const RD=xlsxReader();if(!RD){alert(READER_OFF());el.value='';return}
+ await loadStyledXlsx();if(!window.XLSX){alert('The Excel library did not load. Check your connection and try again.');return}
+ f.arrayBuffer().then(b=>{const old=RD.read(b,{type:'array'}),nw=buildXlsx();
+  old.SheetNames.filter(n=>/^(Quiz - .*|Students|Attendance|Live points|Participation|Bonus|Quizzes|Exams|Practical skills)$/.test(n)).forEach(n=>{delete old.Sheets[n]});old.SheetNames=old.SheetNames.filter(n=>!/^(Quiz - .*|Students|Attendance|Live points|Participation|Bonus|Quizzes|Exams|Practical skills)$/.test(n));
   nw.SheetNames.forEach(n=>{if(!old.Sheets[n])old.SheetNames.push(n);old.Sheets[n]=nw.Sheets[n]});
   dl(f.name.replace(/\.xls$/i,'.xlsx'),new Blob([XLSX.write(old,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'');el.value=''}).catch(()=>alert('Could not read this file'))}
 async function exportXlsx(silent){await loadStyledXlsx();if(!window.XLSX){if(!silent)alert('The Excel library did not load. Check your connection and try again.');return}
@@ -1657,7 +1801,7 @@ async function writeFH(){if(!FH)return;await loadStyledXlsx();if(!window.XLSX)re
 function fhSoon(){if(!FH)return;clearTimeout(fhTimer);fhTimer=setTimeout(()=>writeFH().catch(()=>{FH=null}),3000)}
 async function linkFile(){try{if(!window.showSaveFilePicker)throw 0;FH=await showSaveFilePicker({suggestedName:'workshop-data.xlsx',types:[{description:'Excel',accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}}]});await writeFH();alert('Linked. The file updates automatically a few seconds after every change while this page is open. After reopening the page, link it again.')}
  catch(e){FH=null;if(e&&e.name==='AbortError')return;alert('This browser does not allow linking a file here. It works on Chrome or Edge on a laptop. Use "Export to Excel" instead.')}}
-function togQ(id){const a=D.assess.find(x=>x.id===id);a.closed=!a.closed;save();go();if(a.closed&&D.set.autoXls!==false)exportXlsx(true)}
+function togQ(id){const a=D.assess.find(x=>x.id===id);if(!a)return;a.closed=!a.closed;save();go();if(a.closed&&D.set.autoXls!==false)exportXlsx(true)}
 function del(k,id,b){if(!b.dataset.sure){b.dataset.sure=1;const o=b.textContent;b.textContent=o+' — '+L('tap again to confirm','دوس تاني للتأكيد');b.style.color='var(--bad)';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=o;b.style.color=''}},3000);return}
  if(k==='session'){D.sessions=D.sessions.filter(x=>x.id!==id);delete D.att[id];D.events=D.events.filter(e=>e.sess!==id);if(D.cur===id)D.cur=null;if(attSid===id)attSid=null}
  if(k==='quiz')D.assess=D.assess.filter(x=>x.id!==id);
@@ -1685,7 +1829,8 @@ function plan(id,k,v){D.plans.find(p=>p.id===id)[k]=v;save()}
 async function dl(name,text,type){const blob=text instanceof Blob?text:new Blob(['\ufeff'+text],{type});
  try{if(typeof claude!=='undefined'&&claude.use){const d=await claude.use('downloads');if(d){await d.save({filename:name,data:blob});return true}}}catch(e){if(e&&e.code==='declined')return false}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();return true}
-const csvOf=c=>'name,status\n'+D.students.filter(s=>s.cls===c.id).sort(stuCmp).map(s=>`"${s.name.replace(/"/g,'""')}",${s.status}`).join('\n');
+const csvCell=v=>{v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};   // a name starting with = + - @ would run as a formula when the file is opened in Excel
+const csvOf=c=>'name,status\n'+D.students.filter(s=>s.cls===c.id).sort(stuCmp).map(s=>csvCell(s.name)+','+csvCell(s.status)).join('\n');
 function expStu(){const c=D.classes.find(x=>x.id===D.curClass);if(c)dl('students-'+fname(c.name)+'.csv',csvOf(c),'text/csv')}
 async function expAllStu(){for(const c of D.classes){await dl('students-'+fname(c.name)+'.csv',csvOf(c),'text/csv')}}
 const HDR=/^\s*(name|names|student|students|student name|full ?name|الاسم|اسم|الاسماء|الأسماء|اسم الطالب|اسم الطالبة|الطالب|الطلاب|اسماء الطلاب|أسماء الطلاب)\s*$/i;
@@ -1835,8 +1980,8 @@ function impPrev(){const P=impP,names=pNames(P),S=smApply(P,true),blk=smBlockers
   vis=P.items.map((it,i)=>[it,i]).filter(([it])=>P.sel[it.sheet]&&(P.mode==='all'||it.kind==='att')),cb={high:['hi','high'],med:['md','check'],low:['lo','uncertain'],user:['hi','set by you']};
  const have=new Set(D.students.filter(s=>s.cls===D.curClass).map(s=>normName(s.name))),nw=names.filter(n=>!have.has(normName(n)));
  const smp=it=>{const v=it.pairs.map(p=>p[1]).filter(x=>String(x??'').trim()!=='');return v.length+' values · e.g. '+v.slice(0,3).map(x=>x instanceof Date?'date':String(x)).join(', ')};
- const flds=(it,i)=>it.kind==='att'?`<input type="date" value="${it.date||''}" aria-label="Date" onchange="smSet(${i},'date',this.value)">${it.date?'':'<div class="lb">no date found, today will be used</div>'}`
-  :it.kind==='quiz'?`<input value="${esc(it.title)}" aria-label="Quiz title" style="width:150px" onchange="smSet(${i},'title',this.value)"> <input type="number" step="any" value="${it.max}" style="width:70px" aria-label="Max score" onchange="smSet(${i},'max',this.value)"> <input type="date" value="${it.date||''}" aria-label="Date" onchange="smSet(${i},'date',this.value)">${it.maxKnown?'':'<div class="lb" style="color:var(--bad)">maximum score not found: enter it</div>'}${(()=>{const bad=it.pairs.filter(p=>{const x=num(p[1]);return !isNaN(x)&&(x>it.max||x<0)}).length;return bad?`<div class="lb" style="color:var(--bad)">${bad} values above the max will be skipped</div>`:''})()}`:'';
+ const flds=(it,i)=>it.kind==='att'?`<input type="date" value="${esc(it.date||'')}" aria-label="Date" onchange="smSet(${i},'date',this.value)">${it.date?'':'<div class="lb">no date found, today will be used</div>'}`
+  :it.kind==='quiz'?`<input value="${esc(it.title)}" aria-label="Quiz title" style="width:150px" onchange="smSet(${i},'title',this.value)"> <input type="number" step="any" value="${it.max}" style="width:70px" aria-label="Max score" onchange="smSet(${i},'max',this.value)"> <input type="date" value="${esc(it.date||'')}" aria-label="Date" onchange="smSet(${i},'date',this.value)">${it.maxKnown?'':'<div class="lb" style="color:var(--bad)">maximum score not found: enter it</div>'}${(()=>{const bad=it.pairs.filter(p=>{const x=num(p[1]);return !isNaN(x)&&(x>it.max||x<0)}).length;return bad?`<div class="lb" style="color:var(--bad)">${bad} values above the max will be skipped</div>`:''})()}`:'';
  const kc={};vis.forEach(([it])=>{if(it.kind==='skip')return;const k=it.kind+'|'+(it.kind==='att'?(it.date||it.label):normName(it.title));kc[k]=(kc[k]||0)+1});const dupC=Object.values(kc).filter(x=>x>1).length;
  const cols=vis.filter(([it])=>it.kind!=='skip').slice(0,8).map(([it])=>it);
  const sample=names.slice(0,5).map(n=>`<tr><td>${esc(n)}</td>${cols.map(it=>{const p=it.pairs.find(p=>normName(p[0])===normName(n));if(!p)return'<td class="mut">—</td>';const v=p[1];if(it.kind==='att')return`<td>${stat(v,true)||'—'}</td>`;if(it.kind==='quiz'){const x=num(v);return`<td>${isNaN(x)?'—':x}</td>`}return`<td>${esc(tidy(String(v??'')))||'—'}</td>`}).join('')}</tr>`).join('');
@@ -1858,10 +2003,10 @@ async function smCommit(){const P=impP,b=smBlockers(P);if(b.length){alert(b.join
  const pre=smApply(P,true);if(!await uiConfirm('Apply these changes?\n\n'+smSum(pre).join('\n')))return;
  smApply(P,false);impP=null;save();go();toast('Import finished: '+pre.newStu+' new students, '+(pre.aNew+pre.aUpd)+' attendance marks, '+(pre.qNew+pre.qUpd)+' quiz scores saved.','ok')}
 async function imp(el){const f=el.files[0];if(!f)return;let sheets=[];
- try{if(/\.xlsx?$/i.test(f.name)){if(!window.XLSX){toast('The Excel reader could not load. Check your connection, or save the sheet as CSV.','err');el.value='';return}
-   const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});sheets=wb.SheetNames.map(n=>({n,rows:XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''})}))}
+ try{if(/\.xlsx?$/i.test(f.name)){const RD=xlsxReader();if(!RD){toast(READER_OFF(),'err');el.value='';return}
+   const wb=RD.read(await f.arrayBuffer(),{type:'array',cellDates:true});sheets=wb.SheetNames.map(n=>({n,rows:RD.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''})}))}
   else{const t=(await f.text()).replace(/^\ufeff/,'');let ok=false;
-   if(window.XLSX){try{const wb=XLSX.read(t,{type:'string',raw:true});sheets=wb.SheetNames.map(n=>({n:f.name,rows:XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''})}));ok=sheets.length>0}catch(e){ok=false}}
+   const RD=xlsxReader();if(RD){try{const wb=RD.read(t,{type:'string',raw:true});sheets=wb.SheetNames.map(n=>({n:f.name,rows:RD.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''})}));ok=sheets.length>0}catch(e){ok=false}}
    if(!ok){const d=t.includes('\t')?'\t':(t.split(';').length>t.split(',').length?';':',');sheets=[{n:f.name,rows:t.split(/\r?\n/).map(l=>l.split(d).map(x=>x.replace(/^"|"$/g,'').trim()))}]}}}
  catch(e){toast('Could not read this file','err');el.value='';return}
  const per=[],items=[];sheets.forEach(s=>{const a=analyzeSheet(s.n,s.rows);if(!a)return;a.items.forEach(x=>items.push(x));per.push({n:s.n,names:a.names,dups:a.dups||0,score:a.items.length*1000+a.names.length})});
@@ -1920,7 +2065,7 @@ async function snapPrune(){const a=await snapKeys();for(const k of a.slice(0,Mat
 async function snapNow(){if(!D.students.length)return;await idbSet('snap:'+new Date().toISOString().slice(0,19),JSON.stringify(D));await snapPrune()}
 async function snapDaily(){if(!D.students.length)return;const day='snap:'+today();if((await snapKeys()).some(k=>k.startsWith(day)))return;await idbSet(day,JSON.stringify(D));await snapPrune()}
 async function loadSnaps(){SNAPS=(await snapKeys()).reverse();if(tab==='Settings')go()}
-function loadData(o){D=Object.assign({},JSON.parse(JSON.stringify(DEF)),o);D.set=Object.assign({},DEF.set,D.set);fixData();save();SNAPS=null;go()}
+function loadData(o){D=Object.assign({},JSON.parse(JSON.stringify(DEF)),stripProto(o));D.set=Object.assign({},DEF.set,D.set);fixData();save();SNAPS=null;go()}
 async function restSnap(k){const j=await idbGet(k);let o;try{o=JSON.parse(j)}catch(e){alert('Invalid backup file');return}if(!idsOK(o)){alert('Invalid backup file');return}if(!await uiConfirm('Replace the current data with this snapshot? The current data is saved as a snapshot first.'))return;await snapNow();loadData(o)}
 function snapSec(){if(SNAPS===null)loadSnaps();return `<section><h2>AUTOMATIC SNAPSHOTS</h2><p class="lb">A snapshot of your data is saved automatically once a day on this device (the last ${SNAPMAX} are kept).</p>${SNAPS===null?'<span class="mut">Loading…</span>':SNAPS.map(k=>`<div class="li"><span class="n mono">${esc(k.slice(5).replace('T',' '))}</span><button class="btn" onclick="restSnap('${esc(k)}')">Restore this snapshot</button></div>`).join('')||'<span class="mut">No snapshots yet.</span>'}</section>`}
 function bak(){D.lastBackup=Date.now();dl('backup-'+today()+'.json',JSON.stringify(D),'application/json');save();go()}
@@ -1943,7 +2088,7 @@ async function idbGet(k){try{const d=await idb();const v=await new Promise((res,
 function idbSoon(){if(!idbReady)return;clearTimeout(idbT);idbT=setTimeout(()=>idbSet(KEY,lastSnap),600)}
 async function protectStorage(){try{if(navigator.storage&&navigator.storage.persist){PERSIST=(await navigator.storage.persisted())||(await navigator.storage.persist())}}catch(e){PERSIST=null}
  const had=D.students.length||D.assess.length||D.sessions.length,m=await idbGet(KEY);
- if(!had&&m){try{const x=JSON.parse(m);if(x&&((x.students||[]).length||(x.assess||[]).length)){D=Object.assign({},JSON.parse(JSON.stringify(DEF)),x);D.set=Object.assign({},DEF.set,D.set);fixData();idbReady=true;save();go();return}}catch(e){}}
+ if(!had&&m){try{const x=JSON.parse(m);if(x&&((x.students||[]).length||(x.assess||[]).length)){D=Object.assign({},JSON.parse(JSON.stringify(DEF)),stripProto(x));D.set=Object.assign({},DEF.set,D.set);fixData();idbReady=true;save();go();return}}catch(e){}}
  idbReady=true;idbSoon()}
 function iosTip(){if(tipHide||!STANDALONE||typeof navigator==='undefined')return false;const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const sa=navigator.standalone===true||(typeof matchMedia!=='undefined'&&matchMedia('(display-mode: standalone)').matches);return ios&&!sa}
 // ---- accounts & sync (Supabase) ----
@@ -2000,7 +2145,7 @@ async function push(){if(!SY.on||RO||SY.busy||SY.conflict)return;SY.busy=true;SY
   SY.ts=ts;SY.st='synced';try{localStorage.setItem('wt_sync_'+SY.uid,'1');localStorage.setItem('wt_ts_'+SY.uid,String(ts));if(!SY.dirty)localStorage.removeItem('wt_dirty_'+SY.uid)}catch(e){}}
  catch(e){if(e&&(e.code==='42501'||e.status===403)&&!isNet(e)){SY.st='noaccess'}else{SY.st=isNet(e)?'offline':'error';SY.dirty=true;clearTimeout(SY.timer);SY.timer=setTimeout(push,8000)}}
  SY.busy=false;if(SY.dirty&&SY.st==='synced')syncSoon();stTxt();renderSync()}
-function pull(row){D=Object.assign({},JSON.parse(JSON.stringify(DEF)),row.data);D.set=Object.assign({},DEF.set,D.set);fixData();
+function pull(row){D=Object.assign({},JSON.parse(JSON.stringify(DEF)),stripProto(row&&row.data&&typeof row.data==='object'?row.data:{}));D.set=Object.assign({},DEF.set,D.set);fixData();
  SY.ts=row.ts;undoStack=[];lastSnap=JSON.stringify(D);try{localStorage.setItem(KEY,lastSnap);localStorage.setItem('wt_sync_'+SY.uid,'1');localStorage.setItem('wt_ts_'+SY.uid,String(row.ts));localStorage.removeItem('wt_dirty_'+SY.uid)}catch(e){}SY.st='synced';stTxt();go()}
 async function checkRemote(){if(!SY.on||RO||SY.dirty||SY.busy||SY.conflict)return;
  try{const r=await SB.from('workspaces').select('data,ts,device').eq('user_id',SY.uid).maybeSingle();const m=r.data;if(m&&m.ts>SY.ts&&m.device!==SY.dev&&!SY.dirty&&!SY.busy)pull(m)}catch(e){}}
@@ -2032,7 +2177,7 @@ function dlConflict(){let c=null;try{c=localStorage.getItem('wt_conflict_'+ME.id
 async function clrConflict(){if(!await uiConfirm(L('Delete the saved offline copy? Download it first if you need it.','مسح النسخة الأوفلاين المحفوظة؟ نزّلها الأول لو محتاجها.'),{danger:true,ok:L('Delete','مسح')}))return;try{localStorage.removeItem('wt_conflict_'+ME.id)}catch(e){}renderSync()}
 
 // ---- sign-in screen ----
-function showAuth(msg){document.body.classList.add('locked');document.getElementById('auth').hidden=false;applyAuthLang();if(msg)authMsg(msg)}
+function showAuth(msg){document.body.classList.add('locked');document.getElementById('auth').hidden=false;applyAuthLang();capSetup();if(msg)authMsg(msg)}
 function hideAuth(){document.getElementById('auth').hidden=true;document.body.classList.remove('locked')}
 function authMsg(m,ok){const e=document.getElementById('authMsg');if(!e)return;e.textContent=m||'';e.className=ok?'ok':''}
 function setAuthMode(m){AUTH_MODE=m;const $=id=>document.getElementById(id),up=m==='up',rs=m==='reset',np=m==='newpw',inn=m==='in';
@@ -2046,10 +2191,11 @@ function authSwitch(){setAuthMode(AUTH_MODE==='in'?'up':'in')}
 async function authSubmit(e){e.preventDefault();const $=id=>document.getElementById(id),m=AUTH_MODE;
  if(!SB){authMsg(AL('Could not load the sign-in library. Check your connection and reload.','تعذّر تحميل مكتبة الدخول. تأكد من الإنترنت وأعد فتح الصفحة.'));return false}
  const em=$('auEmail').value.trim(),pw=$('auPass').value,nm=$('auName').value.trim(),b=$('auBtn');
+ if(capNeeded(m)&&!capTok){authMsg(AL('Please complete the human check first.','من فضلك أكمل التحقق الأول.'));return false}
  if(m==='reset'){
   if(!em){authMsg(AL('Enter your email','اكتب الإيميل'));return false}
   b.disabled=true;authMsg('');
-  try{const r=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});if(r.error)throw r.error;
+  try{const r=await capCall(()=>SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname,...capOpt()}));if(r.error)throw r.error;
    authMsg(AL('If this email is registered, a reset link is on its way. Check your inbox and spam.','لو الإيميل ده مسجّل هيوصلك رابط لتغيير كلمة المرور. شوف الوارد وكمان الـ Spam.'),true)}
   catch(err){authMsg(/rate limit|too many/i.test(String((err&&err.message)||''))?AL('Please wait a little and try again (email limit reached).','استنى شوية وجرّب تاني (عدد الرسايل محدود).'):((err&&err.message)||String(err)))}
   b.disabled=false;return false}
@@ -2071,9 +2217,9 @@ async function authSubmit(e){e.preventDefault();const $=id=>document.getElementB
  if(m==='up'&&!inv){authMsg(AL('Enter the invite code you got from your school admin','اكتب كود الدعوة اللي واخده من مسؤول المدرسة'));return false}
  b.disabled=true;authMsg('');
  try{
-  if(m==='up'){const r=await SB.auth.signUp({email:em,password:pw,options:{data:{name:nm,invite_code:inv}}});if(r.error)throw r.error;
+  if(m==='up'){const r=await capCall(()=>SB.auth.signUp({email:em,password:pw,options:{data:{name:nm,invite_code:inv},...capOpt()}}));if(r.error)throw r.error;
    if(r.data.session){await onSignedIn(r.data.user)}else{setAuthMode('in');authMsg(AL('Account created. Confirm your email, then sign in.','تم إنشاء الحساب. أكّد الإيميل من الرسالة اللي وصلتك ثم سجّل الدخول.'),true)}}
-  else{const r=await SB.auth.signInWithPassword({email:em,password:pw});if(r.error)throw r.error;await onSignedIn(r.data.user)}
+  else{const r=await capCall(()=>SB.auth.signInWithPassword({email:em,password:pw,options:capOpt()}));if(r.error)throw r.error;await onSignedIn(r.data.user)}
  }catch(err){authMsg(m==='up'&&/database error|invite/i.test(String((err&&err.message)||''))?AL('Invalid, expired or used-up invite code. Ask your school admin for a new one.','كود الدعوة غلط أو منتهي أو خلص عدد استخداماته. اطلب كود جديد من مسؤول المدرسة.'):authErr(err))}
  b.disabled=false;return false}
 async function logout(){
@@ -2091,6 +2237,8 @@ async function onSignedIn(user){
   if(perr){showAuth(AL('Could not reach the server. Try again.','تعذّر الاتصال بالسيرفر. جرّب تاني.'));return}
   showAuth(AL('No profile found for this account. Run supabase.sql, then sign in again.','الحساب مالوش بروفايل. شغّل ملف supabase.sql ثم سجّل الدخول تاني.'));try{await SB.auth.signOut()}catch(e){}return}
  ME.role=p.role;ME.name=p.name;
+ // admin and ministry accounts must pass two-step login before any data is loaded
+ if(isAdm(ME.role)&&!await mfaGate()){try{await SB.auth.signOut()}catch(e){}ME.id=null;ME.role=null;showAuth(AL('Admin accounts must sign in with two-step verification. Sign in again and enter the code.','حسابات الأدمن لازم تدخل بالتحقق بخطوتين. سجّل دخول تاني واكتب الكود.'));return}
  try{localStorage.setItem('wt_ident',JSON.stringify({id:ME.id,email:ME.email,role:ME.role,name:ME.name}))}catch(e){}
  // an admin can work in two modes with the same account: 'admin' (read-only view of all trainers) or 'trainer' (own classes, fully editable)
  let m=null;try{m=localStorage.getItem('wt_mode')}catch(e){}
@@ -2127,7 +2275,7 @@ async function teacherBoot(silent){
  else{SY.st='local';await push()}
  await loadDefaults();applyUiLang();
  if(!silent)authWaitOff();teacherReady();go();renderSync()}
-function loadRO(row){D=Object.assign({},JSON.parse(JSON.stringify(DEF)),row?row.data:{});D.set=Object.assign({},DEF.set,D.set);if(ROLANG)D.set.lang=ROLANG;fixData();SY.ts=row?row.ts:0;lastSnap=JSON.stringify(D)}
+function loadRO(row){D=Object.assign({},JSON.parse(JSON.stringify(DEF)),stripProto(row&&row.data&&typeof row.data==='object'?row.data:{}));D.set=Object.assign({},DEF.set,D.set);if(ROLANG)D.set.lang=ROLANG;fixData();SY.ts=row?row.ts:0;lastSnap=JSON.stringify(D)}
 function adminBoot(){RO=true;VIEW=null;SY.on=false;try{const u=localStorage.getItem('ui_lang');if(u==='ar'||u==='en')ROLANG=u}catch(e){}tabs=['Trainers'];tab='Trainers';D=blankD();fixData();lastSnap=JSON.stringify(D);undoStack=[];pid=null;go();loadTeachers()}
 async function loadTeachers(){TCHbusy=true;try{const r=await SB.rpc('admin_overview');if(r.error)throw r.error;TCH=r.data||[];TCHerr=null}catch(e){TCHerr=(e&&e.message)||String(e)}TCHbusy=false;TCHts=Date.now();if(tab==='Trainers')go()}
 function auditView(id,act){try{if(SB)SB.rpc('audit_view',{p_target:id,p_action:act||'view_workspace'}).then(()=>{},()=>{})}catch(e){}}
@@ -2150,7 +2298,7 @@ async function mkInvite(role){
  catch(e){toast(L('Could not create the code: ','تعذّر إنشاء الكود: ')+((e&&e.message)||e),'err')}}
 function acctSection(){
  if(STANDALONE)return '<section><h2>ACCOUNT</h2><p>This version works without any account. Your data is stored on this device only. To move it to another phone or laptop, use ⬇ Backup here, then Restore on the other device.</p><p class="lb">To turn on trainer / admin accounts, fill in SUPABASE_URL and SUPABASE_KEY at the top of the script.</p></section>';
- return `<section><h2>${L('ACCOUNT &amp; SYNC','الحساب والمزامنة')}</h2><p>${L('Signed in as','مسجّل بحساب')} <b>${esc(ME.email)}</b> · ${L('Role','الدور')}: <b>${isAdm(ME.role)?L('Admin','أدمن')+' · '+(ME.mode==='admin'?L('admin mode','وضع الأدمن'):L('trainer mode','وضع المدرب')):L('Trainer','مدرب')}</b></p>
+ return `<section><h2>${L('ACCOUNT &amp; SYNC','الحساب والمزامنة')}</h2><p>${L('Signed in as','مسجّل بحساب')} <b>${esc(ME.email)}</b> · ${L('Role','الدور')}: <b>${isAdm(ME.role)?L('Admin','أدمن')+' · '+(ME.mode==='admin'?L('admin mode','وضع الأدمن'):L('trainer mode','وضع المدرب')):L('Trainer','مدرب')}</b>${isAdm(ME.role)?` · ${L('Two-step login','الدخول بخطوتين')}: <b>${ME.mfa?L('active','مفعّل'):L('not active','غير مفعّل')}</b>`:''}</p>
  ${RO?`<p>${VIEW?L('Viewing','تشاهد بيانات')+' <b>'+esc(VIEW.name)+'</b> — '+L('read only','قراءة فقط'):L('Read-only admin account','حساب أدمن (قراءة فقط)')}</p>`:`<p>${L('Status','الحالة')}: <b>${esc(syncLabel())}</b></p><p>${L('Engineer code','كود المهندس')}: <b class="mono">${engCode()}</b></p><p class="lb">${L('Sign in with the same account on any phone or laptop and you get the same data.','سجّل الدخول بنفس الحساب من أي موبايل أو لابتوب وهتلاقي نفس البيانات.')}</p>`}
  <div class="row">${RO?'':`<button class="btn" onclick="syncNow()">${L('Sync now','مزامنة الآن')}</button>`}${isAdm(ME.role)?`<button class="btn" onclick="mkInvite('trainer')">${L('New trainer invite code','كود دعوة مدرب جديد')}</button><button class="btn" onclick="switchMode()">⇄ ${ME.mode==='admin'?L('Switch to trainer mode','التحويل لوضع المدرب'):L('Switch to admin mode','التحويل لوضع الأدمن')}</button>`:''}<button class="btn" onclick="logout()">${L('Log out','تسجيل الخروج')}</button></div></section>`}
 
@@ -2553,7 +2701,14 @@ function moveDel(){const app=document.getElementById('app');if(!app)return;
  sec.innerHTML='<button type="button" class="cf-plus del" aria-expanded="'+DZOPEN+'" aria-label="'+L('Delete options','خيارات الحذف')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button><div class="cf-b"'+(DZOPEN?'':' hidden')+'><div class="row"></div></div>';
  const row=sec.querySelector('.row'),btn=sec.querySelector('button'),body=sec.querySelector('.cf-b');
  bs.forEach(b=>row.appendChild(b));
- btn.addEventListener('click',()=>{DZOPEN=body.hidden;body.hidden=!DZOPEN;btn.setAttribute('aria-expanded',DZOPEN)});
+ const allB=bs.filter(b=>/^del\('all/.test(b.getAttribute('onclick')||'')),inl=bs.length===1&&allB.length===1,TR=btn.innerHTML;
+  if(inl){body.hidden=true;DZOPEN=false;btn.setAttribute('aria-expanded','false');
+   const o=allB[0],key=((o.getAttribute('onclick')||'').match(/del\('([^']+)'/)||[])[1],cl=x=>x.cls===D.curClass,
+    n=key==='allstudents'?D.students.filter(cl).length:key==='allskills'?D.skills.filter(cl).length:key==='allsessions'?D.sessions.filter(cl).length:key==='allquiz'?D.assess.filter(cl).length:key==='allexams'?(D.exams||[]).filter(cl).length:0;
+   btn.addEventListener('click',()=>{if(!btn.dataset.sure){btn.dataset.sure=1;btn.classList.add('sure');const t=L('Delete all','حذف الكل')+' ('+n+') · '+L('tap again to confirm','اضغط تاني للتأكيد');btn.innerHTML=TR+'<span>'+t+'</span>';btn.setAttribute('aria-label',t);
+     btn._t=setTimeout(()=>{if(btn.isConnected){delete btn.dataset.sure;btn.classList.remove('sure');btn.innerHTML=TR;btn.setAttribute('aria-label',L('Delete options','خيارات الحذف'))}},4000);return}
+    clearTimeout(btn._t);o.dataset.sure=1;o.click()})}
+  else btn.addEventListener('click',()=>{DZOPEN=body.hidden;body.hidden=!DZOPEN;btn.setAttribute('aria-expanded',DZOPEN)});
  app.appendChild(sec)}
 {const go1=go;go=function(){const r=go1.apply(this,arguments);try{moveDel()}catch(e){}return r}}
 try{moveDel()}catch(e){}
@@ -2580,7 +2735,7 @@ if(typeof TRD==='object')TRD['All present']='الكل حاضر';
 const DI=(k,id,lab)=>`<button type="button" class="ico-del" aria-label="${lab||L('Delete','حذف')}" title="${lab||L('Delete','حذف')}" onclick="delI('${k}','${jsid(id)}',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>`;
 const DIALL=(k,lab)=>`<div class="dall">${DI(k,'',lab)}</div>`;
 const DEL_MSG={session:['Delete this day','حذف اليوم'],allsessions:['Delete all days','حذف كل الأيام'],quiz:['Delete this quiz','حذف الكويز'],allquiz:['Delete all quizzes','حذف كل الكويزات'],exam:['Delete this exam','حذف الامتحان'],allexams:['Delete all exams','حذف كل الامتحانات']};
-function delI(k,id,b){if(!b.dataset.sure){b.dataset.sure=1;b.dataset.h=b.innerHTML;const m=DEL_MSG[k]||['Delete','حذف'];b.classList.add('sure');b.innerHTML=b.dataset.h+'<span>'+L(m[0],m[1])+'</span>';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.classList.remove('sure');b.innerHTML=b.dataset.h}},3000);return}del(k,id,b)}
+function delI(k,id,b){if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.dataset.h=b.innerHTML;const m=DEL_MSG[k]||['Delete','حذف'];b.classList.add('sure');b.innerHTML=b.dataset.h+'<span>'+L(m[0],m[1])+'</span>';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.classList.remove('sure');b.innerHTML=b.dataset.h}},3000);return}del(k,id,b)}
 function exProfHTML(id){
  const s=D.students.find(x=>x.id===id);if(!s)return '';
  const ex=(D.exams||[]).filter(a=>a.cls===s.cls).sort((a,b)=>String(a.date).localeCompare(String(b.date)));if(!ex.length)return '';
@@ -2683,8 +2838,9 @@ function countUp(){
 let barKey='';
 function barFx(){const el=document.getElementById('synbar');if(!el)return;const k=el.innerHTML;if(k===barKey)return;const had=barKey!=='';barKey=k;if(!had||!k||uiReduced())return;el.classList.remove('anim');void el.offsetWidth;el.classList.add('anim');setTimeout(()=>el.classList.remove('anim'),500)}
 // ---- shell ----
+function safeView(){try{return V[tab]()}catch(err){try{console.error(err)}catch(e){}return `<section><h2>${L('This screen could not be shown','تعذّر عرض هذه الشاشة')}</h2><p class="lb">${L('Some saved data is damaged. Other screens still work. Restore a backup in Settings, or tell your admin.','في بيانات محفوظة تالفة. باقي الشاشات شغالة. استرجع نسخة احتياطية من الإعدادات، أو بلّغ المسؤول.')}</p></section>`}}
 function go(keep){document.getElementById('nav').innerHTML=tabs.map(x=>`<button${(x==='Report'||SEC.includes(x))?' class="'+(x==='Report'?'rpt':'sec')+'"':''} aria-current="${x===tab}" onclick="tab='${x}';q='';pid=null;go()">${t(x)}</button>`).join('')+moreBtn();
- const f=document.activeElement,pos=f&&f.selectionStart;document.getElementById('app').innerHTML=V[tab]();document.getElementById('app').setAttribute('data-ok','1');document.documentElement.dir=D.set.lang==='ar'?'rtl':'ltr';document.getElementById('cls').innerHTML=D.classes.map(c=>`<option value="${jsid(c.id)}" ${c.id===D.curClass?'selected':''}>${esc(c.name)}</option>`).join('')+(RO?'':'<option value="__new">+ Add class</option>');{const s=document.getElementById('cls');s.hidden=!document.getElementById('newcls').hidden||(RO&&!VIEW)}clsMenuRender();hero();renderBar();trApply();a11yFix();navFix();motionFix();barFx();
+ const f=document.activeElement,pos=f&&f.selectionStart;document.getElementById('app').innerHTML=safeView();document.getElementById('app').setAttribute('data-ok','1');document.documentElement.dir=D.set.lang==='ar'?'rtl':'ltr';document.getElementById('cls').innerHTML=D.classes.map(c=>`<option value="${jsid(c.id)}" ${c.id===D.curClass?'selected':''}>${esc(c.name)}</option>`).join('')+(RO?'':'<option value="__new">+ Add class</option>');{const s=document.getElementById('cls');s.hidden=!document.getElementById('newcls').hidden||(RO&&!VIEW)}clsMenuRender();hero();renderBar();trApply();a11yFix();navFix();motionFix();barFx();
  if(keep&&f&&f.placeholder==='Search'){const i=document.querySelector('input[placeholder="Search"]');if(i){i.focus();i.setSelectionRange(pos,pos)}}}
 document.getElementById('lang').onclick=()=>{D.set.lang=D.set.lang==='ar'?'en':'ar';try{localStorage.setItem('ui_lang',D.set.lang);AUTH_LANG=D.set.lang}catch(e){}save();go()};
 document.addEventListener('keydown',e=>{

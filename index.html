@@ -885,8 +885,9 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 // ids placed inside inline handlers / attributes: keep only safe characters, so data written by one account can never inject script into another (e.g. an admin viewing a trainer)
 const jsid=s=>String(s??'').replace(/[^\w.:|-]/g,'');
 const isAdm=r=>r==='admin'||r==='ministry';
-const AR={Trainers:'المدربين',Report:'التقرير',Exam:'الامتحانات',Dashboard:'لوحة المعلومات',Students:'الطلاب',Attendance:'الحضور',Quiz:'الكويزات','Participation':'المشاركة','Workshop':'الورشة','Practical Skills':'المهارات العملية',Alerts:'التنبيهات',Settings:'الإعدادات','Class Work':'أعمال السنة',Behavior:'أعمال السنة',Bonus:'البونص'};
-const t=k=>D.set.lang==='ar'&&AR[k]||k;
+const AR={Trainers:'المدربين',Report:'تقرير للمدرب الرئيسي',Exam:'الامتحانات',Dashboard:'لوحة المعلومات',Students:'الطلاب',Attendance:'الحضور',Quiz:'الكويزات','Participation':'المشاركة','Workshop':'الورشة','Practical Skills':'المهارات العملية',Alerts:'التنبيهات',Settings:'الإعدادات','Class Work':'أعمال السنة',Behavior:'أعمال السنة',Bonus:'البونص'};
+const EN={Report:'Report to the Master Trainer'};
+const t=k=>D.set.lang==='ar'?(AR[k]||k):(EN[k]||k);
 // ---- Arabic mode: translates the whole interface. Common English names (Excel, PDF, PNG, CSV, JSON, Chrome, Edge, Safari, claude.ai, Ctrl+Z, Workshop Tracker) stay in English ----
 const TRD={
  "+ Add class":"+ إضافة فصل",
@@ -1621,7 +1622,7 @@ function trStart(){if(trObs||typeof MutationObserver==='undefined')return;trObs=
 ['alert','confirm','prompt'].forEach(k=>{const o=window[k].bind(window);window[k]=(m,...a)=>o(D&&D.set&&D.set.lang==='ar'?trMsg(m):m,...a)});
 function trApply(){document.documentElement.lang=D.set.lang==='ar'?'ar':'en';const lb=document.getElementById('lang');if(lb){const t=lb.querySelector('.tl');if(t)t.textContent=D.set.lang==='ar'?'EN':'عربي'}if(D.set.lang==='ar'){trStart();trDom(document.body)}else trRestore(document.body)}
 
-const TABS=['Dashboard','Students','Attendance','Quiz','Exam','Class Work','Workshop','Bonus','Participation','Alerts','Report','Settings'];
+const TABS=['Dashboard','Students','Attendance','Quiz','Exam','Class Work','Workshop','Bonus','Participation','Alerts','Settings','Report'];
 let tabs=TABS.slice();
 let tab='Attendance',q='',pid=null,dTier=null;
 const locDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');// local calendar day (toISOString would give the UTC day: yesterday after midnight in Egypt)

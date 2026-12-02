@@ -789,7 +789,70 @@ try{new Function('a','return a??1;')}catch(e){document.addEventListener('DOMCont
 <button class="btn" id="auOut" type="button" onclick="logout()" hidden></button>
 </div></div>
 <div class="sheet"><span class="orn orn-a" aria-hidden="true"></span><span class="orn orn-b" aria-hidden="true"></span>
-<header><h1>Workshop Tracker</h1><div id="clsBox"><button type="button" class="tb" id="clsBtn" aria-haspopup="true" aria-expanded="false" aria-controls="clsMenu" onclick="clsToggle(event)"><span id="clsName"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></button><div id="clsMenu" role="group" aria-label="Classes" hidden></div></div><select id="cls" aria-hidden="true" tabindex="-1" style="display:none"></select><input id="newcls" data-enter="1" placeholder="New class name, then Enter" hidden style="width:210px"><span class="lb">AUTOMOTIVE ELECTRICAL · TRAINING RECORD</span><div class="hact"><span id="save" class="lb"></span><button type="button" class="tb tool wide" id="lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="tl">عربي</span></button><button type="button" class="tb tool wide" id="modeBtn" onclick="switchMode()" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><span class="tl"></span></button><button type="button" class="tb tool" id="undoAll" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg></button><span class="sep" aria-hidden="true"></span><button type="button" class="tb tool" id="xlBtn" onclick="exportXlsx()" aria-label="Download class Excel" title="Download class Excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button><button type="button" class="tb tool out" id="outBtn" onclick="logout()" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button></div><nav id="nav"></nav></header>
+<header>
+<h1>Workshop Tracker</h1>
+<div id="clsBox">
+<button type="button" class="tb" id="clsBtn" aria-haspopup="true" aria-expanded="false" aria-controls="clsMenu" onclick="clsToggle(event)">
+<span id="clsName">
+</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<polyline points="6 9 12 15 18 9"/>
+</svg>
+</button>
+<div id="clsMenu" role="group" aria-label="Classes" hidden>
+</div>
+</div>
+<select id="cls" aria-hidden="true" tabindex="-1" style="display:none">
+</select>
+<input id="newcls" data-enter="1" placeholder="New class name, then Enter" hidden style="width:210px">
+<span class="lb">AUTOMOTIVE ELECTRICAL · TRAINING RECORD</span>
+<div class="hact">
+<span id="save" class="lb">
+</span>
+<button type="button" class="tb tool wide" id="lang">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<circle cx="12" cy="12" r="10"/>
+<line x1="2" y1="12" x2="22" y2="12"/>
+<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+</svg>
+<span class="tl">عربي</span>
+</button>
+<button type="button" class="tb tool wide" id="modeBtn" onclick="switchMode()" hidden>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="m17 2 4 4-4 4"/>
+<path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+<path d="m7 22-4-4 4-4"/>
+<path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+</svg>
+<span class="tl">
+</span>
+</button>
+<button type="button" class="tb tool" id="undoAll" disabled>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M9 14 4 9l5-5"/>
+<path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/>
+</svg>
+</button>
+<span class="sep" aria-hidden="true">
+</span>
+<button type="button" class="tb tool" id="xlBtn" onclick="exportXlsx()" aria-label="Download class Excel" title="Download class Excel">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+<polyline points="7 10 12 15 17 10"/>
+<line x1="12" y1="15" x2="12" y2="3"/>
+</svg>
+</button>
+<button type="button" class="tb tool out" id="outBtn" onclick="logout()" hidden>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+<polyline points="16 17 21 12 16 7"/>
+<line x1="21" y1="12" x2="9" y2="12"/>
+</svg>
+</button>
+</div>
+<nav id="nav">
+</nav>
+</header>
 <div id="alertbar"></div>
 <div id="bkbar"></div>
 <div id="synbar"></div>
@@ -805,8 +868,8 @@ const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSI
 const CAPTCHA_SITEKEY='';   // Cloudflare Turnstile SITE key. Fill it ONLY after turning CAPTCHA on in Supabase (Authentication > Attack Protection)
 const STANDALONE=/PASTE_|^\s*$/.test(SUPABASE_URL+SUPABASE_KEY);
 const KEY='wt_v1';
-const DEF={reports:[],exams:[],students:[],sessions:[],att:{},assess:[],events:[],audit:[],skills:[],skillAssess:[],plans:[],skillNotes:{},behavior:{},behHist:{},bonusLog:[],recPlans:[],setCustom:{},alertSt:{},classes:[],curClass:null,cur:null,
- set:{hi:80,mid:60,drop:15,low:50,minN:3,bonus:1,pen:-1,absN:2,lang:'en',liveCols:'auto',autoXls:true,behMax:10,
+const DEF={reports:[],exams:[],students:[],sessions:[],att:{},assess:[],events:[],audit:[],skills:[],skillAssess:[],plans:[],skillNotes:{},behavior:{},behHist:{},wExams:[],wClassWork:{},bonusLog:[],recPlans:[],setCustom:{},alertSt:{},classes:[],curClass:null,cur:null,
+ set:{hi:80,mid:60,drop:15,low:50,minN:3,bonus:1,pen:-1,absN:2,lang:'en',liveCols:'auto',autoXls:true,behMax:10,wCwMax:10,
   attLow:75,behHi:80,behMid:60,partTarget:3,partHi:70,partMid:40,skillLow:5,recDays:28}};
 let D,saveOK=true,rbT=null;
 try{D=Object.assign({},JSON.parse(JSON.stringify(DEF)),stripProto(JSON.parse(localStorage.getItem(KEY)||'{}')));D.set=Object.assign({},DEF.set,D.set)}catch(e){D=JSON.parse(JSON.stringify(DEF));saveOK=false}
@@ -822,10 +885,606 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 // ids placed inside inline handlers / attributes: keep only safe characters, so data written by one account can never inject script into another (e.g. an admin viewing a trainer)
 const jsid=s=>String(s??'').replace(/[^\w.:|-]/g,'');
 const isAdm=r=>r==='admin'||r==='ministry';
-const AR={Trainers:'المدربين',Report:'التقرير',Exam:'الامتحانات',Dashboard:'لوحة المعلومات',Students:'الطلاب',Attendance:'الحضور',Quiz:'الكويزات','Participation':'المشاركة','Practical Skills':'المهارات العملية',Alerts:'التنبيهات',Settings:'الإعدادات',Behavior:'السلوك',Bonus:'البونص'};
+const AR={Trainers:'المدربين',Report:'التقرير',Exam:'الامتحانات',Dashboard:'لوحة المعلومات',Students:'الطلاب',Attendance:'الحضور',Quiz:'الكويزات','Participation':'المشاركة','Workshop':'الورشة','Practical Skills':'المهارات العملية',Alerts:'التنبيهات',Settings:'الإعدادات','Class Work':'أعمال السنة',Behavior:'أعمال السنة',Bonus:'البونص'};
 const t=k=>D.set.lang==='ar'&&AR[k]||k;
 // ---- Arabic mode: translates the whole interface. Common English names (Excel, PDF, PNG, CSV, JSON, Chrome, Edge, Safari, claude.ai, Ctrl+Z, Workshop Tracker) stay in English ----
-const TRD={"+ Add class": "+ إضافة فصل", "AUTOMOTIVE ELECTRICAL · TRAINING RECORD": "كهرباء السيارات · سجل التدريب", "SAVED ON THIS DEVICE ONLY": "محفوظ على هذا الجهاز فقط", "SAVED ON DEVICE · NO SYNC ACCESS": "محفوظ على الجهاز · لا توجد صلاحية مزامنة", "SAVED ON DEVICE · SYNC ERROR (retrying)": "محفوظ على الجهاز · خطأ في المزامنة (جارٍ إعادة المحاولة)", "SAVED · SYNCED ☁": "محفوظ · تمت المزامنة ☁", "⚠ SAVE FAILED — NOT STORED": "⚠ فشل الحفظ — لم يتم التخزين", "⬇ Backup": "⬇ نسخة احتياطية", "↶ Undo": "↶ تراجع", "← Back": "← رجوع", "Made by mostafa saeed": "تطوير: مصطفى سعيد", "Class": "الفصل", "Class name": "اسم الفصل", "New class name, then Enter": "اسم الفصل الجديد ثم Enter", "Download a backup file": "تحميل ملف نسخة احتياطية", "Undo the last change (Ctrl+Z)": "التراجع عن آخر تغيير (Ctrl+Z)", "Scope": "النطاق", "View all": "عرض الكل", "Dismiss": "إخفاء", "Download backup": "تحميل نسخة احتياطية", "Later": "لاحقًا", "No backup yet. Your data lives only in this browser, so download a backup file.": "لا توجد نسخة احتياطية بعد. بياناتك محفوظة في هذا المتصفح فقط، لذلك حمّل ملف نسخة احتياطية.", "students": "طالب", "Students": "الطلاب", "Class report": "تقرير الفصل", "Export Excel": "تصدير Excel", "Dashboard PDF": "لوحة المعلومات PDF", "Dashboard PNG": "لوحة المعلومات PNG", "Opens as a file — print it or save as PDF": "يُفتح كملف — اطبعه أو احفظه بصيغة PDF", "ACTIVE STUDENTS": "الطلاب النشطون", "CLASS AVERAGE": "متوسط الفصل", "ATTENDANCE": "الحضور", "Attendance": "الحضور", "OPEN ALERTS": "تنبيهات مفتوحة", "Performance levels": "مستويات الأداء", "High": "مرتفع", "Medium": "متوسط", "Low": "منخفض", "High:": "مرتفع:", "Medium:": "متوسط:", "Low:": "منخفض:", "Quiz average over time (%)": "متوسط الكويزات عبر الوقت (%)", "Attendance per session (%)": "الحضور لكل حصة (%)", "LIVE POINTS": "نقاط المتابعة", "(separate from quiz scores)": "(منفصلة عن درجات الكويزات)", "(kept separate from quiz scores)": "(منفصلة عن درجات الكويزات)", "All sessions": "كل الحصص", "TOP STUDENT": "الطالب المتميز", "CLASS NET POINTS": "صافي نقاط الفصل", "INTERACTING": "المشاركون", "NO INTERACTION": "بدون مشاركة", "Top 10": "أفضل 10", "Class points per session": "نقاط الفصل لكل حصة", "Full ranking": "الترتيب الكامل", "NAME": "الاسم", "Name": "الاسم", "BONUS": "المكافآت", "PENALTY": "الخصومات", "NET": "الصافي", "TOP 5 — QUIZ AVERAGE": "أفضل 5 — متوسط الكويزات", "BOTTOM 5 — QUIZ AVERAGE": "أقل 5 — متوسط الكويزات", "ALL STUDENTS — click a name for the full record": "كل الطلاب — اضغط على الاسم لعرض السجل الكامل", "AVG": "المتوسط", "Avg": "المتوسط", "LEVEL": "المستوى", "Level": "المستوى", "TREND": "الاتجاه", "Trend": "الاتجاه", "ATT.": "الحضور", "Declining": "في تراجع", "Improving": "في تحسن", "Stable": "مستقر", "Insufficient Data": "بيانات غير كافية", "ADD STUDENT — type a name, press Enter": "إضافة طالب — اكتب الاسم ثم اضغط Enter", "Add": "إضافة", "SMART IMPORT (Excel / CSV: names, attendance, quiz grades)": "الاستيراد الذكي (Excel / CSV: الأسماء والحضور ودرجات الكويزات)", "Export CSV": "تصدير CSV", "Delete all students": "حذف كل الطلاب", "Sort: name": "ترتيب: الاسم", "Sort: quiz average": "ترتيب: متوسط الكويزات", "Sort: attendance": "ترتيب: الحضور", "Delete": "حذف", "Student name": "اسم الطالب", "Search": "بحث", "Sort": "ترتيب", "No students yet.": "لا يوجد طلاب بعد.", "No students.": "لا يوجد طلاب.", "Add students first.": "أضف الطلاب أولًا.", "STUDENT RECORD": "سجل الطالب", "Report": "تقرير", "Student data (Excel)": "بيانات الطالب (Excel)", "Dashboard (PDF)": "لوحة المعلومات (PDF)", "Dashboard (PNG)": "لوحة المعلومات (PNG)", "QUIZ AVERAGE": "متوسط الكويزات", "Quiz average": "متوسط الكويزات", "NET POINTS": "صافي النقاط", "RANK IN CLASS": "الترتيب في الفصل", "NOTES": "ملاحظات", "Notes": "ملاحظات", "QUIZ SCORES": "درجات الكويزات", "QUIZ": "الكويز", "Quiz": "الكويز", "Quizzes": "الكويزات", "DATE": "التاريخ", "Date": "التاريخ", "SCORE": "الدرجة", "Score": "الدرجة", "LIVE POINTS BY SESSION": "نقاط المتابعة لكل حصة", "PRACTICAL SKILLS (1–10)": "المهارات العملية (من 10)", "ALERTS": "التنبيهات", "Alerts": "التنبيهات", "DEVELOPMENT PLANS — only when needed": "خطط التطوير — عند الحاجة فقط", "Development plans": "خطط التطوير", "No plan for this student.": "لا توجد خطة لهذا الطالب.", "Add plan": "إضافة خطة", "Plan title": "عنوان الخطة", "Problem": "المشكلة", "Measurable target": "هدف قابل للقياس", "Progress note": "ملاحظة التقدم", "Active": "جارية", "Completed": "مكتملة", "Closed": "مغلقة", "Ended": "منتهية", "Late": "متأخر", "Excused": "بعذر", "Not Recorded": "غير مسجل", "Not recorded": "غير مسجل", "No grades": "لا توجد درجات", "No grades.": "لا توجد درجات.", "None": "لا يوجد", "NEW SESSION": "حصة جديدة", "New session": "حصة جديدة", "Create a session to take attendance.": "أنشئ حصة لتسجيل الحضور.", "Mark everyone present": "تسجيل الكل حاضر", "Delete day": "حذف اليوم", "Delete all days": "حذف كل الأيام", "Delete all sessions": "حذف كل الحصص", "Absent": "غائب", "Present": "حاضر", "Other days": "أيام أخرى", "Topic (optional)": "الموضوع (اختياري)", "Month": "الشهر", "No other days this month.": "لا توجد أيام أخرى هذا الشهر.", "No sessions yet.": "لا توجد حصص بعد.", "ATTENDANCE PER DAY": "الحضور لكل يوم", "Attendance day": "يوم حضور", "NEW QUIZ": "كويز جديد", "Delete all quizzes": "حذف كل الكويزات", "Create": "إنشاء", "End": "إنهاء", "Edit": "تعديل", "Reopen": "إعادة فتح", "Title": "العنوان", "Max score": "الدرجة العظمى", "No quizzes yet. Blank scores stay missing, never zero.": "لا توجد كويزات بعد. الدرجات الفارغة تبقى بلا قيمة ولا تُحسب صفرًا.", "Undo last": "تراجع عن الأخير", "Columns: auto": "الأعمدة: تلقائي", "End session": "إنهاء الحصة", "Start session": "بدء الحصة", "Columns": "الأعمدة", "Everyone has at least one event.": "لكل طالب حدث واحد على الأقل.", "EVENT LOG": "سجل الأحداث", "No events yet.": "لا توجد أحداث بعد.", "No interaction yet": "لا توجد مشاركة بعد", "ADD SKILL": "إضافة مهارة", "Delete all skills": "حذف كل المهارات", "rating 1–10 · blank = not assessed": "التقييم من 1 إلى 10 · فارغ = لم يُقيَّم", "Archive": "أرشفة", "Other skills": "مهارات أخرى", "Skill name": "اسم المهارة", "Rating": "التقييم", "Note": "ملاحظة", "No other skills.": "لا توجد مهارات أخرى.", "No skills defined.": "لا توجد مهارات معرّفة.", "No skills yet. Add one above.": "لا توجد مهارات بعد. أضف واحدة بالأعلى.", "Acknowledge": "تم الاطلاع", "Acknowledged": "تم الاطلاع عليه", "Resolve": "تم الحل", "Resolved": "تم الحل", "RESOLVED": "تم الحل", "Positive": "إيجابي", "No problems right now.": "لا توجد مشاكل حاليًا.", "Contact the student about attendance.": "تواصل مع الطالب بخصوص الحضور.", "Review the quiz with the student; consider a development plan.": "راجع الكويز مع الطالب، وفكّر في خطة تطوير.", "Offer targeted practice or revision.": "قدّم تدريبًا أو مراجعة موجهة.", "Monitor and discuss.": "تابع الحالة وناقشها.", "Acknowledge the progress.": "أشِد بالتقدم الذي أحرزه.", "Check in privately. Events reflect instructor observations only.": "تحدث معه على انفراد. الأحداث تعكس ملاحظات المدرّب فقط.", "ACCOUNT & SYNC": "الحساب والمزامنة", "CLASSES": "الفصول", "RULES": "القواعد", "High level from (%)": "بداية المستوى المرتفع (%)", "Medium level from (%)": "بداية المستوى المتوسط (%)", "also the pass mark": "وهي أيضًا درجة النجاح", "Sudden-drop (points)": "الانخفاض المفاجئ (نقاط)", "latest vs previous 3": "آخر كويز مقابل آخر 3 سابقة", "Persistent-low (%)": "الضعف المستمر (%)", "average below this": "المتوسط أقل من هذا", "Minimum quizzes": "الحد الأدنى للكويزات", "for trend and alerts": "للاتجاه والتنبيهات", "Bonus value": "قيمة المكافأة", "per +": "لكل +", "Penalty value": "قيمة الخصم", "per −, negative": "لكل −، بالسالب", "Consecutive absences": "الغياب المتتالي", "alert at": "تنبيه عند", "Low engagement net avg": "متوسط صافي ضعف المشاركة", "last 3 sessions": "آخر 3 حصص", "DATA PROTECTION": "حماية البيانات", "Storage status:": "حالة التخزين:", "Status:": "الحالة:", "Not guaranteed by the browser": "غير مضمونة من المتصفح", "Protected (the browser promised not to clear it)": "محمية (تعهّد المتصفح بعدم مسحها)", "Request protection": "طلب الحماية", "Export to Excel now": "تصدير Excel الآن", "Update my existing file": "تحديث ملفي الحالي", "Link a file (auto-save, Chrome/Edge on a laptop)": "ربط ملف (حفظ تلقائي، Chrome/Edge على اللابتوب)", "Also download the Excel file automatically when I end a session or a quiz": "حمّل ملف Excel تلقائيًا أيضًا عند إنهاء حصة أو كويز", "BACKUP": "النسخ الاحتياطي", "Download backup (JSON)": "تحميل نسخة احتياطية (JSON)", "RESTORE": "استعادة", "Load demo data": "تحميل بيانات تجريبية", "Remove demo data": "حذف البيانات التجريبية", "Data lives in this browser only. Download backups regularly.": "البيانات محفوظة في هذا المتصفح فقط. حمّل نسخًا احتياطية بانتظام.", "Click again to confirm": "اضغط مرة أخرى للتأكيد", "Cancel": "إلغاء", "OK": "موافق", "Open": "مفتوح", "Contributor": "مساهم", "Add an engineer:": "إضافة مهندس:", "Engineer code:": "كود المهندس:", "Sync now": "مزامنة الآن", "Replace cloud with this device": "استبدال بيانات السحابة ببيانات هذا الجهاز", "Use cloud data": "استخدام بيانات السحابة", "Your account already has cloud data. Which one do you want to keep?": "حسابك يحتوي على بيانات في السحابة بالفعل. أي نسخة تريد الاحتفاظ بها؟", "The page hit an error:": "حدث خطأ في الصفحة:", "Please send this message to the developer.": "يرجى إرسال هذه الرسالة إلى المطوّر.", "This browser is too old for the app. Please update iOS / Safari, or open the link in Chrome.": "هذا المتصفح قديم ولا يدعم البرنامج. حدّث iOS / Safari أو افتح الرابط في Chrome.", "Worksheets to import:": "أوراق العمل المراد استيرادها:", "Import:": "استيراد:", "Import": "استيراد", "Names + attendance + quiz grades + IDs": "الأسماء + الحضور + درجات الكويزات + الأرقام", "Names + attendance only": "الأسماء + الحضور فقط", "Add new students and records (keep existing values)": "إضافة الطلاب والسجلات الجديدة (مع الإبقاء على القيم الحالية)", "Update matching records (overwrite existing values)": "تحديث السجلات المتطابقة (استبدال القيم الحالية)", "Import only new records (leave existing days/quizzes untouched)": "استيراد السجلات الجديدة فقط (دون المساس بالأيام/الكويزات الموجودة)", "Skip duplicates (leave students already in this class untouched)": "تخطي المكرر (دون المساس بالطلاب الموجودين في هذا الفصل)", "Student ID": "رقم الطالب", "Class / group": "الفصل / المجموعة", "Ignore": "تجاهل", "SHEET": "الورقة", "COLUMN": "العمود", "WHAT IS IT?": "نوع العمود", "CONFIDENCE": "درجة الثقة", "DETAILS": "التفاصيل", "VALUES": "القيم", "high": "عالية", "check": "راجع", "uncertain": "غير مؤكدة", "set by you": "حددته أنت", "Looks right": "سليم", "Remove": "إزالة", "students found ·": "طالب تم العثور عليهم ·", "new": "جديد", "attendance columns ·": "عمود حضور ·", "quiz columns": "عمود كويز", "Check what each column is. 1 = Present, 0 = Absent, blank = Not Recorded. A quiz score of 0 is never an absence.": "راجع نوع كل عمود. 1 = حاضر، 0 = غائب، فارغ = غير مسجل. درجة الكويز 0 لا تُعتبر غيابًا أبدًا.", "No attendance or quiz columns were found for this selection. Only the names will be added.": "لم يتم العثور على أعمدة حضور أو كويزات في هذا الاختيار. ستُضاف الأسماء فقط.", "NAMES TO CHECK": "أسماء تحتاج مراجعة", "These names look like existing students but are not identical. Nothing is merged unless you say so.": "هذه الأسماء تشبه طلابًا موجودين لكنها ليست مطابقة تمامًا. لن يتم الدمج إلا إذا طلبت ذلك.", "Skip this student": "تخطي هذا الطالب", "Create a new student": "إنشاء طالب جديد", "SAMPLE OF THE CLEANED DATA": "عينة من البيانات بعد التنظيف", "THINGS TO KNOW": "أمور يجب معرفتها", "PROPOSED CHANGES": "التغييرات المقترحة", "no date found, today will be used": "لم يتم العثور على تاريخ، سيُستخدم تاريخ اليوم", "maximum score not found: enter it": "لم يتم العثور على الدرجة العظمى: أدخلها", "Quiz title": "عنوان الكويز", "What to import": "ما المراد استيراده", "Import strategy": "طريقة الاستيراد", "Type": "النوع", "Columns: 1": "الأعمدة: 1", "Select at least one worksheet that contains students.": "اختر ورقة عمل واحدة على الأقل تحتوي على طلاب.", "header is a date": "العنوان تاريخ", "Present/Absent values": "قيم حاضر/غائب", "header says ID/code": "العنوان يشير إلى رقم/كود", "header says class/group": "العنوان يشير إلى فصل/مجموعة", "long-format table": "جدول بصيغة طويلة", "looks like a total, rank, phone or other number": "يبدو كمجموع أو ترتيب أو هاتف أو رقم آخر", "only 0 and 1, no header": "قيم 0 و1 فقط بدون عنوان", "only 0/1, but the header looks like a quiz": "قيم 0/1 فقط لكن العنوان يبدو كويزًا", "row numbers (1, 2, 3 …)": "أرقام صفوف (1، 2، 3 …)", "numeric scores (values other than 0/1)": "درجات رقمية (قيم غير 0/1)", "numeric scores, header looks like a quiz": "درجات رقمية والعنوان يبدو كويزًا", "several students share this name": "عدة طلاب بنفس الاسم", "similar to an existing name": "مشابه لاسم موجود", "Preparing": "جارٍ التحضير", "… this can take a few seconds": "… قد يستغرق هذا بضع ثوانٍ", "Add fictional DEMO students?": "إضافة طلاب تجريبيين وهميين؟", "Class name already exists": "اسم الفصل موجود بالفعل", "Could not read this file": "تعذّرت قراءة هذا الملف", "Export was cancelled": "تم إلغاء التصدير", "Invalid backup file": "ملف النسخة الاحتياطية غير صالح", "No student names could be found in this file.": "لم يتم العثور على أسماء طلاب في هذا الملف.", "Plan title is required": "عنوان الخطة مطلوب", "Rating must be 1 to 10": "يجب أن يكون التقييم من 1 إلى 10", "Student not found": "لم يتم العثور على الطالب", "This name already exists": "هذا الاسم موجود بالفعل", "Title and a positive max score are required": "العنوان ودرجة عظمى أكبر من صفر مطلوبان", "The Excel library did not load. Check your connection and try again.": "لم يتم تحميل مكتبة Excel. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.", "The Excel reader could not load. Check your connection, or save the sheet as CSV.": "تعذّر تحميل قارئ Excel. تأكد من الاتصال بالإنترنت أو احفظ الشيت بصيغة CSV.", "This browser does not allow linking a file here. It works on Chrome or Edge on a laptop. Use \"Export to Excel\" instead.": "هذا المتصفح لا يسمح بربط ملف هنا. الميزة تعمل على Chrome أو Edge في اللابتوب. استخدم \"تصدير Excel\" بدلًا منها.", "Linked. The file updates automatically a few seconds after every change while this page is open. After reopening the page, link it again.": "تم الربط. يتحدّث الملف تلقائيًا بعد ثوانٍ من كل تغيير طالما الصفحة مفتوحة. بعد إعادة فتح الصفحة اربطه مرة أخرى.", "Print / Save as PDF": "طباعة / حفظ بصيغة PDF", "Last backup": "آخر نسخة احتياطية", "No data.": "لا توجد بيانات.", "No data yet.": "لا توجد بيانات بعد.", "No graded students yet.": "لا يوجد طلاب تم تصحيحهم بعد.", "No improvements detected yet.": "لم يتم رصد تحسّن بعد.", "Everyone": "الجميع", "No open alerts": "لا توجد تنبيهات مفتوحة", "No plans yet": "لا توجد خطط بعد", "No quizzes yet": "لا توجد كويزات بعد", "Dashboard": "لوحة المعلومات", "Settings": "الإعدادات", "Live": "المتابعة المباشرة", "Practical Skills": "المهارات العملية", "This version works without any account. Your data is stored on this device only. To move it to another phone or laptop, use ⬇ Backup here, then Restore on the other device.": "يعمل هذا الإصدار بدون أي حساب. بياناتك محفوظة على هذا الجهاز فقط. لنقلها إلى هاتف أو لابتوب آخر استخدم ⬇ نسخة احتياطية هنا، ثم استعدها على الجهاز الآخر.", "Your data is saved twice on this device, in two separate browser stores. Safari on iPhone can still erase a website's data after about a week without opening it. To avoid that, add this page to the Home Screen and open it from there, or open the app at least once a week. Chrome and Edge keep the data unless the device is very low on space.": "بياناتك محفوظة مرتين على هذا الجهاز في مخزنين منفصلين بالمتصفح. ومع ذلك قد يمسح Safari على iPhone بيانات أي موقع بعد نحو أسبوع من عدم فتحه. لتجنب ذلك أضف هذه الصفحة إلى الشاشة الرئيسية وافتحها من هناك، أو افتح البرنامج مرة واحدة على الأقل أسبوعيًا. يحتفظ Chrome وEdge بالبيانات ما لم تكن مساحة الجهاز منخفضة جدًا.", "The class file has two sheets: \"Class data\" (each student with attendance and quiz grades) and \"Dashboard\" (class totals). For one student, open the profile and press Export Excel. \"Update my existing file\" refreshes only these two sheets inside your own workbook and keeps any other sheets you added.": "ملف الفصل فيه شيتان: \"Class data\" (كل طالب مع الحضور ودرجات الكويزات) و\"Dashboard\" (إجماليات الفصل). لتصدير طالب واحد افتح ملفه واضغط تصدير Excel. زر \"تحديث ملفي الحالي\" يحدّث هذين الشيتين فقط داخل ملفك ويُبقي أي شيتات أخرى أضفتها.", "On iPhone, Safari can erase a website's data after about a week without opening it. To keep your data safe, add this page to your Home Screen (Share, then Add to Home Screen) and open it from there.": "على iPhone قد يمسح Safari بيانات أي موقع بعد نحو أسبوع من عدم فتحه. للحفاظ على بياناتك أضف هذه الصفحة إلى الشاشة الرئيسية (مشاركة ثم إضافة إلى الشاشة الرئيسية) وافتحها من هناك.", "You are not signed in to claude.ai, so your data is saved on this device only. Sign in with your account and reopen this link to use it on your phone and laptop.": "لم تسجّل الدخول إلى claude.ai، لذلك بياناتك محفوظة على هذا الجهاز فقط. سجّل الدخول بحسابك وأعد فتح هذا الرابط لاستخدامه على هاتفك وجهاز اللابتوب.", "Open this page signed in on any phone or laptop and you get the same data. Each engineer who opens it with their own account has a separate private workspace.": "افتح هذه الصفحة بعد تسجيل الدخول من أي هاتف أو لابتوب وستحصل على البيانات نفسها. كل مهندس يفتحها بحسابه الخاص له مساحة عمل خاصة ومنفصلة.", "Sync is off. Open this page while signed in to claude.ai to keep your data on every device. Right now it is stored on this device only.": "المزامنة متوقفة. افتح هذه الصفحة وأنت مسجّل الدخول إلى claude.ai للاحتفاظ ببياناتك على كل أجهزتك. حاليًا بياناتك محفوظة على هذا الجهاز فقط.", "Sync is unavailable for your access level, so data stays on this device. Ask the owner to share this page with you as a Contributor.": "المزامنة غير متاحة لمستوى صلاحيتك، لذلك تبقى البيانات على هذا الجهاز. اطلب من المالك مشاركة هذه الصفحة معك بصفة مساهم.", "+ ADD CLASS": "+ إضافة فصل", "SAVED ON DEVICE · SYNC ERROR (RETRYING)": "محفوظ على الجهاز · خطأ في المزامنة (جارٍ إعادة المحاولة)", "⬇ BACKUP": "⬇ نسخة احتياطية", "↶ UNDO": "↶ تراجع", "← BACK": "← رجوع", "MADE BY MOSTAFA SAEED": "تطوير: مصطفى سعيد", "CLASS": "الفصل", "CLASS NAME": "اسم الفصل", "NEW CLASS NAME, THEN ENTER": "اسم الفصل الجديد ثم Enter", "DOWNLOAD A BACKUP FILE": "تحميل ملف نسخة احتياطية", "UNDO THE LAST CHANGE (CTRL+Z)": "التراجع عن آخر تغيير (Ctrl+Z)", "SCOPE": "النطاق", "VIEW ALL": "عرض الكل", "DISMISS": "إخفاء", "DOWNLOAD BACKUP": "تحميل نسخة احتياطية", "LATER": "لاحقًا", "NO BACKUP YET. YOUR DATA LIVES ONLY IN THIS BROWSER, SO DOWNLOAD A BACKUP FILE.": "لا توجد نسخة احتياطية بعد. بياناتك محفوظة في هذا المتصفح فقط، لذلك حمّل ملف نسخة احتياطية.", "STUDENTS": "طالب", "CLASS REPORT": "تقرير الفصل", "EXPORT EXCEL": "تصدير Excel", "DASHBOARD PDF": "لوحة المعلومات PDF", "DASHBOARD PNG": "لوحة المعلومات PNG", "OPENS AS A FILE — PRINT IT OR SAVE AS PDF": "يُفتح كملف — اطبعه أو احفظه بصيغة PDF", "PERFORMANCE LEVELS": "مستويات الأداء", "HIGH": "مرتفع", "MEDIUM": "متوسط", "LOW": "منخفض", "HIGH:": "مرتفع:", "MEDIUM:": "متوسط:", "LOW:": "منخفض:", "QUIZ AVERAGE OVER TIME (%)": "متوسط الكويزات عبر الوقت (%)", "ATTENDANCE PER SESSION (%)": "الحضور لكل حصة (%)", "(SEPARATE FROM QUIZ SCORES)": "(منفصلة عن درجات الكويزات)", "(KEPT SEPARATE FROM QUIZ SCORES)": "(منفصلة عن درجات الكويزات)", "ALL SESSIONS": "كل الحصص", "TOP 10": "أفضل 10", "CLASS POINTS PER SESSION": "نقاط الفصل لكل حصة", "FULL RANKING": "الترتيب الكامل", "ALL STUDENTS — CLICK A NAME FOR THE FULL RECORD": "كل الطلاب — اضغط على الاسم لعرض السجل الكامل", "DECLINING": "في تراجع", "IMPROVING": "في تحسن", "STABLE": "مستقر", "INSUFFICIENT DATA": "بيانات غير كافية", "ADD STUDENT — TYPE A NAME, PRESS ENTER": "إضافة طالب — اكتب الاسم ثم اضغط Enter", "ADD": "إضافة", "SMART IMPORT (EXCEL / CSV: NAMES, ATTENDANCE, QUIZ GRADES)": "الاستيراد الذكي (Excel / CSV: الأسماء والحضور ودرجات الكويزات)", "EXPORT CSV": "تصدير CSV", "DELETE ALL STUDENTS": "حذف كل الطلاب", "SORT: NAME": "ترتيب: الاسم", "SORT: QUIZ AVERAGE": "ترتيب: متوسط الكويزات", "SORT: ATTENDANCE": "ترتيب: الحضور", "DELETE": "حذف", "STUDENT NAME": "اسم الطالب", "SEARCH": "بحث", "SORT": "ترتيب", "NO STUDENTS YET.": "لا يوجد طلاب بعد.", "NO STUDENTS.": "لا يوجد طلاب.", "ADD STUDENTS FIRST.": "أضف الطلاب أولًا.", "REPORT": "تقرير", "STUDENT DATA (EXCEL)": "بيانات الطالب (Excel)", "DASHBOARD (PDF)": "لوحة المعلومات (PDF)", "DASHBOARD (PNG)": "لوحة المعلومات (PNG)", "QUIZZES": "الكويزات", "DEVELOPMENT PLANS — ONLY WHEN NEEDED": "خطط التطوير — عند الحاجة فقط", "DEVELOPMENT PLANS": "خطط التطوير", "NO PLAN FOR THIS STUDENT.": "لا توجد خطة لهذا الطالب.", "ADD PLAN": "إضافة خطة", "PLAN TITLE": "عنوان الخطة", "PROBLEM": "المشكلة", "MEASURABLE TARGET": "هدف قابل للقياس", "PROGRESS NOTE": "ملاحظة التقدم", "ACTIVE": "جارية", "COMPLETED": "مكتملة", "CLOSED": "مغلقة", "ENDED": "منتهية", "LATE": "متأخر", "EXCUSED": "بعذر", "NOT RECORDED": "غير مسجل", "NO GRADES": "لا توجد درجات", "NO GRADES.": "لا توجد درجات.", "NONE": "لا يوجد", "CREATE A SESSION TO TAKE ATTENDANCE.": "أنشئ حصة لتسجيل الحضور.", "MARK EVERYONE PRESENT": "تسجيل الكل حاضر", "DELETE DAY": "حذف اليوم", "DELETE ALL DAYS": "حذف كل الأيام", "DELETE ALL SESSIONS": "حذف كل الحصص", "ABSENT": "غائب", "PRESENT": "حاضر", "OTHER DAYS": "أيام أخرى", "TOPIC (OPTIONAL)": "الموضوع (اختياري)", "MONTH": "الشهر", "NO OTHER DAYS THIS MONTH.": "لا توجد أيام أخرى هذا الشهر.", "NO SESSIONS YET.": "لا توجد حصص بعد.", "ATTENDANCE DAY": "يوم حضور", "DELETE ALL QUIZZES": "حذف كل الكويزات", "CREATE": "إنشاء", "END": "إنهاء", "EDIT": "تعديل", "REOPEN": "إعادة فتح", "TITLE": "العنوان", "MAX SCORE": "الدرجة العظمى", "NO QUIZZES YET. BLANK SCORES STAY MISSING, NEVER ZERO.": "لا توجد كويزات بعد. الدرجات الفارغة تبقى بلا قيمة ولا تُحسب صفرًا.", "UNDO LAST": "تراجع عن الأخير", "COLUMNS: AUTO": "الأعمدة: تلقائي", "END SESSION": "إنهاء الحصة", "START SESSION": "بدء الحصة", "COLUMNS": "الأعمدة", "EVERYONE HAS AT LEAST ONE EVENT.": "لكل طالب حدث واحد على الأقل.", "NO EVENTS YET.": "لا توجد أحداث بعد.", "NO INTERACTION YET": "لا توجد مشاركة بعد", "DELETE ALL SKILLS": "حذف كل المهارات", "RATING 1–10 · BLANK = NOT ASSESSED": "التقييم من 1 إلى 10 · فارغ = لم يُقيَّم", "ARCHIVE": "أرشفة", "OTHER SKILLS": "مهارات أخرى", "SKILL NAME": "اسم المهارة", "RATING": "التقييم", "NOTE": "ملاحظة", "NO OTHER SKILLS.": "لا توجد مهارات أخرى.", "NO SKILLS DEFINED.": "لا توجد مهارات معرّفة.", "NO SKILLS YET. ADD ONE ABOVE.": "لا توجد مهارات بعد. أضف واحدة بالأعلى.", "ACKNOWLEDGE": "تم الاطلاع", "ACKNOWLEDGED": "تم الاطلاع عليه", "RESOLVE": "تم الحل", "POSITIVE": "إيجابي", "NO PROBLEMS RIGHT NOW.": "لا توجد مشاكل حاليًا.", "CONTACT THE STUDENT ABOUT ATTENDANCE.": "تواصل مع الطالب بخصوص الحضور.", "REVIEW THE QUIZ WITH THE STUDENT; CONSIDER A DEVELOPMENT PLAN.": "راجع الكويز مع الطالب، وفكّر في خطة تطوير.", "OFFER TARGETED PRACTICE OR REVISION.": "قدّم تدريبًا أو مراجعة موجهة.", "MONITOR AND DISCUSS.": "تابع الحالة وناقشها.", "ACKNOWLEDGE THE PROGRESS.": "أشِد بالتقدم الذي أحرزه.", "CHECK IN PRIVATELY. EVENTS REFLECT INSTRUCTOR OBSERVATIONS ONLY.": "تحدث معه على انفراد. الأحداث تعكس ملاحظات المدرّب فقط.", "HIGH LEVEL FROM (%)": "بداية المستوى المرتفع (%)", "MEDIUM LEVEL FROM (%)": "بداية المستوى المتوسط (%)", "ALSO THE PASS MARK": "وهي أيضًا درجة النجاح", "SUDDEN-DROP (POINTS)": "الانخفاض المفاجئ (نقاط)", "LATEST VS PREVIOUS 3": "آخر كويز مقابل آخر 3 سابقة", "PERSISTENT-LOW (%)": "الضعف المستمر (%)", "AVERAGE BELOW THIS": "المتوسط أقل من هذا", "MINIMUM QUIZZES": "الحد الأدنى للكويزات", "FOR TREND AND ALERTS": "للاتجاه والتنبيهات", "BONUS VALUE": "قيمة المكافأة", "PER +": "لكل +", "PENALTY VALUE": "قيمة الخصم", "PER −, NEGATIVE": "لكل −، بالسالب", "CONSECUTIVE ABSENCES": "الغياب المتتالي", "ALERT AT": "تنبيه عند", "LOW ENGAGEMENT NET AVG": "متوسط صافي ضعف المشاركة", "LAST 3 SESSIONS": "آخر 3 حصص", "STORAGE STATUS:": "حالة التخزين:", "STATUS:": "الحالة:", "NOT GUARANTEED BY THE BROWSER": "غير مضمونة من المتصفح", "PROTECTED (THE BROWSER PROMISED NOT TO CLEAR IT)": "محمية (تعهّد المتصفح بعدم مسحها)", "REQUEST PROTECTION": "طلب الحماية", "EXPORT TO EXCEL NOW": "تصدير Excel الآن", "UPDATE MY EXISTING FILE": "تحديث ملفي الحالي", "LINK A FILE (AUTO-SAVE, CHROME/EDGE ON A LAPTOP)": "ربط ملف (حفظ تلقائي، Chrome/Edge على اللابتوب)", "ALSO DOWNLOAD THE EXCEL FILE AUTOMATICALLY WHEN I END A SESSION OR A QUIZ": "حمّل ملف Excel تلقائيًا أيضًا عند إنهاء حصة أو كويز", "DOWNLOAD BACKUP (JSON)": "تحميل نسخة احتياطية (JSON)", "LOAD DEMO DATA": "تحميل بيانات تجريبية", "REMOVE DEMO DATA": "حذف البيانات التجريبية", "DATA LIVES IN THIS BROWSER ONLY. DOWNLOAD BACKUPS REGULARLY.": "البيانات محفوظة في هذا المتصفح فقط. حمّل نسخًا احتياطية بانتظام.", "CLICK AGAIN TO CONFIRM": "اضغط مرة أخرى للتأكيد", "CANCEL": "إلغاء", "OPEN": "مفتوح", "CONTRIBUTOR": "مساهم", "ADD AN ENGINEER:": "إضافة مهندس:", "ENGINEER CODE:": "كود المهندس:", "SYNC NOW": "مزامنة الآن", "REPLACE CLOUD WITH THIS DEVICE": "استبدال بيانات السحابة ببيانات هذا الجهاز", "USE CLOUD DATA": "استخدام بيانات السحابة", "YOUR ACCOUNT ALREADY HAS CLOUD DATA. WHICH ONE DO YOU WANT TO KEEP?": "حسابك يحتوي على بيانات في السحابة بالفعل. أي نسخة تريد الاحتفاظ بها؟", "THE PAGE HIT AN ERROR:": "حدث خطأ في الصفحة:", "PLEASE SEND THIS MESSAGE TO THE DEVELOPER.": "يرجى إرسال هذه الرسالة إلى المطوّر.", "THIS BROWSER IS TOO OLD FOR THE APP. PLEASE UPDATE IOS / SAFARI, OR OPEN THE LINK IN CHROME.": "هذا المتصفح قديم ولا يدعم البرنامج. حدّث iOS / Safari أو افتح الرابط في Chrome.", "WORKSHEETS TO IMPORT:": "أوراق العمل المراد استيرادها:", "IMPORT:": "استيراد:", "IMPORT": "استيراد", "NAMES + ATTENDANCE + QUIZ GRADES + IDS": "الأسماء + الحضور + درجات الكويزات + الأرقام", "NAMES + ATTENDANCE ONLY": "الأسماء + الحضور فقط", "ADD NEW STUDENTS AND RECORDS (KEEP EXISTING VALUES)": "إضافة الطلاب والسجلات الجديدة (مع الإبقاء على القيم الحالية)", "UPDATE MATCHING RECORDS (OVERWRITE EXISTING VALUES)": "تحديث السجلات المتطابقة (استبدال القيم الحالية)", "IMPORT ONLY NEW RECORDS (LEAVE EXISTING DAYS/QUIZZES UNTOUCHED)": "استيراد السجلات الجديدة فقط (دون المساس بالأيام/الكويزات الموجودة)", "SKIP DUPLICATES (LEAVE STUDENTS ALREADY IN THIS CLASS UNTOUCHED)": "تخطي المكرر (دون المساس بالطلاب الموجودين في هذا الفصل)", "STUDENT ID": "رقم الطالب", "CLASS / GROUP": "الفصل / المجموعة", "IGNORE": "تجاهل", "CHECK": "راجع", "UNCERTAIN": "غير مؤكدة", "SET BY YOU": "حددته أنت", "LOOKS RIGHT": "سليم", "REMOVE": "إزالة", "STUDENTS FOUND ·": "طالب تم العثور عليهم ·", "NEW": "جديد", "ATTENDANCE COLUMNS ·": "عمود حضور ·", "QUIZ COLUMNS": "عمود كويز", "CHECK WHAT EACH COLUMN IS. 1 = PRESENT, 0 = ABSENT, BLANK = NOT RECORDED. A QUIZ SCORE OF 0 IS NEVER AN ABSENCE.": "راجع نوع كل عمود. 1 = حاضر، 0 = غائب، فارغ = غير مسجل. درجة الكويز 0 لا تُعتبر غيابًا أبدًا.", "NO ATTENDANCE OR QUIZ COLUMNS WERE FOUND FOR THIS SELECTION. ONLY THE NAMES WILL BE ADDED.": "لم يتم العثور على أعمدة حضور أو كويزات في هذا الاختيار. ستُضاف الأسماء فقط.", "THESE NAMES LOOK LIKE EXISTING STUDENTS BUT ARE NOT IDENTICAL. NOTHING IS MERGED UNLESS YOU SAY SO.": "هذه الأسماء تشبه طلابًا موجودين لكنها ليست مطابقة تمامًا. لن يتم الدمج إلا إذا طلبت ذلك.", "SKIP THIS STUDENT": "تخطي هذا الطالب", "CREATE A NEW STUDENT": "إنشاء طالب جديد", "NO DATE FOUND, TODAY WILL BE USED": "لم يتم العثور على تاريخ، سيُستخدم تاريخ اليوم", "MAXIMUM SCORE NOT FOUND: ENTER IT": "لم يتم العثور على الدرجة العظمى: أدخلها", "QUIZ TITLE": "عنوان الكويز", "WHAT TO IMPORT": "ما المراد استيراده", "IMPORT STRATEGY": "طريقة الاستيراد", "TYPE": "النوع", "COLUMNS: 1": "الأعمدة: 1", "SELECT AT LEAST ONE WORKSHEET THAT CONTAINS STUDENTS.": "اختر ورقة عمل واحدة على الأقل تحتوي على طلاب.", "HEADER IS A DATE": "العنوان تاريخ", "PRESENT/ABSENT VALUES": "قيم حاضر/غائب", "HEADER SAYS ID/CODE": "العنوان يشير إلى رقم/كود", "HEADER SAYS CLASS/GROUP": "العنوان يشير إلى فصل/مجموعة", "LONG-FORMAT TABLE": "جدول بصيغة طويلة", "LOOKS LIKE A TOTAL, RANK, PHONE OR OTHER NUMBER": "يبدو كمجموع أو ترتيب أو هاتف أو رقم آخر", "ONLY 0 AND 1, NO HEADER": "قيم 0 و1 فقط بدون عنوان", "ONLY 0/1, BUT THE HEADER LOOKS LIKE A QUIZ": "قيم 0/1 فقط لكن العنوان يبدو كويزًا", "ROW NUMBERS (1, 2, 3 …)": "أرقام صفوف (1، 2، 3 …)", "NUMERIC SCORES (VALUES OTHER THAN 0/1)": "درجات رقمية (قيم غير 0/1)", "NUMERIC SCORES, HEADER LOOKS LIKE A QUIZ": "درجات رقمية والعنوان يبدو كويزًا", "SEVERAL STUDENTS SHARE THIS NAME": "عدة طلاب بنفس الاسم", "SIMILAR TO AN EXISTING NAME": "مشابه لاسم موجود", "PREPARING": "جارٍ التحضير", "… THIS CAN TAKE A FEW SECONDS": "… قد يستغرق هذا بضع ثوانٍ", "ADD FICTIONAL DEMO STUDENTS?": "إضافة طلاب تجريبيين وهميين؟", "CLASS NAME ALREADY EXISTS": "اسم الفصل موجود بالفعل", "COULD NOT READ THIS FILE": "تعذّرت قراءة هذا الملف", "EXPORT WAS CANCELLED": "تم إلغاء التصدير", "INVALID BACKUP FILE": "ملف النسخة الاحتياطية غير صالح", "NO STUDENT NAMES COULD BE FOUND IN THIS FILE.": "لم يتم العثور على أسماء طلاب في هذا الملف.", "PLAN TITLE IS REQUIRED": "عنوان الخطة مطلوب", "RATING MUST BE 1 TO 10": "يجب أن يكون التقييم من 1 إلى 10", "STUDENT NOT FOUND": "لم يتم العثور على الطالب", "THIS NAME ALREADY EXISTS": "هذا الاسم موجود بالفعل", "TITLE AND A POSITIVE MAX SCORE ARE REQUIRED": "العنوان ودرجة عظمى أكبر من صفر مطلوبان", "THE EXCEL LIBRARY DID NOT LOAD. CHECK YOUR CONNECTION AND TRY AGAIN.": "لم يتم تحميل مكتبة Excel. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.", "THE EXCEL READER COULD NOT LOAD. CHECK YOUR CONNECTION, OR SAVE THE SHEET AS CSV.": "تعذّر تحميل قارئ Excel. تأكد من الاتصال بالإنترنت أو احفظ الشيت بصيغة CSV.", "THIS BROWSER DOES NOT ALLOW LINKING A FILE HERE. IT WORKS ON CHROME OR EDGE ON A LAPTOP. USE \"EXPORT TO EXCEL\" INSTEAD.": "هذا المتصفح لا يسمح بربط ملف هنا. الميزة تعمل على Chrome أو Edge في اللابتوب. استخدم \"تصدير Excel\" بدلًا منها.", "LINKED. THE FILE UPDATES AUTOMATICALLY A FEW SECONDS AFTER EVERY CHANGE WHILE THIS PAGE IS OPEN. AFTER REOPENING THE PAGE, LINK IT AGAIN.": "تم الربط. يتحدّث الملف تلقائيًا بعد ثوانٍ من كل تغيير طالما الصفحة مفتوحة. بعد إعادة فتح الصفحة اربطه مرة أخرى.", "PRINT / SAVE AS PDF": "طباعة / حفظ بصيغة PDF", "LAST BACKUP": "آخر نسخة احتياطية", "NO DATA.": "لا توجد بيانات.", "NO DATA YET.": "لا توجد بيانات بعد.", "NO GRADED STUDENTS YET.": "لا يوجد طلاب تم تصحيحهم بعد.", "NO IMPROVEMENTS DETECTED YET.": "لم يتم رصد تحسّن بعد.", "EVERYONE": "الجميع", "NO OPEN ALERTS": "لا توجد تنبيهات مفتوحة", "NO PLANS YET": "لا توجد خطط بعد", "NO QUIZZES YET": "لا توجد كويزات بعد", "DASHBOARD": "لوحة المعلومات", "SETTINGS": "الإعدادات", "LIVE": "المتابعة المباشرة", "PRACTICAL SKILLS": "المهارات العملية", "THIS VERSION WORKS WITHOUT ANY ACCOUNT. YOUR DATA IS STORED ON THIS DEVICE ONLY. TO MOVE IT TO ANOTHER PHONE OR LAPTOP, USE ⬇ BACKUP HERE, THEN RESTORE ON THE OTHER DEVICE.": "يعمل هذا الإصدار بدون أي حساب. بياناتك محفوظة على هذا الجهاز فقط. لنقلها إلى هاتف أو لابتوب آخر استخدم ⬇ نسخة احتياطية هنا، ثم استعدها على الجهاز الآخر.", "YOUR DATA IS SAVED TWICE ON THIS DEVICE, IN TWO SEPARATE BROWSER STORES. SAFARI ON IPHONE CAN STILL ERASE A WEBSITE'S DATA AFTER ABOUT A WEEK WITHOUT OPENING IT. TO AVOID THAT, ADD THIS PAGE TO THE HOME SCREEN AND OPEN IT FROM THERE, OR OPEN THE APP AT LEAST ONCE A WEEK. CHROME AND EDGE KEEP THE DATA UNLESS THE DEVICE IS VERY LOW ON SPACE.": "بياناتك محفوظة مرتين على هذا الجهاز في مخزنين منفصلين بالمتصفح. ومع ذلك قد يمسح Safari على iPhone بيانات أي موقع بعد نحو أسبوع من عدم فتحه. لتجنب ذلك أضف هذه الصفحة إلى الشاشة الرئيسية وافتحها من هناك، أو افتح البرنامج مرة واحدة على الأقل أسبوعيًا. يحتفظ Chrome وEdge بالبيانات ما لم تكن مساحة الجهاز منخفضة جدًا.", "THE CLASS FILE HAS TWO SHEETS: \"CLASS DATA\" (EACH STUDENT WITH ATTENDANCE AND QUIZ GRADES) AND \"DASHBOARD\" (CLASS TOTALS). FOR ONE STUDENT, OPEN THE PROFILE AND PRESS EXPORT EXCEL. \"UPDATE MY EXISTING FILE\" REFRESHES ONLY THESE TWO SHEETS INSIDE YOUR OWN WORKBOOK AND KEEPS ANY OTHER SHEETS YOU ADDED.": "ملف الفصل فيه شيتان: \"Class data\" (كل طالب مع الحضور ودرجات الكويزات) و\"Dashboard\" (إجماليات الفصل). لتصدير طالب واحد افتح ملفه واضغط تصدير Excel. زر \"تحديث ملفي الحالي\" يحدّث هذين الشيتين فقط داخل ملفك ويُبقي أي شيتات أخرى أضفتها.", "ON IPHONE, SAFARI CAN ERASE A WEBSITE'S DATA AFTER ABOUT A WEEK WITHOUT OPENING IT. TO KEEP YOUR DATA SAFE, ADD THIS PAGE TO YOUR HOME SCREEN (SHARE, THEN ADD TO HOME SCREEN) AND OPEN IT FROM THERE.": "على iPhone قد يمسح Safari بيانات أي موقع بعد نحو أسبوع من عدم فتحه. للحفاظ على بياناتك أضف هذه الصفحة إلى الشاشة الرئيسية (مشاركة ثم إضافة إلى الشاشة الرئيسية) وافتحها من هناك.", "YOU ARE NOT SIGNED IN TO CLAUDE.AI, SO YOUR DATA IS SAVED ON THIS DEVICE ONLY. SIGN IN WITH YOUR ACCOUNT AND REOPEN THIS LINK TO USE IT ON YOUR PHONE AND LAPTOP.": "لم تسجّل الدخول إلى claude.ai، لذلك بياناتك محفوظة على هذا الجهاز فقط. سجّل الدخول بحسابك وأعد فتح هذا الرابط لاستخدامه على هاتفك وجهاز اللابتوب.", "OPEN THIS PAGE SIGNED IN ON ANY PHONE OR LAPTOP AND YOU GET THE SAME DATA. EACH ENGINEER WHO OPENS IT WITH THEIR OWN ACCOUNT HAS A SEPARATE PRIVATE WORKSPACE.": "افتح هذه الصفحة بعد تسجيل الدخول من أي هاتف أو لابتوب وستحصل على البيانات نفسها. كل مهندس يفتحها بحسابه الخاص له مساحة عمل خاصة ومنفصلة.", "SYNC IS OFF. OPEN THIS PAGE WHILE SIGNED IN TO CLAUDE.AI TO KEEP YOUR DATA ON EVERY DEVICE. RIGHT NOW IT IS STORED ON THIS DEVICE ONLY.": "المزامنة متوقفة. افتح هذه الصفحة وأنت مسجّل الدخول إلى claude.ai للاحتفاظ ببياناتك على كل أجهزتك. حاليًا بياناتك محفوظة على هذا الجهاز فقط.", "SYNC IS UNAVAILABLE FOR YOUR ACCESS LEVEL, SO DATA STAYS ON THIS DEVICE. ASK THE OWNER TO SHARE THIS PAGE WITH YOU AS A CONTRIBUTOR.": "المزامنة غير متاحة لمستوى صلاحيتك، لذلك تبقى البيانات على هذا الجهاز. اطلب من المالك مشاركة هذه الصفحة معك بصفة مساهم."};
+const TRD={
+ "+ Add class":"+ إضافة فصل",
+ "AUTOMOTIVE ELECTRICAL · TRAINING RECORD":"كهرباء السيارات · سجل التدريب",
+ "SAVED ON THIS DEVICE ONLY":"محفوظ على هذا الجهاز فقط",
+ "SAVED ON DEVICE · NO SYNC ACCESS":"محفوظ على الجهاز · لا توجد صلاحية مزامنة",
+ "SAVED ON DEVICE · SYNC ERROR (retrying)":"محفوظ على الجهاز · خطأ في المزامنة (جارٍ إعادة المحاولة)",
+ "SAVED · SYNCED ☁":"محفوظ · تمت المزامنة ☁",
+ "⚠ SAVE FAILED — NOT STORED":"⚠ فشل الحفظ — لم يتم التخزين",
+ "⬇ Backup":"⬇ نسخة احتياطية",
+ "↶ Undo":"↶ تراجع",
+ "← Back":"← رجوع",
+ "Made by mostafa saeed":"تطوير: مصطفى سعيد",
+ "Class":"الفصل",
+ "Class name":"اسم الفصل",
+ "New class name, then Enter":"اسم الفصل الجديد ثم Enter",
+ "Download a backup file":"تحميل ملف نسخة احتياطية",
+ "Undo the last change (Ctrl+Z)":"التراجع عن آخر تغيير (Ctrl+Z)",
+ "Scope":"النطاق",
+ "View all":"عرض الكل",
+ "Dismiss":"إخفاء",
+ "Download backup":"تحميل نسخة احتياطية",
+ "Later":"لاحقًا",
+ "No backup yet. Your data lives only in this browser, so download a backup file.":"لا توجد نسخة احتياطية بعد. بياناتك محفوظة في هذا المتصفح فقط، لذلك حمّل ملف نسخة احتياطية.",
+ "students":"طالب",
+ "Students":"الطلاب",
+ "Class report":"تقرير الفصل",
+ "Export Excel":"تصدير Excel",
+ "Dashboard PDF":"لوحة المعلومات PDF",
+ "Dashboard PNG":"لوحة المعلومات PNG",
+ "Opens as a file — print it or save as PDF":"يُفتح كملف — اطبعه أو احفظه بصيغة PDF",
+ "ACTIVE STUDENTS":"الطلاب النشطون",
+ "CLASS AVERAGE":"متوسط الفصل",
+ "ATTENDANCE":"الحضور",
+ "Attendance":"الحضور",
+ "OPEN ALERTS":"تنبيهات مفتوحة",
+ "Performance levels":"مستويات الأداء",
+ "High":"مرتفع",
+ "Medium":"متوسط",
+ "Low":"منخفض",
+ "High:":"مرتفع:",
+ "Medium:":"متوسط:",
+ "Low:":"منخفض:",
+ "Quiz average over time (%)":"متوسط الكويزات عبر الوقت (%)",
+ "Attendance per session (%)":"الحضور لكل حصة (%)",
+ "LIVE POINTS":"نقاط المتابعة",
+ "(separate from quiz scores)":"(منفصلة عن درجات الكويزات)",
+ "(kept separate from quiz scores)":"(منفصلة عن درجات الكويزات)",
+ "All sessions":"كل الحصص",
+ "TOP STUDENT":"الطالب المتميز",
+ "CLASS NET POINTS":"صافي نقاط الفصل",
+ "INTERACTING":"المشاركون",
+ "NO INTERACTION":"بدون مشاركة",
+ "Top 10":"أفضل 10",
+ "Class points per session":"نقاط الفصل لكل حصة",
+ "Full ranking":"الترتيب الكامل",
+ "NAME":"الاسم",
+ "Name":"الاسم",
+ "BONUS":"المكافآت",
+ "PENALTY":"الخصومات",
+ "NET":"الصافي",
+ "TOP 5 — QUIZ AVERAGE":"أفضل 5 — متوسط الكويزات",
+ "BOTTOM 5 — QUIZ AVERAGE":"أقل 5 — متوسط الكويزات",
+ "ALL STUDENTS — click a name for the full record":"كل الطلاب — اضغط على الاسم لعرض السجل الكامل",
+ "AVG":"المتوسط",
+ "Avg":"المتوسط",
+ "LEVEL":"المستوى",
+ "Level":"المستوى",
+ "TREND":"الاتجاه",
+ "Trend":"الاتجاه",
+ "ATT.":"الحضور",
+ "Declining":"في تراجع",
+ "Improving":"في تحسن",
+ "Stable":"مستقر",
+ "Insufficient Data":"بيانات غير كافية",
+ "ADD STUDENT — type a name, press Enter":"إضافة طالب — اكتب الاسم ثم اضغط Enter",
+ "Add":"إضافة",
+ "SMART IMPORT (Excel / CSV: names, attendance, quiz grades)":"الاستيراد الذكي (Excel / CSV: الأسماء والحضور ودرجات الكويزات)",
+ "Export CSV":"تصدير CSV",
+ "Delete all students":"حذف كل الطلاب",
+ "Sort: name":"ترتيب: الاسم",
+ "Sort: quiz average":"ترتيب: متوسط الكويزات",
+ "Sort: attendance":"ترتيب: الحضور",
+ "Delete":"حذف",
+ "Student name":"اسم الطالب",
+ "Search":"بحث",
+ "Sort":"ترتيب",
+ "No students yet.":"لا يوجد طلاب بعد.",
+ "No students.":"لا يوجد طلاب.",
+ "Add students first.":"أضف الطلاب أولًا.",
+ "STUDENT RECORD":"سجل الطالب",
+ "Report":"تقرير",
+ "Student data (Excel)":"بيانات الطالب (Excel)",
+ "Dashboard (PDF)":"لوحة المعلومات (PDF)",
+ "Dashboard (PNG)":"لوحة المعلومات (PNG)",
+ "QUIZ AVERAGE":"متوسط الكويزات",
+ "Quiz average":"متوسط الكويزات",
+ "NET POINTS":"صافي النقاط",
+ "RANK IN CLASS":"الترتيب في الفصل",
+ "NOTES":"ملاحظات",
+ "Notes":"ملاحظات",
+ "QUIZ SCORES":"درجات الكويزات",
+ "QUIZ":"الكويز",
+ "Quiz":"الكويز",
+ "Quizzes":"الكويزات",
+ "DATE":"التاريخ",
+ "Date":"التاريخ",
+ "SCORE":"الدرجة",
+ "Score":"الدرجة",
+ "LIVE POINTS BY SESSION":"نقاط المتابعة لكل حصة",
+ "PRACTICAL SKILLS (1–10)":"المهارات العملية (من 10)",
+ "ALERTS":"التنبيهات",
+ "Alerts":"التنبيهات",
+ "DEVELOPMENT PLANS — only when needed":"خطط التطوير — عند الحاجة فقط",
+ "Development plans":"خطط التطوير",
+ "No plan for this student.":"لا توجد خطة لهذا الطالب.",
+ "Add plan":"إضافة خطة",
+ "Plan title":"عنوان الخطة",
+ "Problem":"المشكلة",
+ "Measurable target":"هدف قابل للقياس",
+ "Progress note":"ملاحظة التقدم",
+ "Active":"جارية",
+ "Completed":"مكتملة",
+ "Closed":"مغلقة",
+ "Ended":"منتهية",
+ "Late":"متأخر",
+ "Excused":"بعذر",
+ "Not Recorded":"غير مسجل",
+ "Not recorded":"غير مسجل",
+ "No grades":"لا توجد درجات",
+ "No grades.":"لا توجد درجات.",
+ "None":"لا يوجد",
+ "NEW SESSION":"حصة جديدة",
+ "New session":"حصة جديدة",
+ "Create a session to take attendance.":"أنشئ حصة لتسجيل الحضور.",
+ "Mark everyone present":"تسجيل الكل حاضر",
+ "Delete day":"حذف اليوم",
+ "Delete all days":"حذف كل الأيام",
+ "Delete all sessions":"حذف كل الحصص",
+ "Absent":"غائب",
+ "Present":"حاضر",
+ "Other days":"أيام أخرى",
+ "Topic (optional)":"الموضوع (اختياري)",
+ "Month":"الشهر",
+ "No other days this month.":"لا توجد أيام أخرى هذا الشهر.",
+ "No sessions yet.":"لا توجد حصص بعد.",
+ "ATTENDANCE PER DAY":"الحضور لكل يوم",
+ "Attendance day":"يوم حضور",
+ "NEW QUIZ":"كويز جديد",
+ "Delete all quizzes":"حذف كل الكويزات",
+ "Create":"إنشاء",
+ "End":"إنهاء",
+ "Edit":"تعديل",
+ "Reopen":"إعادة فتح",
+ "Title":"العنوان",
+ "Max score":"الدرجة العظمى",
+ "No quizzes yet. Blank scores stay missing, never zero.":"لا توجد كويزات بعد. الدرجات الفارغة تبقى بلا قيمة ولا تُحسب صفرًا.",
+ "Undo last":"تراجع عن الأخير",
+ "Columns: auto":"الأعمدة: تلقائي",
+ "End session":"إنهاء الحصة",
+ "Start session":"بدء الحصة",
+ "Columns":"الأعمدة",
+ "Everyone has at least one event.":"لكل طالب حدث واحد على الأقل.",
+ "EVENT LOG":"سجل الأحداث",
+ "No events yet.":"لا توجد أحداث بعد.",
+ "No interaction yet":"لا توجد مشاركة بعد",
+ "ADD SKILL":"إضافة مهارة",
+ "Delete all skills":"حذف كل المهارات",
+ "rating 1–10 · blank = not assessed":"التقييم من 1 إلى 10 · فارغ = لم يُقيَّم",
+ "Archive":"أرشفة",
+ "Other skills":"مهارات أخرى",
+ "Skill name":"اسم المهارة",
+ "Rating":"التقييم",
+ "Note":"ملاحظة",
+ "No other skills.":"لا توجد مهارات أخرى.",
+ "No skills defined.":"لا توجد مهارات معرّفة.",
+ "No skills yet. Add one above.":"لا توجد مهارات بعد. أضف واحدة بالأعلى.",
+ "Acknowledge":"تم الاطلاع",
+ "Acknowledged":"تم الاطلاع عليه",
+ "Resolve":"تم الحل",
+ "Resolved":"تم الحل",
+ "RESOLVED":"تم الحل",
+ "Positive":"إيجابي",
+ "No problems right now.":"لا توجد مشاكل حاليًا.",
+ "Contact the student about attendance.":"تواصل مع الطالب بخصوص الحضور.",
+ "Review the quiz with the student; consider a development plan.":"راجع الكويز مع الطالب، وفكّر في خطة تطوير.",
+ "Offer targeted practice or revision.":"قدّم تدريبًا أو مراجعة موجهة.",
+ "Monitor and discuss.":"تابع الحالة وناقشها.",
+ "Acknowledge the progress.":"أشِد بالتقدم الذي أحرزه.",
+ "Check in privately. Events reflect instructor observations only.":"تحدث معه على انفراد. الأحداث تعكس ملاحظات المدرّب فقط.",
+ "ACCOUNT & SYNC":"الحساب والمزامنة",
+ "CLASSES":"الفصول",
+ "RULES":"القواعد",
+ "High level from (%)":"بداية المستوى المرتفع (%)",
+ "Medium level from (%)":"بداية المستوى المتوسط (%)",
+ "also the pass mark":"وهي أيضًا درجة النجاح",
+ "Sudden-drop (points)":"الانخفاض المفاجئ (نقاط)",
+ "latest vs previous 3":"آخر كويز مقابل آخر 3 سابقة",
+ "Persistent-low (%)":"الضعف المستمر (%)",
+ "average below this":"المتوسط أقل من هذا",
+ "Minimum quizzes":"الحد الأدنى للكويزات",
+ "for trend and alerts":"للاتجاه والتنبيهات",
+ "Bonus value":"قيمة المكافأة",
+ "per +":"لكل +",
+ "Penalty value":"قيمة الخصم",
+ "per −, negative":"لكل −، بالسالب",
+ "Consecutive absences":"الغياب المتتالي",
+ "alert at":"تنبيه عند",
+ "Low engagement net avg":"متوسط صافي ضعف المشاركة",
+ "last 3 sessions":"آخر 3 حصص",
+ "DATA PROTECTION":"حماية البيانات",
+ "Storage status:":"حالة التخزين:",
+ "Status:":"الحالة:",
+ "Not guaranteed by the browser":"غير مضمونة من المتصفح",
+ "Protected (the browser promised not to clear it)":"محمية (تعهّد المتصفح بعدم مسحها)",
+ "Request protection":"طلب الحماية",
+ "Export to Excel now":"تصدير Excel الآن",
+ "Update my existing file":"تحديث ملفي الحالي",
+ "Link a file (auto-save, Chrome/Edge on a laptop)":"ربط ملف (حفظ تلقائي، Chrome/Edge على اللابتوب)",
+ "Also download the Excel file automatically when I end a session or a quiz":"حمّل ملف Excel تلقائيًا أيضًا عند إنهاء حصة أو كويز",
+ "BACKUP":"النسخ الاحتياطي",
+ "Download backup (JSON)":"تحميل نسخة احتياطية (JSON)",
+ "RESTORE":"استعادة",
+ "Load demo data":"تحميل بيانات تجريبية",
+ "Remove demo data":"حذف البيانات التجريبية",
+ "Data lives in this browser only. Download backups regularly.":"البيانات محفوظة في هذا المتصفح فقط. حمّل نسخًا احتياطية بانتظام.",
+ "Click again to confirm":"اضغط مرة أخرى للتأكيد",
+ "Cancel":"إلغاء",
+ "OK":"موافق",
+ "Open":"مفتوح",
+ "Contributor":"مساهم",
+ "Add an engineer:":"إضافة مهندس:",
+ "Engineer code:":"كود المهندس:",
+ "Sync now":"مزامنة الآن",
+ "Replace cloud with this device":"استبدال بيانات السحابة ببيانات هذا الجهاز",
+ "Use cloud data":"استخدام بيانات السحابة",
+ "Your account already has cloud data. Which one do you want to keep?":"حسابك يحتوي على بيانات في السحابة بالفعل. أي نسخة تريد الاحتفاظ بها؟",
+ "The page hit an error:":"حدث خطأ في الصفحة:",
+ "Please send this message to the developer.":"يرجى إرسال هذه الرسالة إلى المطوّر.",
+ "This browser is too old for the app. Please update iOS / Safari, or open the link in Chrome.":"هذا المتصفح قديم ولا يدعم البرنامج. حدّث iOS / Safari أو افتح الرابط في Chrome.",
+ "Worksheets to import:":"أوراق العمل المراد استيرادها:",
+ "Import:":"استيراد:",
+ "Import":"استيراد",
+ "Names + attendance + quiz grades + IDs":"الأسماء + الحضور + درجات الكويزات + الأرقام",
+ "Names + attendance only":"الأسماء + الحضور فقط",
+ "Add new students and records (keep existing values)":"إضافة الطلاب والسجلات الجديدة (مع الإبقاء على القيم الحالية)",
+ "Update matching records (overwrite existing values)":"تحديث السجلات المتطابقة (استبدال القيم الحالية)",
+ "Import only new records (leave existing days/quizzes untouched)":"استيراد السجلات الجديدة فقط (دون المساس بالأيام/الكويزات الموجودة)",
+ "Skip duplicates (leave students already in this class untouched)":"تخطي المكرر (دون المساس بالطلاب الموجودين في هذا الفصل)",
+ "Student ID":"رقم الطالب",
+ "Class / group":"الفصل / المجموعة",
+ "Ignore":"تجاهل",
+ "SHEET":"الورقة",
+ "COLUMN":"العمود",
+ "WHAT IS IT?":"نوع العمود",
+ "CONFIDENCE":"درجة الثقة",
+ "DETAILS":"التفاصيل",
+ "VALUES":"القيم",
+ "high":"عالية",
+ "check":"راجع",
+ "uncertain":"غير مؤكدة",
+ "set by you":"حددته أنت",
+ "Looks right":"سليم",
+ "Remove":"إزالة",
+ "students found ·":"طالب تم العثور عليهم ·",
+ "new":"جديد",
+ "attendance columns ·":"عمود حضور ·",
+ "quiz columns":"عمود كويز",
+ "Check what each column is. 1 = Present, 0 = Absent, blank = Not Recorded. A quiz score of 0 is never an absence.":"راجع نوع كل عمود. 1 = حاضر، 0 = غائب، فارغ = غير مسجل. درجة الكويز 0 لا تُعتبر غيابًا أبدًا.",
+ "No attendance or quiz columns were found for this selection. Only the names will be added.":"لم يتم العثور على أعمدة حضور أو كويزات في هذا الاختيار. ستُضاف الأسماء فقط.",
+ "NAMES TO CHECK":"أسماء تحتاج مراجعة",
+ "These names look like existing students but are not identical. Nothing is merged unless you say so.":"هذه الأسماء تشبه طلابًا موجودين لكنها ليست مطابقة تمامًا. لن يتم الدمج إلا إذا طلبت ذلك.",
+ "Skip this student":"تخطي هذا الطالب",
+ "Create a new student":"إنشاء طالب جديد",
+ "SAMPLE OF THE CLEANED DATA":"عينة من البيانات بعد التنظيف",
+ "THINGS TO KNOW":"أمور يجب معرفتها",
+ "PROPOSED CHANGES":"التغييرات المقترحة",
+ "no date found, today will be used":"لم يتم العثور على تاريخ، سيُستخدم تاريخ اليوم",
+ "maximum score not found: enter it":"لم يتم العثور على الدرجة العظمى: أدخلها",
+ "Quiz title":"عنوان الكويز",
+ "What to import":"ما المراد استيراده",
+ "Import strategy":"طريقة الاستيراد",
+ "Type":"النوع",
+ "Columns: 1":"الأعمدة: 1",
+ "Select at least one worksheet that contains students.":"اختر ورقة عمل واحدة على الأقل تحتوي على طلاب.",
+ "header is a date":"العنوان تاريخ",
+ "Present/Absent values":"قيم حاضر/غائب",
+ "header says ID/code":"العنوان يشير إلى رقم/كود",
+ "header says class/group":"العنوان يشير إلى فصل/مجموعة",
+ "long-format table":"جدول بصيغة طويلة",
+ "looks like a total, rank, phone or other number":"يبدو كمجموع أو ترتيب أو هاتف أو رقم آخر",
+ "only 0 and 1, no header":"قيم 0 و1 فقط بدون عنوان",
+ "only 0/1, but the header looks like a quiz":"قيم 0/1 فقط لكن العنوان يبدو كويزًا",
+ "row numbers (1, 2, 3 …)":"أرقام صفوف (1، 2، 3 …)",
+ "numeric scores (values other than 0/1)":"درجات رقمية (قيم غير 0/1)",
+ "numeric scores, header looks like a quiz":"درجات رقمية والعنوان يبدو كويزًا",
+ "several students share this name":"عدة طلاب بنفس الاسم",
+ "similar to an existing name":"مشابه لاسم موجود",
+ "Preparing":"جارٍ التحضير",
+ "… this can take a few seconds":"… قد يستغرق هذا بضع ثوانٍ",
+ "Add fictional DEMO students?":"إضافة طلاب تجريبيين وهميين؟",
+ "Class name already exists":"اسم الفصل موجود بالفعل",
+ "Could not read this file":"تعذّرت قراءة هذا الملف",
+ "Export was cancelled":"تم إلغاء التصدير",
+ "Invalid backup file":"ملف النسخة الاحتياطية غير صالح",
+ "No student names could be found in this file.":"لم يتم العثور على أسماء طلاب في هذا الملف.",
+ "Plan title is required":"عنوان الخطة مطلوب",
+ "Rating must be 1 to 10":"يجب أن يكون التقييم من 1 إلى 10",
+ "Student not found":"لم يتم العثور على الطالب",
+ "This name already exists":"هذا الاسم موجود بالفعل",
+ "Title and a positive max score are required":"العنوان ودرجة عظمى أكبر من صفر مطلوبان",
+ "The Excel library did not load. Check your connection and try again.":"لم يتم تحميل مكتبة Excel. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.",
+ "The Excel reader could not load. Check your connection, or save the sheet as CSV.":"تعذّر تحميل قارئ Excel. تأكد من الاتصال بالإنترنت أو احفظ الشيت بصيغة CSV.",
+ "This browser does not allow linking a file here. It works on Chrome or Edge on a laptop. Use \"Export to Excel\" instead.":"هذا المتصفح لا يسمح بربط ملف هنا. الميزة تعمل على Chrome أو Edge في اللابتوب. استخدم \"تصدير Excel\" بدلًا منها.",
+ "Linked. The file updates automatically a few seconds after every change while this page is open. After reopening the page, link it again.":"تم الربط. يتحدّث الملف تلقائيًا بعد ثوانٍ من كل تغيير طالما الصفحة مفتوحة. بعد إعادة فتح الصفحة اربطه مرة أخرى.",
+ "Print / Save as PDF":"طباعة / حفظ بصيغة PDF",
+ "Last backup":"آخر نسخة احتياطية",
+ "No data.":"لا توجد بيانات.",
+ "No data yet.":"لا توجد بيانات بعد.",
+ "No graded students yet.":"لا يوجد طلاب تم تصحيحهم بعد.",
+ "No improvements detected yet.":"لم يتم رصد تحسّن بعد.",
+ "Everyone":"الجميع",
+ "No open alerts":"لا توجد تنبيهات مفتوحة",
+ "No plans yet":"لا توجد خطط بعد",
+ "No quizzes yet":"لا توجد كويزات بعد",
+ "Dashboard":"لوحة المعلومات",
+ "Settings":"الإعدادات",
+ "Live":"المتابعة المباشرة",
+ "Practical Skills":"المهارات العملية",
+ "This version works without any account. Your data is stored on this device only. To move it to another phone or laptop, use ⬇ Backup here, then Restore on the other device.":"يعمل هذا الإصدار بدون أي حساب. بياناتك محفوظة على هذا الجهاز فقط. لنقلها إلى هاتف أو لابتوب آخر استخدم ⬇ نسخة احتياطية هنا، ثم استعدها على الجهاز الآخر.",
+ "Your data is saved twice on this device, in two separate browser stores. Safari on iPhone can still erase a website's data after about a week without opening it. To avoid that, add this page to the Home Screen and open it from there, or open the app at least once a week. Chrome and Edge keep the data unless the device is very low on space.":"بياناتك محفوظة مرتين على هذا الجهاز في مخزنين منفصلين بالمتصفح. ومع ذلك قد يمسح Safari على iPhone بيانات أي موقع بعد نحو أسبوع من عدم فتحه. لتجنب ذلك أضف هذه الصفحة إلى الشاشة الرئيسية وافتحها من هناك، أو افتح البرنامج مرة واحدة على الأقل أسبوعيًا. يحتفظ Chrome وEdge بالبيانات ما لم تكن مساحة الجهاز منخفضة جدًا.",
+ "The class file has two sheets: \"Class data\" (each student with attendance and quiz grades) and \"Dashboard\" (class totals). For one student, open the profile and press Export Excel. \"Update my existing file\" refreshes only these two sheets inside your own workbook and keeps any other sheets you added.":"ملف الفصل فيه شيتان: \"Class data\" (كل طالب مع الحضور ودرجات الكويزات) و\"Dashboard\" (إجماليات الفصل). لتصدير طالب واحد افتح ملفه واضغط تصدير Excel. زر \"تحديث ملفي الحالي\" يحدّث هذين الشيتين فقط داخل ملفك ويُبقي أي شيتات أخرى أضفتها.",
+ "On iPhone, Safari can erase a website's data after about a week without opening it. To keep your data safe, add this page to your Home Screen (Share, then Add to Home Screen) and open it from there.":"على iPhone قد يمسح Safari بيانات أي موقع بعد نحو أسبوع من عدم فتحه. للحفاظ على بياناتك أضف هذه الصفحة إلى الشاشة الرئيسية (مشاركة ثم إضافة إلى الشاشة الرئيسية) وافتحها من هناك.",
+ "You are not signed in to claude.ai, so your data is saved on this device only. Sign in with your account and reopen this link to use it on your phone and laptop.":"لم تسجّل الدخول إلى claude.ai، لذلك بياناتك محفوظة على هذا الجهاز فقط. سجّل الدخول بحسابك وأعد فتح هذا الرابط لاستخدامه على هاتفك وجهاز اللابتوب.",
+ "Open this page signed in on any phone or laptop and you get the same data. Each engineer who opens it with their own account has a separate private workspace.":"افتح هذه الصفحة بعد تسجيل الدخول من أي هاتف أو لابتوب وستحصل على البيانات نفسها. كل مهندس يفتحها بحسابه الخاص له مساحة عمل خاصة ومنفصلة.",
+ "Sync is off. Open this page while signed in to claude.ai to keep your data on every device. Right now it is stored on this device only.":"المزامنة متوقفة. افتح هذه الصفحة وأنت مسجّل الدخول إلى claude.ai للاحتفاظ ببياناتك على كل أجهزتك. حاليًا بياناتك محفوظة على هذا الجهاز فقط.",
+ "Sync is unavailable for your access level, so data stays on this device. Ask the owner to share this page with you as a Contributor.":"المزامنة غير متاحة لمستوى صلاحيتك، لذلك تبقى البيانات على هذا الجهاز. اطلب من المالك مشاركة هذه الصفحة معك بصفة مساهم.",
+ "+ ADD CLASS":"+ إضافة فصل",
+ "SAVED ON DEVICE · SYNC ERROR (RETRYING)":"محفوظ على الجهاز · خطأ في المزامنة (جارٍ إعادة المحاولة)",
+ "⬇ BACKUP":"⬇ نسخة احتياطية",
+ "↶ UNDO":"↶ تراجع",
+ "← BACK":"← رجوع",
+ "MADE BY MOSTAFA SAEED":"تطوير: مصطفى سعيد",
+ "CLASS":"الفصل",
+ "CLASS NAME":"اسم الفصل",
+ "NEW CLASS NAME, THEN ENTER":"اسم الفصل الجديد ثم Enter",
+ "DOWNLOAD A BACKUP FILE":"تحميل ملف نسخة احتياطية",
+ "UNDO THE LAST CHANGE (CTRL+Z)":"التراجع عن آخر تغيير (Ctrl+Z)",
+ "SCOPE":"النطاق",
+ "VIEW ALL":"عرض الكل",
+ "DISMISS":"إخفاء",
+ "DOWNLOAD BACKUP":"تحميل نسخة احتياطية",
+ "LATER":"لاحقًا",
+ "NO BACKUP YET. YOUR DATA LIVES ONLY IN THIS BROWSER, SO DOWNLOAD A BACKUP FILE.":"لا توجد نسخة احتياطية بعد. بياناتك محفوظة في هذا المتصفح فقط، لذلك حمّل ملف نسخة احتياطية.",
+ "STUDENTS":"طالب",
+ "CLASS REPORT":"تقرير الفصل",
+ "EXPORT EXCEL":"تصدير Excel",
+ "DASHBOARD PDF":"لوحة المعلومات PDF",
+ "DASHBOARD PNG":"لوحة المعلومات PNG",
+ "OPENS AS A FILE — PRINT IT OR SAVE AS PDF":"يُفتح كملف — اطبعه أو احفظه بصيغة PDF",
+ "PERFORMANCE LEVELS":"مستويات الأداء",
+ "HIGH":"مرتفع",
+ "MEDIUM":"متوسط",
+ "LOW":"منخفض",
+ "HIGH:":"مرتفع:",
+ "MEDIUM:":"متوسط:",
+ "LOW:":"منخفض:",
+ "QUIZ AVERAGE OVER TIME (%)":"متوسط الكويزات عبر الوقت (%)",
+ "ATTENDANCE PER SESSION (%)":"الحضور لكل حصة (%)",
+ "(SEPARATE FROM QUIZ SCORES)":"(منفصلة عن درجات الكويزات)",
+ "(KEPT SEPARATE FROM QUIZ SCORES)":"(منفصلة عن درجات الكويزات)",
+ "ALL SESSIONS":"كل الحصص",
+ "TOP 10":"أفضل 10",
+ "CLASS POINTS PER SESSION":"نقاط الفصل لكل حصة",
+ "FULL RANKING":"الترتيب الكامل",
+ "ALL STUDENTS — CLICK A NAME FOR THE FULL RECORD":"كل الطلاب — اضغط على الاسم لعرض السجل الكامل",
+ "DECLINING":"في تراجع",
+ "IMPROVING":"في تحسن",
+ "STABLE":"مستقر",
+ "INSUFFICIENT DATA":"بيانات غير كافية",
+ "ADD STUDENT — TYPE A NAME, PRESS ENTER":"إضافة طالب — اكتب الاسم ثم اضغط Enter",
+ "ADD":"إضافة",
+ "SMART IMPORT (EXCEL / CSV: NAMES, ATTENDANCE, QUIZ GRADES)":"الاستيراد الذكي (Excel / CSV: الأسماء والحضور ودرجات الكويزات)",
+ "EXPORT CSV":"تصدير CSV",
+ "DELETE ALL STUDENTS":"حذف كل الطلاب",
+ "SORT: NAME":"ترتيب: الاسم",
+ "SORT: QUIZ AVERAGE":"ترتيب: متوسط الكويزات",
+ "SORT: ATTENDANCE":"ترتيب: الحضور",
+ "DELETE":"حذف",
+ "STUDENT NAME":"اسم الطالب",
+ "SEARCH":"بحث",
+ "SORT":"ترتيب",
+ "NO STUDENTS YET.":"لا يوجد طلاب بعد.",
+ "NO STUDENTS.":"لا يوجد طلاب.",
+ "ADD STUDENTS FIRST.":"أضف الطلاب أولًا.",
+ "REPORT":"تقرير",
+ "STUDENT DATA (EXCEL)":"بيانات الطالب (Excel)",
+ "DASHBOARD (PDF)":"لوحة المعلومات (PDF)",
+ "DASHBOARD (PNG)":"لوحة المعلومات (PNG)",
+ "QUIZZES":"الكويزات",
+ "DEVELOPMENT PLANS — ONLY WHEN NEEDED":"خطط التطوير — عند الحاجة فقط",
+ "DEVELOPMENT PLANS":"خطط التطوير",
+ "NO PLAN FOR THIS STUDENT.":"لا توجد خطة لهذا الطالب.",
+ "ADD PLAN":"إضافة خطة",
+ "PLAN TITLE":"عنوان الخطة",
+ "PROBLEM":"المشكلة",
+ "MEASURABLE TARGET":"هدف قابل للقياس",
+ "PROGRESS NOTE":"ملاحظة التقدم",
+ "ACTIVE":"جارية",
+ "COMPLETED":"مكتملة",
+ "CLOSED":"مغلقة",
+ "ENDED":"منتهية",
+ "LATE":"متأخر",
+ "EXCUSED":"بعذر",
+ "NOT RECORDED":"غير مسجل",
+ "NO GRADES":"لا توجد درجات",
+ "NO GRADES.":"لا توجد درجات.",
+ "NONE":"لا يوجد",
+ "CREATE A SESSION TO TAKE ATTENDANCE.":"أنشئ حصة لتسجيل الحضور.",
+ "MARK EVERYONE PRESENT":"تسجيل الكل حاضر",
+ "DELETE DAY":"حذف اليوم",
+ "DELETE ALL DAYS":"حذف كل الأيام",
+ "DELETE ALL SESSIONS":"حذف كل الحصص",
+ "ABSENT":"غائب",
+ "PRESENT":"حاضر",
+ "OTHER DAYS":"أيام أخرى",
+ "TOPIC (OPTIONAL)":"الموضوع (اختياري)",
+ "MONTH":"الشهر",
+ "NO OTHER DAYS THIS MONTH.":"لا توجد أيام أخرى هذا الشهر.",
+ "NO SESSIONS YET.":"لا توجد حصص بعد.",
+ "ATTENDANCE DAY":"يوم حضور",
+ "DELETE ALL QUIZZES":"حذف كل الكويزات",
+ "CREATE":"إنشاء",
+ "END":"إنهاء",
+ "EDIT":"تعديل",
+ "REOPEN":"إعادة فتح",
+ "TITLE":"العنوان",
+ "MAX SCORE":"الدرجة العظمى",
+ "NO QUIZZES YET. BLANK SCORES STAY MISSING, NEVER ZERO.":"لا توجد كويزات بعد. الدرجات الفارغة تبقى بلا قيمة ولا تُحسب صفرًا.",
+ "UNDO LAST":"تراجع عن الأخير",
+ "COLUMNS: AUTO":"الأعمدة: تلقائي",
+ "END SESSION":"إنهاء الحصة",
+ "START SESSION":"بدء الحصة",
+ "COLUMNS":"الأعمدة",
+ "EVERYONE HAS AT LEAST ONE EVENT.":"لكل طالب حدث واحد على الأقل.",
+ "NO EVENTS YET.":"لا توجد أحداث بعد.",
+ "NO INTERACTION YET":"لا توجد مشاركة بعد",
+ "DELETE ALL SKILLS":"حذف كل المهارات",
+ "RATING 1–10 · BLANK = NOT ASSESSED":"التقييم من 1 إلى 10 · فارغ = لم يُقيَّم",
+ "ARCHIVE":"أرشفة",
+ "OTHER SKILLS":"مهارات أخرى",
+ "SKILL NAME":"اسم المهارة",
+ "RATING":"التقييم",
+ "NOTE":"ملاحظة",
+ "NO OTHER SKILLS.":"لا توجد مهارات أخرى.",
+ "NO SKILLS DEFINED.":"لا توجد مهارات معرّفة.",
+ "NO SKILLS YET. ADD ONE ABOVE.":"لا توجد مهارات بعد. أضف واحدة بالأعلى.",
+ "ACKNOWLEDGE":"تم الاطلاع",
+ "ACKNOWLEDGED":"تم الاطلاع عليه",
+ "RESOLVE":"تم الحل",
+ "POSITIVE":"إيجابي",
+ "NO PROBLEMS RIGHT NOW.":"لا توجد مشاكل حاليًا.",
+ "CONTACT THE STUDENT ABOUT ATTENDANCE.":"تواصل مع الطالب بخصوص الحضور.",
+ "REVIEW THE QUIZ WITH THE STUDENT; CONSIDER A DEVELOPMENT PLAN.":"راجع الكويز مع الطالب، وفكّر في خطة تطوير.",
+ "OFFER TARGETED PRACTICE OR REVISION.":"قدّم تدريبًا أو مراجعة موجهة.",
+ "MONITOR AND DISCUSS.":"تابع الحالة وناقشها.",
+ "ACKNOWLEDGE THE PROGRESS.":"أشِد بالتقدم الذي أحرزه.",
+ "CHECK IN PRIVATELY. EVENTS REFLECT INSTRUCTOR OBSERVATIONS ONLY.":"تحدث معه على انفراد. الأحداث تعكس ملاحظات المدرّب فقط.",
+ "HIGH LEVEL FROM (%)":"بداية المستوى المرتفع (%)",
+ "MEDIUM LEVEL FROM (%)":"بداية المستوى المتوسط (%)",
+ "ALSO THE PASS MARK":"وهي أيضًا درجة النجاح",
+ "SUDDEN-DROP (POINTS)":"الانخفاض المفاجئ (نقاط)",
+ "LATEST VS PREVIOUS 3":"آخر كويز مقابل آخر 3 سابقة",
+ "PERSISTENT-LOW (%)":"الضعف المستمر (%)",
+ "AVERAGE BELOW THIS":"المتوسط أقل من هذا",
+ "MINIMUM QUIZZES":"الحد الأدنى للكويزات",
+ "FOR TREND AND ALERTS":"للاتجاه والتنبيهات",
+ "BONUS VALUE":"قيمة المكافأة",
+ "PER +":"لكل +",
+ "PENALTY VALUE":"قيمة الخصم",
+ "PER −, NEGATIVE":"لكل −، بالسالب",
+ "CONSECUTIVE ABSENCES":"الغياب المتتالي",
+ "ALERT AT":"تنبيه عند",
+ "LOW ENGAGEMENT NET AVG":"متوسط صافي ضعف المشاركة",
+ "LAST 3 SESSIONS":"آخر 3 حصص",
+ "STORAGE STATUS:":"حالة التخزين:",
+ "STATUS:":"الحالة:",
+ "NOT GUARANTEED BY THE BROWSER":"غير مضمونة من المتصفح",
+ "PROTECTED (THE BROWSER PROMISED NOT TO CLEAR IT)":"محمية (تعهّد المتصفح بعدم مسحها)",
+ "REQUEST PROTECTION":"طلب الحماية",
+ "EXPORT TO EXCEL NOW":"تصدير Excel الآن",
+ "UPDATE MY EXISTING FILE":"تحديث ملفي الحالي",
+ "LINK A FILE (AUTO-SAVE, CHROME/EDGE ON A LAPTOP)":"ربط ملف (حفظ تلقائي، Chrome/Edge على اللابتوب)",
+ "ALSO DOWNLOAD THE EXCEL FILE AUTOMATICALLY WHEN I END A SESSION OR A QUIZ":"حمّل ملف Excel تلقائيًا أيضًا عند إنهاء حصة أو كويز",
+ "DOWNLOAD BACKUP (JSON)":"تحميل نسخة احتياطية (JSON)",
+ "LOAD DEMO DATA":"تحميل بيانات تجريبية",
+ "REMOVE DEMO DATA":"حذف البيانات التجريبية",
+ "DATA LIVES IN THIS BROWSER ONLY. DOWNLOAD BACKUPS REGULARLY.":"البيانات محفوظة في هذا المتصفح فقط. حمّل نسخًا احتياطية بانتظام.",
+ "CLICK AGAIN TO CONFIRM":"اضغط مرة أخرى للتأكيد",
+ "CANCEL":"إلغاء",
+ "OPEN":"مفتوح",
+ "CONTRIBUTOR":"مساهم",
+ "ADD AN ENGINEER:":"إضافة مهندس:",
+ "ENGINEER CODE:":"كود المهندس:",
+ "SYNC NOW":"مزامنة الآن",
+ "REPLACE CLOUD WITH THIS DEVICE":"استبدال بيانات السحابة ببيانات هذا الجهاز",
+ "USE CLOUD DATA":"استخدام بيانات السحابة",
+ "YOUR ACCOUNT ALREADY HAS CLOUD DATA. WHICH ONE DO YOU WANT TO KEEP?":"حسابك يحتوي على بيانات في السحابة بالفعل. أي نسخة تريد الاحتفاظ بها؟",
+ "THE PAGE HIT AN ERROR:":"حدث خطأ في الصفحة:",
+ "PLEASE SEND THIS MESSAGE TO THE DEVELOPER.":"يرجى إرسال هذه الرسالة إلى المطوّر.",
+ "THIS BROWSER IS TOO OLD FOR THE APP. PLEASE UPDATE IOS / SAFARI, OR OPEN THE LINK IN CHROME.":"هذا المتصفح قديم ولا يدعم البرنامج. حدّث iOS / Safari أو افتح الرابط في Chrome.",
+ "WORKSHEETS TO IMPORT:":"أوراق العمل المراد استيرادها:",
+ "IMPORT:":"استيراد:",
+ "IMPORT":"استيراد",
+ "NAMES + ATTENDANCE + QUIZ GRADES + IDS":"الأسماء + الحضور + درجات الكويزات + الأرقام",
+ "NAMES + ATTENDANCE ONLY":"الأسماء + الحضور فقط",
+ "ADD NEW STUDENTS AND RECORDS (KEEP EXISTING VALUES)":"إضافة الطلاب والسجلات الجديدة (مع الإبقاء على القيم الحالية)",
+ "UPDATE MATCHING RECORDS (OVERWRITE EXISTING VALUES)":"تحديث السجلات المتطابقة (استبدال القيم الحالية)",
+ "IMPORT ONLY NEW RECORDS (LEAVE EXISTING DAYS/QUIZZES UNTOUCHED)":"استيراد السجلات الجديدة فقط (دون المساس بالأيام/الكويزات الموجودة)",
+ "SKIP DUPLICATES (LEAVE STUDENTS ALREADY IN THIS CLASS UNTOUCHED)":"تخطي المكرر (دون المساس بالطلاب الموجودين في هذا الفصل)",
+ "STUDENT ID":"رقم الطالب",
+ "CLASS / GROUP":"الفصل / المجموعة",
+ "IGNORE":"تجاهل",
+ "CHECK":"راجع",
+ "UNCERTAIN":"غير مؤكدة",
+ "SET BY YOU":"حددته أنت",
+ "LOOKS RIGHT":"سليم",
+ "REMOVE":"إزالة",
+ "STUDENTS FOUND ·":"طالب تم العثور عليهم ·",
+ "NEW":"جديد",
+ "ATTENDANCE COLUMNS ·":"عمود حضور ·",
+ "QUIZ COLUMNS":"عمود كويز",
+ "CHECK WHAT EACH COLUMN IS. 1 = PRESENT, 0 = ABSENT, BLANK = NOT RECORDED. A QUIZ SCORE OF 0 IS NEVER AN ABSENCE.":"راجع نوع كل عمود. 1 = حاضر، 0 = غائب، فارغ = غير مسجل. درجة الكويز 0 لا تُعتبر غيابًا أبدًا.",
+ "NO ATTENDANCE OR QUIZ COLUMNS WERE FOUND FOR THIS SELECTION. ONLY THE NAMES WILL BE ADDED.":"لم يتم العثور على أعمدة حضور أو كويزات في هذا الاختيار. ستُضاف الأسماء فقط.",
+ "THESE NAMES LOOK LIKE EXISTING STUDENTS BUT ARE NOT IDENTICAL. NOTHING IS MERGED UNLESS YOU SAY SO.":"هذه الأسماء تشبه طلابًا موجودين لكنها ليست مطابقة تمامًا. لن يتم الدمج إلا إذا طلبت ذلك.",
+ "SKIP THIS STUDENT":"تخطي هذا الطالب",
+ "CREATE A NEW STUDENT":"إنشاء طالب جديد",
+ "NO DATE FOUND, TODAY WILL BE USED":"لم يتم العثور على تاريخ، سيُستخدم تاريخ اليوم",
+ "MAXIMUM SCORE NOT FOUND: ENTER IT":"لم يتم العثور على الدرجة العظمى: أدخلها",
+ "QUIZ TITLE":"عنوان الكويز",
+ "WHAT TO IMPORT":"ما المراد استيراده",
+ "IMPORT STRATEGY":"طريقة الاستيراد",
+ "TYPE":"النوع",
+ "COLUMNS: 1":"الأعمدة: 1",
+ "SELECT AT LEAST ONE WORKSHEET THAT CONTAINS STUDENTS.":"اختر ورقة عمل واحدة على الأقل تحتوي على طلاب.",
+ "HEADER IS A DATE":"العنوان تاريخ",
+ "PRESENT/ABSENT VALUES":"قيم حاضر/غائب",
+ "HEADER SAYS ID/CODE":"العنوان يشير إلى رقم/كود",
+ "HEADER SAYS CLASS/GROUP":"العنوان يشير إلى فصل/مجموعة",
+ "LONG-FORMAT TABLE":"جدول بصيغة طويلة",
+ "LOOKS LIKE A TOTAL, RANK, PHONE OR OTHER NUMBER":"يبدو كمجموع أو ترتيب أو هاتف أو رقم آخر",
+ "ONLY 0 AND 1, NO HEADER":"قيم 0 و1 فقط بدون عنوان",
+ "ONLY 0/1, BUT THE HEADER LOOKS LIKE A QUIZ":"قيم 0/1 فقط لكن العنوان يبدو كويزًا",
+ "ROW NUMBERS (1, 2, 3 …)":"أرقام صفوف (1، 2، 3 …)",
+ "NUMERIC SCORES (VALUES OTHER THAN 0/1)":"درجات رقمية (قيم غير 0/1)",
+ "NUMERIC SCORES, HEADER LOOKS LIKE A QUIZ":"درجات رقمية والعنوان يبدو كويزًا",
+ "SEVERAL STUDENTS SHARE THIS NAME":"عدة طلاب بنفس الاسم",
+ "SIMILAR TO AN EXISTING NAME":"مشابه لاسم موجود",
+ "PREPARING":"جارٍ التحضير",
+ "… THIS CAN TAKE A FEW SECONDS":"… قد يستغرق هذا بضع ثوانٍ",
+ "ADD FICTIONAL DEMO STUDENTS?":"إضافة طلاب تجريبيين وهميين؟",
+ "CLASS NAME ALREADY EXISTS":"اسم الفصل موجود بالفعل",
+ "COULD NOT READ THIS FILE":"تعذّرت قراءة هذا الملف",
+ "EXPORT WAS CANCELLED":"تم إلغاء التصدير",
+ "INVALID BACKUP FILE":"ملف النسخة الاحتياطية غير صالح",
+ "NO STUDENT NAMES COULD BE FOUND IN THIS FILE.":"لم يتم العثور على أسماء طلاب في هذا الملف.",
+ "PLAN TITLE IS REQUIRED":"عنوان الخطة مطلوب",
+ "RATING MUST BE 1 TO 10":"يجب أن يكون التقييم من 1 إلى 10",
+ "STUDENT NOT FOUND":"لم يتم العثور على الطالب",
+ "THIS NAME ALREADY EXISTS":"هذا الاسم موجود بالفعل",
+ "TITLE AND A POSITIVE MAX SCORE ARE REQUIRED":"العنوان ودرجة عظمى أكبر من صفر مطلوبان",
+ "THE EXCEL LIBRARY DID NOT LOAD. CHECK YOUR CONNECTION AND TRY AGAIN.":"لم يتم تحميل مكتبة Excel. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.",
+ "THE EXCEL READER COULD NOT LOAD. CHECK YOUR CONNECTION, OR SAVE THE SHEET AS CSV.":"تعذّر تحميل قارئ Excel. تأكد من الاتصال بالإنترنت أو احفظ الشيت بصيغة CSV.",
+ "THIS BROWSER DOES NOT ALLOW LINKING A FILE HERE. IT WORKS ON CHROME OR EDGE ON A LAPTOP. USE \"EXPORT TO EXCEL\" INSTEAD.":"هذا المتصفح لا يسمح بربط ملف هنا. الميزة تعمل على Chrome أو Edge في اللابتوب. استخدم \"تصدير Excel\" بدلًا منها.",
+ "LINKED. THE FILE UPDATES AUTOMATICALLY A FEW SECONDS AFTER EVERY CHANGE WHILE THIS PAGE IS OPEN. AFTER REOPENING THE PAGE, LINK IT AGAIN.":"تم الربط. يتحدّث الملف تلقائيًا بعد ثوانٍ من كل تغيير طالما الصفحة مفتوحة. بعد إعادة فتح الصفحة اربطه مرة أخرى.",
+ "PRINT / SAVE AS PDF":"طباعة / حفظ بصيغة PDF",
+ "LAST BACKUP":"آخر نسخة احتياطية",
+ "NO DATA.":"لا توجد بيانات.",
+ "NO DATA YET.":"لا توجد بيانات بعد.",
+ "NO GRADED STUDENTS YET.":"لا يوجد طلاب تم تصحيحهم بعد.",
+ "NO IMPROVEMENTS DETECTED YET.":"لم يتم رصد تحسّن بعد.",
+ "EVERYONE":"الجميع",
+ "NO OPEN ALERTS":"لا توجد تنبيهات مفتوحة",
+ "NO PLANS YET":"لا توجد خطط بعد",
+ "NO QUIZZES YET":"لا توجد كويزات بعد",
+ "DASHBOARD":"لوحة المعلومات",
+ "SETTINGS":"الإعدادات",
+ "LIVE":"المتابعة المباشرة",
+ "PRACTICAL SKILLS":"المهارات العملية",
+ "THIS VERSION WORKS WITHOUT ANY ACCOUNT. YOUR DATA IS STORED ON THIS DEVICE ONLY. TO MOVE IT TO ANOTHER PHONE OR LAPTOP, USE ⬇ BACKUP HERE, THEN RESTORE ON THE OTHER DEVICE.":"يعمل هذا الإصدار بدون أي حساب. بياناتك محفوظة على هذا الجهاز فقط. لنقلها إلى هاتف أو لابتوب آخر استخدم ⬇ نسخة احتياطية هنا، ثم استعدها على الجهاز الآخر.",
+ "YOUR DATA IS SAVED TWICE ON THIS DEVICE, IN TWO SEPARATE BROWSER STORES. SAFARI ON IPHONE CAN STILL ERASE A WEBSITE'S DATA AFTER ABOUT A WEEK WITHOUT OPENING IT. TO AVOID THAT, ADD THIS PAGE TO THE HOME SCREEN AND OPEN IT FROM THERE, OR OPEN THE APP AT LEAST ONCE A WEEK. CHROME AND EDGE KEEP THE DATA UNLESS THE DEVICE IS VERY LOW ON SPACE.":"بياناتك محفوظة مرتين على هذا الجهاز في مخزنين منفصلين بالمتصفح. ومع ذلك قد يمسح Safari على iPhone بيانات أي موقع بعد نحو أسبوع من عدم فتحه. لتجنب ذلك أضف هذه الصفحة إلى الشاشة الرئيسية وافتحها من هناك، أو افتح البرنامج مرة واحدة على الأقل أسبوعيًا. يحتفظ Chrome وEdge بالبيانات ما لم تكن مساحة الجهاز منخفضة جدًا.",
+ "THE CLASS FILE HAS TWO SHEETS: \"CLASS DATA\" (EACH STUDENT WITH ATTENDANCE AND QUIZ GRADES) AND \"DASHBOARD\" (CLASS TOTALS). FOR ONE STUDENT, OPEN THE PROFILE AND PRESS EXPORT EXCEL. \"UPDATE MY EXISTING FILE\" REFRESHES ONLY THESE TWO SHEETS INSIDE YOUR OWN WORKBOOK AND KEEPS ANY OTHER SHEETS YOU ADDED.":"ملف الفصل فيه شيتان: \"Class data\" (كل طالب مع الحضور ودرجات الكويزات) و\"Dashboard\" (إجماليات الفصل). لتصدير طالب واحد افتح ملفه واضغط تصدير Excel. زر \"تحديث ملفي الحالي\" يحدّث هذين الشيتين فقط داخل ملفك ويُبقي أي شيتات أخرى أضفتها.",
+ "ON IPHONE, SAFARI CAN ERASE A WEBSITE'S DATA AFTER ABOUT A WEEK WITHOUT OPENING IT. TO KEEP YOUR DATA SAFE, ADD THIS PAGE TO YOUR HOME SCREEN (SHARE, THEN ADD TO HOME SCREEN) AND OPEN IT FROM THERE.":"على iPhone قد يمسح Safari بيانات أي موقع بعد نحو أسبوع من عدم فتحه. للحفاظ على بياناتك أضف هذه الصفحة إلى الشاشة الرئيسية (مشاركة ثم إضافة إلى الشاشة الرئيسية) وافتحها من هناك.",
+ "YOU ARE NOT SIGNED IN TO CLAUDE.AI, SO YOUR DATA IS SAVED ON THIS DEVICE ONLY. SIGN IN WITH YOUR ACCOUNT AND REOPEN THIS LINK TO USE IT ON YOUR PHONE AND LAPTOP.":"لم تسجّل الدخول إلى claude.ai، لذلك بياناتك محفوظة على هذا الجهاز فقط. سجّل الدخول بحسابك وأعد فتح هذا الرابط لاستخدامه على هاتفك وجهاز اللابتوب.",
+ "OPEN THIS PAGE SIGNED IN ON ANY PHONE OR LAPTOP AND YOU GET THE SAME DATA. EACH ENGINEER WHO OPENS IT WITH THEIR OWN ACCOUNT HAS A SEPARATE PRIVATE WORKSPACE.":"افتح هذه الصفحة بعد تسجيل الدخول من أي هاتف أو لابتوب وستحصل على البيانات نفسها. كل مهندس يفتحها بحسابه الخاص له مساحة عمل خاصة ومنفصلة.",
+ "SYNC IS OFF. OPEN THIS PAGE WHILE SIGNED IN TO CLAUDE.AI TO KEEP YOUR DATA ON EVERY DEVICE. RIGHT NOW IT IS STORED ON THIS DEVICE ONLY.":"المزامنة متوقفة. افتح هذه الصفحة وأنت مسجّل الدخول إلى claude.ai للاحتفاظ ببياناتك على كل أجهزتك. حاليًا بياناتك محفوظة على هذا الجهاز فقط.",
+ "SYNC IS UNAVAILABLE FOR YOUR ACCESS LEVEL, SO DATA STAYS ON THIS DEVICE. ASK THE OWNER TO SHARE THIS PAGE WITH YOU AS A CONTRIBUTOR.":"المزامنة غير متاحة لمستوى صلاحيتك، لذلك تبقى البيانات على هذا الجهاز. اطلب من المالك مشاركة هذه الصفحة معك بصفة مساهم."
+};
 const LVW={High:'مرتفع',Medium:'متوسط',Low:'منخفض'},STW={Active:'جارية',Completed:'مكتملة',Closed:'مغلقة'};
 const ptsW=n=>Math.abs(+n)===1?'نقطة':'نقاط';
 const TP=(rx,s)=>[rx,(...m)=>s.replace(/\$(\d)/g,(_,i)=>m[+i]==null?'':m[+i])];
@@ -889,7 +1548,64 @@ const TRP=[
  TP(/^Import finished: (\d+) new students, (\d+) attendance marks, (\d+) quiz scores saved\.$/,'تم الاستيراد: $1 طلاب جدد، $2 علامات حضور، $3 درجات كويزات تم حفظها.'),
  [/^0\/1 column with no header, one of (.*)$/,(m,r)=>'عمود 0/1 بدون عنوان، واحد من '+r],
 ];
-Object.assign(TRD,{"Behavior %":"نسبة السلوك","Reason / note":"السبب / ملاحظة","Bonus note:":"ملاحظة البونص:","AUTOMATIC SNAPSHOTS":"نسخ تلقائية","Restore this snapshot":"استعادة هذه النسخة","No snapshots yet.":"لا توجد نسخ بعد.","Loading…":"جارٍ التحميل…","Replace the current data with this snapshot? The current data is saved as a snapshot first.":"استبدال البيانات الحالية بهذه النسخة؟ هيتم حفظ البيانات الحالية كنسخة أولًا.","Replace the current data with this backup? The current data is saved as a snapshot first.":"استبدال البيانات الحالية بهذه النسخة الاحتياطية؟ هيتم حفظ البيانات الحالية كنسخة أولًا.","class/group column is ignored":"عمود الفصل/المجموعة يتم تجاهله","ID/code column is ignored":"عمود الرقم/الكود يتم تجاهله","Step":"الخطوة","Give each student bonus on Behavior, on Quiz grade, or both. Use − / + or type a number.":"أدّي كل طالب بونص على السلوك أو على درجة الكويزات أو الاتنين. استخدم − / + أو اكتب رقم.","Blank = not recorded. Bonus given in the Bonus tab is added to the total.":"الفراغ = غير مسجل. البونص من تبويب البونص بيتضاف على الإجمالي.","Behavior:":"السلوك:","Quiz:":"الكويزات:","BONUS → BEHAVIOR":"بونص ← السلوك","BONUS → QUIZ":"بونص ← الكويزات","BEHAVIOR":"السلوك","BONUS":"البونص","BEHAVIOR & BONUS":"السلوك والبونص","ADD THE BONUS TO:":"أضف البونص إلى:","Behavior":"السلوك","Quiz grades":"درجات الكويزات","Bonus goes to":"البونص يضاف إلى","QUIZ GRADE":"درجة الكويزات","Behavior total":"إجمالي السلوك","Quiz grade":"درجة الكويزات","Total:":"الإجمالي:","Max":"الحد الأقصى","Blank = not recorded.":"الفراغ = غير مسجل.","Type each student's bonus points. Blank = no bonus.":"اكتب نقاط البونص لكل طالب. الفراغ = بدون بونص.","The bonus is added to this total (change it in the Bonus tab).":"البونص بيضاف على الإجمالي ده (تقدر تغيّر ده من تبويب البونص).","added to quiz grades":"يُضاف إلى درجات الكويزات","added to behavior":"يُضاف إلى السلوك","ALL STUDENTS — ranked by quiz grade · click a name for the full record":"كل الطلاب — مرتبون حسب درجات الكويزات · اضغط على الاسم لعرض السجل الكامل","Sort: list order":"الترتيب: ترتيب القائمة","Reset order (A→Z)":"إعادة الترتيب (أ→ي)","Drag the ⠿ handle to reorder (or focus it and press ↑ ↓). The order is used everywhere: attendance, quizzes, live and exports.":"اسحب علامة ⠿ لتغيير الترتيب (أو اضغط عليها واستخدم ↑ ↓). الترتيب بيتطبق في كل مكان: الحضور والكويزات والمتابعة والتصدير.","Drag to reorder":"اسحب لتغيير الترتيب","Export CSV (this class)":"تصدير CSV (هذا الفصل)","Export all classes (file per class)":"تصدير كل الفصول (ملف لكل فصل)","Position":"الترتيب","Move up":"تحريك لأعلى","Move down":"تحريك لأسفل","Enter a number":"أدخل رقمًا","Go back to the automatic alphabetical order for this class?":"الرجوع للترتيب الأبجدي التلقائي لهذا الفصل؟"});
+Object.assign(TRD,{
+ "Behavior %":"نسبة السلوك",
+ "Reason / note":"السبب / ملاحظة",
+ "Bonus note:":"ملاحظة البونص:",
+ "AUTOMATIC SNAPSHOTS":"نسخ تلقائية",
+ "Restore this snapshot":"استعادة هذه النسخة",
+ "No snapshots yet.":"لا توجد نسخ بعد.",
+ "Loading…":"جارٍ التحميل…",
+ "Replace the current data with this snapshot? The current data is saved as a snapshot first.":"استبدال البيانات الحالية بهذه النسخة؟ هيتم حفظ البيانات الحالية كنسخة أولًا.",
+ "Replace the current data with this backup? The current data is saved as a snapshot first.":"استبدال البيانات الحالية بهذه النسخة الاحتياطية؟ هيتم حفظ البيانات الحالية كنسخة أولًا.",
+ "class/group column is ignored":"عمود الفصل/المجموعة يتم تجاهله",
+ "ID/code column is ignored":"عمود الرقم/الكود يتم تجاهله",
+ "Step":"الخطوة",
+ "Give each student bonus on Behavior, on Quiz grade, or both. Use − / + or type a number.":"أدّي كل طالب بونص على السلوك أو على درجة الكويزات أو الاتنين. استخدم − / + أو اكتب رقم.",
+ "Blank = not recorded. Bonus given in the Bonus tab is added to the total.":"الفراغ = غير مسجل. البونص من تبويب البونص بيتضاف على الإجمالي.",
+ "Behavior:":"السلوك:",
+ "Quiz:":"الكويزات:",
+ "BONUS → BEHAVIOR":"بونص ← السلوك",
+ "BONUS → QUIZ":"بونص ← الكويزات",
+ "BEHAVIOR":"أعمال السنة",
+ "BONUS":"البونص",
+ "BEHAVIOR & BONUS":"السلوك والبونص",
+ "ADD THE BONUS TO:":"أضف البونص إلى:",
+ "Behavior":"أعمال السنة",
+ "Class Work":"أعمال السنة",
+ "CLASS WORK":"أعمال السنة",
+ "Exam":"امتحان (تكويني / تجميعي)",
+ "Behavior (year work)":"أعمال السنة (Class Work)",
+ "Workshop Practical Exam":"امتحان عملي (الورشة)",
+ "Workshop Class Work":"أعمال سنة الورشة",
+ "Workshop Practical Skill":"مهارة عملية (الورشة)",
+ "Workshop":"الورشة",
+ "WORKSHOP":"الورشة",
+ "Quiz grades":"درجات الكويزات",
+ "Bonus goes to":"البونص يضاف إلى",
+ "QUIZ GRADE":"درجة الكويزات",
+ "Behavior total":"إجمالي السلوك",
+ "Quiz grade":"درجة الكويزات",
+ "Total:":"الإجمالي:",
+ "Max":"الحد الأقصى",
+ "Blank = not recorded.":"الفراغ = غير مسجل.",
+ "Type each student's bonus points. Blank = no bonus.":"اكتب نقاط البونص لكل طالب. الفراغ = بدون بونص.",
+ "The bonus is added to this total (change it in the Bonus tab).":"البونص بيضاف على الإجمالي ده (تقدر تغيّر ده من تبويب البونص).",
+ "added to quiz grades":"يُضاف إلى درجات الكويزات",
+ "added to behavior":"يُضاف إلى السلوك",
+ "ALL STUDENTS — ranked by quiz grade · click a name for the full record":"كل الطلاب — مرتبون حسب درجات الكويزات · اضغط على الاسم لعرض السجل الكامل",
+ "Sort: list order":"الترتيب: ترتيب القائمة",
+ "Reset order (A→Z)":"إعادة الترتيب (أ→ي)",
+ "Drag the ⠿ handle to reorder (or focus it and press ↑ ↓). The order is used everywhere: attendance, quizzes, live and exports.":"اسحب علامة ⠿ لتغيير الترتيب (أو اضغط عليها واستخدم ↑ ↓). الترتيب بيتطبق في كل مكان: الحضور والكويزات والمتابعة والتصدير.",
+ "Drag to reorder":"اسحب لتغيير الترتيب",
+ "Export CSV (this class)":"تصدير CSV (هذا الفصل)",
+ "Export all classes (file per class)":"تصدير كل الفصول (ملف لكل فصل)",
+ "Position":"الترتيب",
+ "Move up":"تحريك لأعلى",
+ "Move down":"تحريك لأسفل",
+ "Enter a number":"أدخل رقمًا",
+ "Go back to the automatic alphabetical order for this class?":"الرجوع للترتيب الأبجدي التلقائي لهذا الفصل؟"
+});
 Object.keys(TRD).forEach(k=>{const u=k.toUpperCase();if(!(u in TRD))TRD[u]=TRD[k]});
 function trCore(c){const k=c.replace(/\s+/g,' ');if(Object.prototype.hasOwnProperty.call(TRD,k))return TRD[k];for(const [rx,fn] of TRP){const mm=rx.exec(k);if(mm)return fn(...mm)}return c}
 function trs(s){if(!D||!D.set||D.set.lang!=='ar'||typeof s!=='string')return s;const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s);if(!m[2])return s;const r=trCore(m[2]);return r===m[2]?s:m[1]+r+m[3]}
@@ -905,7 +1621,7 @@ function trStart(){if(trObs||typeof MutationObserver==='undefined')return;trObs=
 ['alert','confirm','prompt'].forEach(k=>{const o=window[k].bind(window);window[k]=(m,...a)=>o(D&&D.set&&D.set.lang==='ar'?trMsg(m):m,...a)});
 function trApply(){document.documentElement.lang=D.set.lang==='ar'?'ar':'en';const lb=document.getElementById('lang');if(lb){const t=lb.querySelector('.tl');if(t)t.textContent=D.set.lang==='ar'?'EN':'عربي'}if(D.set.lang==='ar'){trStart();trDom(document.body)}else trRestore(document.body)}
 
-const TABS=['Dashboard','Students','Attendance','Quiz','Exam','Behavior','Bonus','Participation','Practical Skills','Alerts','Report','Settings'];
+const TABS=['Dashboard','Students','Attendance','Quiz','Exam','Class Work','Workshop','Bonus','Participation','Alerts','Report','Settings'];
 let tabs=TABS.slice();
 let tab='Attendance',q='',pid=null,dTier=null;
 const locDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');// local calendar day (toISOString would give the UTC day: yesterday after midnight in Egypt)
@@ -1116,7 +1832,7 @@ function sanitizeData(){
  const list=(k,keep)=>{if(!Array.isArray(D[k]))D[k]=[];D[k]=D[k].filter(x=>x&&typeof x==='object'&&!Array.isArray(x)&&keep(x))};
  const bool=v=>v===true;
  if(!D.set||typeof D.set!=='object'||Array.isArray(D.set))D.set={};
- ['att','behavior','behHist','skillNotes','alertSt','setCustom'].forEach(obj);
+ ['att','behavior','behHist','wClassWork','skillNotes','alertSt','setCustom'].forEach(obj);
  // ---- settings ----
  Object.keys(D.set).forEach(k=>{const v=D.set[k];
   if(RULEDEF[k]){const r=RULEDEF[k],x=num(v,r[5],r[6]);D.set[k]=x==null?DEF.set[k]:x}
@@ -1147,6 +1863,9 @@ function sanitizeData(){
  // ---- events and the three non-academic categories ----
  list('events',x=>SID(x.stu)&&SID(x.sess)&&num(x.pts,-1000,1000)!=null);D.events.forEach(x=>{x.pts=num(x.pts);x.ts=num(x.ts)??0;x.reversed=bool(x.reversed);x.dim=['part','eng','team'].includes(x.dim)?x.dim:'part';x.id=SID(x.id)?x.id:uid()});
  Object.keys(D.behavior).forEach(k=>{const x=num(D.behavior[k],0,100000);if(!SID(k)||x==null)delete D.behavior[k];else D.behavior[k]=x});
+ Object.keys(D.wClassWork).forEach(k=>{const x=num(D.wClassWork[k],0,100000);if(!SID(k)||x==null)delete D.wClassWork[k];else D.wClassWork[k]=x});
+ list('wExams',x=>SID(x.id)&&num(x.max,0.000001)!=null&&(x.cls==null||SID(x.cls)));
+ D.wExams.forEach(x=>{x.max=num(x.max);x.title=str(x.title,160);x.date=dte(x.date);scoreMap(x,x.max);x.closed=bool(x.closed);if(x.cls==null)delete x.cls});
  Object.keys(D.behHist).forEach(k=>{if(!SID(k)||!Array.isArray(D.behHist[k])){delete D.behHist[k];return}
   D.behHist[k]=D.behHist[k].filter(h=>h&&typeof h==='object'&&num(h.v,0,100000)!=null).map(h=>({d:dte0(h.d),v:num(h.v)}))});
  list('bonusLog',x=>SID(x.stu)&&num(x.pts,-100000,100000)!=null);D.bonusLog.forEach(x=>{x.pts=num(x.pts);x.date=dte0(x.date);x.reason=str(x.reason,160);x.ts=num(x.ts)??0;x.id=SID(x.id)?x.id:uid()});
@@ -1526,7 +2245,7 @@ V.Quiz=()=>`<section data-cf="quiz"><div class="row"><h2 style="margin:0;flex:1"
 //  BEHAVIOR  — independent: only the behavior score, with a dated history
 // ===================================================================
 V.Behavior=()=>{const S=act(),mx=+D.set.behMax||10;
- return `<section><div class="row"><h2 style="margin:0;flex:1">${L('BEHAVIOR','السلوك')} <span class="lb">${L('discipline & conduct only','الانضباط والسلوك فقط')}</span></h2><label class="lb">${L('Max','الأقصى')} <input type="number" min="1" style="width:80px" value="${mx}" onchange="setRule('behMax',this)"></label></div>
+ return `<section><div class="row"><h2 style="margin:0;flex:1">${L('CLASS WORK','أعمال السنة')} <span class="lb">${L('class work & conduct','أعمال السنة والانضباط')}</span></h2><label class="lb">${L('Max','الأقصى')} <input type="number" min="1" style="width:80px" value="${mx}" onchange="setRule('behMax',this)"></label></div>
  <p class="lb">${L('Blank = not recorded. This score is independent: participation, bonus and quiz or exam results never change it. Every change is saved with its date for the student timeline.','فاضي = لم يُسجّل. الدرجة دي مستقلة: المشاركة والمكافآت ونتائج الكويزات والامتحانات مبتغيّرهاش. كل تغيير بيتسجل بتاريخه لخط تطور الطالب.')}</p>
  <div class="list" style="max-width:720px">${S.map(s=>{const t=behRaw(s.id),h=(D.behHist||{})[s.id]||[],ld=h.length?h[h.length-1].d:'';
   return `<div class="li"><span class="n">${esc(s.name)}</span><input type="number" step="any" min="0" max="${mx}" style="width:80px" value="${t??''}" placeholder="—" aria-label="${L('Behavior','السلوك')}" onchange="setNum('behavior','${jsid(s.id)}',this)"><span class="lb" style="min-width:150px;text-align:end"><b id="tt${jsid(s.id)}">${behTxt(s.id)}</b>${ld?' · '+dt(ld):''}</span></div>`}).join('')||`<span class="mut">${L('Add students first.','ضيف طلاب الأول.')}</span>`}</div></section>`};
@@ -1561,6 +2280,7 @@ V.Live=()=>{const cur=D.sessions.find(x=>x.id===D.cur&&x.cls===D.curClass);
  return `<section><div class="row livebar"><b>${L('SESSION','الحصة')} ${esc(cur.date)} ${esc(cur.topic||'')}</b><input data-enter="1" placeholder="${L('Search','بحث')}" value="${esc(q)}" oninput="q=this.value;go(true)"><button class="btn" onclick="undo()">${L('Undo last','تراجع')}</button><select aria-label="${L('Columns','الأعمدة')}" onchange="D.set.liveCols=this.value;save();go()">${['auto','1','2','3'].map(o=>`<option value="${o}" ${(D.set.liveCols||'auto')===o?'selected':''}>${o==='auto'?L('Columns: auto','أعمدة: تلقائي'):L('Columns: ','أعمدة: ')+o}</option>`).join('')}</select><button class="btn" onclick="endS()">${L('End session','إنهاء الحصة')}</button></div>
  <div class="lg" style="grid-template-columns:${!D.set.liveCols||D.set.liveCols==='auto'?'repeat(auto-fill,minmax(300px,1fr))':`repeat(${D.set.liveCols},1fr)`}">${act().filter(s=>s.name.toLowerCase().includes(q.toLowerCase())).map(s=>{const ab=((D.att[cur.id]||{})[s.id]==='Absent');
   return `<div class="li" id="st${jsid(s.id)}"><span class="n">${esc(s.name)}${ab?` <span class="tg lo">${L('absent','غائب')}</span>`:''}</span><button class="pm minus" aria-label="${L('Negative note for','ملاحظة سلبية لـ')} ${esc(s.name)}" onclick="ev('${jsid(s.id)}',-1)">−</button><span class="sc" id="sc${jsid(s.id)}">${sessScore(cur.id,s.id)}</span><button class="pm plus" aria-label="${L('Positive note for','ملاحظة إيجابية لـ')} ${esc(s.name)}" onclick="ev('${jsid(s.id)}',1)">+</button></div>`}).join('')||`<span class="mut">${L('Add students first.','ضيف طلاب الأول.')}</span>`}</div></section>`+logView(cur)};
+V['Class Work']=V.Behavior;
 V.Participation=V.Live;
 function ev(stu,sign){const cur=D.sessions.find(x=>x.id===D.cur);if(!cur||cur.status!=='Active')return;const k=stu+sign;if(busy[k]&&Date.now()-busy[k]<80)return;busy[k]=Date.now();
  D.events.push({id:uid(),stu,sess:cur.id,pts:sign>0?D.set.bonus:D.set.pen,ts:Date.now(),reversed:false,dim:'part'});save();
@@ -1609,11 +2329,36 @@ V.Dashboard=()=>{const S=act(),hasQ=D.assess.some(a=>a.cls===D.curClass&&a.max>0
 
 function logView(cur){return '';const L=D.events.filter(e=>e.sess===cur.id).slice().reverse();
  return `<section id="log"><h2>EVENT LOG</h2><table>${L.slice(0,40).map(e=>`<tr class="${e.reversed?'mut':''}"><td class="mono">${new Date(e.ts).toLocaleTimeString('en-GB',{timeZone:'Africa/Cairo'})}</td><td>${esc((D.students.find(s=>s.id===e.stu)||{}).name)}</td><td>${e.pts>0?'Bonus +':'Penalty '}${e.pts}</td><td>${e.reversed?'reversed':''}</td></tr>`).join('')||'<tr><td class="mut">No events yet.</td></tr>'}</table></section>`}
+let wExOpen=null;
+function addWEx(){const t=document.getElementById('wxT').value.trim(),m=+document.getElementById('wxM').value,d=document.getElementById('wxD').value||today();
+ if(!t||!(m>0)){alert(L('Title and a positive max score are required','العنوان ودرجة عظمى أكبر من صفر مطلوبان'));return}
+ wExOpen=uid();D.wExams=D.wExams||[];D.wExams.push({id:wExOpen,title:t,date:d,max:m,scores:{},cls:D.curClass,closed:false});save();queueAnim('anim-in','#app > section');go()}
+function setWSc(a,s,el){const x=(D.wExams||[]).find(q=>q.id===a);if(!x)return;
+ if(el.value===''){delete x.scores[s]}else{const v=+el.value;if(isNaN(v)||v<0||v>x.max){alert('Score must be between 0 and '+x.max);el.value=x.scores[s]??'';return}x.scores[s]=v}save()}
+function togWEx(id){const x=(D.wExams||[]).find(q=>q.id===id);if(!x)return;x.closed=!x.closed;save();queueAnim('anim-end','#app > section');go();toast(x.closed?L('Practical exam ended','تم إنهاء الامتحان العملي'):L('Practical exam reopened','تمت إعادة فتح الامتحان العملي'),'ok',true)}
+function delWEx(id,b){if(!b.dataset.sure){b.dataset.sure=1;const o=b.textContent;b.textContent=o+' — '+L('tap again to confirm','دوس تاني للتأكيد');b.classList.add('sure');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.classList.remove('sure');b.textContent=o}},3000);return}
+ D.wExams=(D.wExams||[]).filter(x=>x.id!==id);save();go();toast(L('Deleted','تم الحذف'),'ok',true)}
+function setWCw(id,el){D.wClassWork=D.wClassWork||{};const v=el.value.trim().replace(',','.'),mx=+D.set.wCwMax||10;
+ if(v===''){delete D.wClassWork[id]}else{const x=parseFloat(v);if(!isFinite(x)||x<0||x>mx){alert(L('Enter a number between 0 and '+mx,'اكتب رقم بين 0 و '+mx));el.value=D.wClassWork[id]??'';return}D.wClassWork[id]=x}save()}
 V['Practical Skills']=()=>{const sk=D.skills.filter(s=>!s.arch&&s.cls===D.curClass),sel=window.skSel&&sk.find(s=>s.id===window.skSel)?window.skSel:(sk[0]||{}).id,cs=sk.find(s=>s.id===sel);
  return `<section data-cf="skill"><div class="row"><h2 style="margin:0;flex:1">ADD SKILL</h2>${DA('allskills','Delete all skills')}</div><div class="row"><input id="kn" data-enter="1" placeholder="Skill name" onkeydown="if(event.key==='Enter'){event.preventDefault();addSk()}"><button class="btn pri" onclick="addSk()">Add</button></div></section>
  ${cs?`<section><div class="row"><h2 style="margin:0;flex:1">${esc(cs.name)} <span class="lb">rating 1–10 · blank = not assessed</span></h2><button class="btn" onclick="arSk('${jsid(cs.id)}')">Archive</button><button class="btn" onclick="del('skill','${jsid(cs.id)}',this)">Delete</button></div>
  <div class="list" style="max-width:780px">${act().map(s=>`<div class="li"><span class="n" style="min-width:110px">${esc(s.name)}</span><input type="number" min="1" max="10" style="width:70px" placeholder="—" aria-label="Rating" value="${skillLatest(s.id)[sel]??''}" onchange="setSk('${jsid(s.id)}','${sel}',this)"><input style="flex:2;min-width:140px" placeholder="Note" aria-label="Note" value="${esc((D.skillNotes||{})[s.id+'_'+sel]||'')}" onchange="setNote('${jsid(s.id)}','${sel}',this.value)"></div>`).join('')}</div></section>
  <section><h2>Other skills</h2><div class="row">${sk.filter(x=>x.id!==sel).map(x=>`<button class="btn" onclick="window.skSel='${jsid(x.id)}';go()">${esc(x.name)}</button>`).join('')||'<span class="mut">No other skills.</span>'}</div></section>`:'<section class="mut">No skills yet. Add one above.</section>'}`};
+V.Workshop=()=>{const S=act(),wex=(D.wExams||[]).filter(a=>a.cls===D.curClass).slice().reverse(),wmx=+D.set.wCwMax||10,
+ sk=D.skills.filter(s=>!s.arch&&s.cls===D.curClass),sel=window.skSel&&sk.find(s=>s.id===window.skSel)?window.skSel:(sk[0]||{}).id,cs=sk.find(s=>s.id===sel),
+ sec=(k,title,body)=>`<section><details class="set-d" data-k="${k}"${SETOPEN[k]?' open':''} ontoggle="setTog(this)"><summary><h2>${title}</h2></summary><div class="set-b">${body}</div></details></section>`;
+ const exBody=`<div class="row"><input id="wxT" placeholder="${L('Practical exam title','اسم امتحان العملي')}"><input type="date" id="wxD" value="${today()}"><input id="wxM" type="number" min="1" step="any" placeholder="${L('Max score','الدرجة العظمى')}" style="width:120px" data-enter="1" onkeydown="if(event.key==='Enter')addWEx()"><button class="btn pri" onclick="addWEx()">${L('Create','إنشاء')}</button></div>
+ ${wex.map((a,i)=>{const op=wExOpen===null?i===0:wExOpen===a.id,v=Object.values(a.scores).filter(x=>x!==''&&x!=null).map(Number),dis=a.closed?'disabled':'';
+  return `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><div class="row"><button class="qt" aria-expanded="${op}" onclick="wExOpen=${op}?'':'${jsid(a.id)}';queueAnim('anim-in','#app > section');go()">${op?'▾':'▸'} ${esc(a.title)} <span class="lb">${dt(a.date)} · MAX ${a.max} · ${a.closed?L('CLOSED','مقفول'):L('OPEN','مفتوح')} · ${v.length} ${L('graded','تم تصحيحهم')}</span></button><button class="btn ${a.closed?'':'pri'}" onclick="togWEx('${jsid(a.id)}')">${a.closed?L('Edit','تعديل'):L('End','إنهاء')}</button><button class="btn danger" onclick="delWEx('${jsid(a.id)}',this)">${L('Delete','حذف')}</button></div>
+  ${op?`<div class="list">${S.map(s=>`<div class="li"><span class="n">${esc(s.name)}</span><input type="number" step="any" style="width:80px" ${dis} value="${esc(a.scores[s.id]??'')}" placeholder="—" onchange="setWSc('${jsid(a.id)}','${jsid(s.id)}',this)"></div>`).join('')||`<span class="mut">${L('Add students first.','ضيف طلاب الأول.')}</span>`}</div>`:''}</div>`}).join('')||`<p class="mut">${L('No practical exams yet.','لا توجد امتحانات عملية بعد.')}</p>`}`;
+ const cwBody=`<div class="row"><label class="lb">${L('Max','الأقصى')} <input type="number" min="1" style="width:80px" value="${wmx}" onchange="D.set.wCwMax=Math.max(1,+this.value||10);save();go()"></label></div>
+ <div class="list" style="max-width:720px">${S.map(s=>{const v=(D.wClassWork||{})[s.id];return `<div class="li"><span class="n">${esc(s.name)}</span><input type="number" step="any" min="0" max="${wmx}" style="width:80px" value="${v??''}" placeholder="—" aria-label="${L('Workshop Class Work','أعمال سنة الورشة')}" onchange="setWCw('${jsid(s.id)}',this)"><span class="lb" style="min-width:70px;text-align:end">${v==null?'—':Math.round(100*v/wmx)+'%'}</span></div>`}).join('')||`<span class="mut">${L('Add students first.','ضيف طلاب الأول.')}</span>`}</div>`;
+ const skBody=`<div class="row"><input id="kn" data-enter="1" placeholder="${L('Skill name','اسم المهارة')}" onkeydown="if(event.key==='Enter'){event.preventDefault();addSk()}"><button class="btn pri" onclick="addSk()">${L('Add','إضافة')}</button>${DA('allskills',L('Delete all skills','حذف كل المهارات'))}</div>
+ ${cs?`<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><div class="row"><b style="flex:1">${esc(cs.name)} <span class="lb">${L('rating 1–10 · blank = not assessed','التقييم من 1 إلى 10 · فارغ = لم يُقيَّم')}</span></b><button class="btn" onclick="arSk('${jsid(cs.id)}')">${L('Archive','أرشفة')}</button><button class="btn" onclick="del('skill','${jsid(cs.id)}',this)">${L('Delete','حذف')}</button></div>
+ <div class="list" style="max-width:780px">${S.map(s=>`<div class="li"><span class="n" style="min-width:110px">${esc(s.name)}</span><input type="number" min="1" max="10" style="width:70px" placeholder="—" aria-label="Rating" value="${skillLatest(s.id)[sel]??''}" onchange="setSk('${jsid(s.id)}','${sel}',this)"><input style="flex:2;min-width:140px" placeholder="${L('Note','ملاحظة')}" aria-label="Note" value="${esc((D.skillNotes||{})[s.id+'_'+sel]||'')}" onchange="setNote('${jsid(s.id)}','${sel}',this.value)"></div>`).join('')||`<span class="mut">${L('Add students first.','ضيف طلاب الأول.')}</span>`}</div>
+ ${sk.length>1?`<div class="row" style="margin-top:10px"><span class="lb">${L('Other skills','مهارات أخرى')}:</span>${sk.filter(x=>x.id!==sel).map(x=>`<button class="btn" onclick="window.skSel='${jsid(x.id)}';go()">${esc(x.name)}</button>`).join('')}</div>`:''}</div>`:`<p class="mut">${L('No skills yet. Add one above.','لا توجد مهارات بعد. أضف واحدة بالأعلى.')}</p>`}`;
+ return sec('ws_ex',L('PRACTICAL EXAM','درجة امتحان العملي'),exBody)+sec('ws_cw',L('WORKSHOP CLASS WORK','أعمال سنة الورشة'),cwBody)+sec('ws_sk',L('PRACTICAL SKILLS','المهارات العملية'),skBody)};
 V.Alerts=()=>{const A=alerts();window.alv=A;const I=A.map((a,i)=>[a,i]);
  const row=([a,i])=>`<div class="al ${a.k}"><div class="al-h"><b>${nm(a.s)}</b><span class="al-t"><span class="tg ${a.sev==='High'?'hi':a.sev==='Medium'?'med':''}">${a.sev}</span>${a.st==='ack'?'<span class="tg">Acknowledged</span>':''}${a.st==='resolved'?'<span class="tg">Resolved</span>':''}</span></div><div class="al-m">${esc(a.m)}</div><div class="al-a">${a.st==='new'?`<button class="btn" onclick="setAl(${i},'ack')">Acknowledge</button>`:''}${a.st==='resolved'?`<button class="btn" onclick="setAl(${i},'')">Reopen</button>`:`<button class="btn" onclick="setAl(${i},'resolved')">${a.k==='pos'?'Dismiss':'Resolve'}</button>`}</div></div>`;
  const live_=x=>x[0].st!=='resolved',so={High:0,Medium:1},
@@ -1919,7 +2664,7 @@ const META=/^(total|totals|average|avg|mean|sum|max(imum)?( score| marks?)?|min(
 const NONAME1=/^(ال)?(محاضر\S*|غياب\S*|حضور\S*|حصص|اسبوع|ترم|فصل|مجموعه|اجمالي|مجموع|نسبه|ملاحظ\S*|ملحوظ\S*|مواد|ماده|ورشه|عملي|نظري|section|lecture\S*|attendance|absent\S*|present|week|semester|term|group|class|notes?|total\S*|summary|remarks?|comment\S*|sheet\S*)(\s|\d|$)/i,NONAME2=/^(حصه|يوم|day|session|جلسه|week|lecture)\s*\d+/i;
 const notName=v=>{const t=normName(v);return META.test(t)||NONAME1.test(t)||NONAME2.test(t)};
 const MAXR=/^(max(imum)?( score| marks?)?|out of|full marks?|الدرجه النهايه|النهايه العظمي|الدرجه العظمي|الحد الاقصي)\s*[:：]?$/i;
-const SKIPH=/total|sum|avg|average|mean|rank|%|percent|المجموع|مجموع|المتوسط|النسبه|النسبة|الترتيب|التقدير|^م\.?$|serial|^id$|phone|mobile|tel|تليفون|هاتف|موبايل|رقم|كود|code|فصل|class|group|مجموعه|مجموعة|notes?|ملاحظ|comment|behavio|bonus|سلوك|بونص/i;
+const SKIPH=/total|sum|avg|average|mean|rank|%|percent|المجموع|مجموع|المتوسط|النسبه|النسبة|الترتيب|التقدير|^م\.?$|serial|^id$|phone|mobile|tel|تليفون|هاتف|موبايل|رقم|كود|code|فصل|class|group|مجموعه|مجموعة|notes?|ملاحظ|comment|bonus|بونص/i;
 const PRES=/^(p|present|pres|حاضر|حاضره|حاضرة|حضور|حضر|ح|✓|✔|✅|yes|y|true|نعم|late|متاخر|متأخر|تاخير|تأخير)$/;
 const ABS=/^(a|absent|abs|غائب|غايب|غائبه|غائبة|غياب|غ|✗|✘|x|❌|no|n|false|لا)$/;
 const EXC=/^(excused|عذر|بعذر|اجازه|اجازة|إجازة|مجاز)$/;
@@ -1958,24 +2703,36 @@ function analyzeSheet(sn,rows0){
  const W=Math.max(...R.map(r=>r.length)),pairsOf=j=>rowsD.map(r=>[r[c],r[j]]),hdrOf=j=>hi>=0?R[hi][j]:'';
  const dateAbove=j=>{for(let i=0;i<fd;i++){if(i===hi)continue;if(notName(R[i][c]))continue;const d=pdate(R[i][j]);if(d)return d}return dateRow?pdate(dateRow[j]):null};
  const items=[],longF=rowsD.length>=6&&new Set(rowsD.map(r=>normName(r[c]))).size<rowsD.length*.6;
- const sa=/attendance|حضور|غياب/i.test(sn),sq=/quiz|grade|mark|score|درج|امتحان|اختبار|كويز/i.test(sn);
+ const sa=/attendance|absen|حضور|غياب|حضر|غاب|مواظب/i.test(sn),se=/exam|midterm|final|[اأإ]متحان|[اأإ]ختبار|تكوين[يى]|تجميع[يى]|نهائ[يى]|نصف\s*الترم/i.test(sn),sb=/behav|conduct|year\s*work|اعمال\s*سنه|أعمال\s*سنة|سلوك|انضباط/i.test(sn),sq=/quiz|كويز|كويزات/i.test(sn);
  if(!longF){for(let j=0;j<W;j++){if(j===c)continue;const hv=hdrOf(j),hs=String(hv instanceof Date?'':hv??'').trim(),dh=pdate(hv)||dateAbove(j);
   const ne=rowsD.map(r=>r[j]).filter(v=>String(v??'').trim()!=='');if(ne.length<Math.max(1,Math.ceil(rowsD.length*.2)))continue;
   const nS=ne.filter(v=>{const t=stat(v,false);return t!==undefined&&t!==null}).length,nB=ne.filter(v=>{const t=nn(v);return t==='0'||t==='1'}).length,nN=ne.filter(v=>!isNaN(num(v))).length,L=ne.length;
-const attW=/حضور|غياب|attendance|absent|present|حاضر|غائب/i.test(hs),quizW=/quiz|test|exam|grade|score|mark|درج|امتحان|اختبار|كويز|تقييم/i.test(hs),idW=/^(id|student ?id|code|student ?code|no\.?|رقم|الرقم|رقم الطالب|الرقم الجامعي|الرقم القومي|كود|الكود)$/i.test(hs),grW=/^(group|class|section|مجموعة|مجموعه|المجموعة|المجموعه|فصل|الفصل|شعبة|الشعبة)$/i.test(hs),sessW=/^(day|session|lecture|lec|week)\s*[-#.]?\s*\d+|^(حصة|حصه|يوم|محاضرة|محاضره|اسبوع|أسبوع)\s*\d*/i.test(hs),nums=ne.map(num).filter(x=>!isNaN(x));let kind=null,cf='high',why='';
+const wsW=/workshop|practical|ورشة|ورش|عمل[يى]/i.test(hs)||/workshop|practical|ورشة|ورش|عمل[يى]/i.test(sn),attW=/حضور|غياب|حضر|غاب|attendance|absen|present|حاضر|غائب|مواظب|مواظبة/i.test(hs),examW=/exam|midterm|final|[اأإ]متحان|[اأإ]ختبار|تكوين[يى]|تجميع[يى]|نهائ[يى]|نصف\s*الترم/i.test(hs),behW=/behav|conduct|class\s*work|year\s*work|اعمال\s*سنه|أعمال\s*سنة|اعمال\s*السنه|أعمال\s*السنة|سلوك|انضباط/i.test(hs),skW=/skill|مهار[ةه]/i.test(hs),quizW=/quiz|test|grade|score|mark|درج|كويز|تقييم|درس/i.test(hs),idW=/^(id|student ?id|code|student ?code|no\.?|رقم|الرقم|رقم الطالب|الرقم الجامعي|الرقم القومي|كود|الكود)$/i.test(hs),grW=/^(group|class|section|مجموعة|مجموعه|المجموعة|المجموعه|فصل|الفصل|شعبة|الشعبة)$/i.test(hs),sessW=/^(day|session|lecture|lec|week)\s*[-#.]?\s*\d+|^(حصة|حصه|يوم|محاضرة|محاضره|اسبوع|أسبوع)\s*\d*/i.test(hs),nums=ne.map(num).filter(x=>!isNaN(x));let kind=null,cf='high',why='';
  const seq=nums.length>=3&&nums.length===L&&nums.every((x,i)=>i===0||x===nums[i-1]+1),binAll=nB===L,hasDate=!!pdate(hv);
  if(grW){kind='skip';why='class/group column is ignored'}
- else if(idW&&!attW&&!quizW){kind='skip';why='ID/code column is ignored'}
- else if(seq&&!attW&&!quizW&&!hasDate){kind='skip';why='row numbers (1, 2, 3 …)'}
+ else if(idW&&!attW&&!quizW&&!examW&&!behW){kind='skip';why='ID/code column is ignored'}
+ else if(seq&&!attW&&!quizW&&!examW&&!behW&&!hasDate){kind='skip';why='row numbers (1, 2, 3 …)'}
  else if(nS/L>=.6||((nS+nB)/L>=.8&&nS>0)){kind='att';why='Present/Absent values'}
- else if(binAll){if(attW||sessW||hasDate){kind='att';why=attW?'header says attendance':sessW?'header names a session':'header is a date'}
-  else if(quizW){kind='quiz';cf='med';why='only 0/1, but the header looks like a quiz'}
+ else if(binAll){if(wsW&&examW){kind='wexam';why='workshop practical exam'}
+  else if(wsW&&behW){kind='wcw';why='workshop class work'}
+  else if(skW){kind='wskill';why='practical skill'}
+  else if(behW||(sb&&!examW&&!attW&&!quizW)){kind='beh';why='header/sheet says class work'}
+  else if(examW||(se&&!attW&&!behW&&!quizW)){kind='exam';why='header/sheet looks like an exam'}
+  else if(attW||sessW||hasDate||(sa&&!quizW&&!examW&&!behW)){kind='att';why=attW?'header says attendance':sessW?'header names a session':hasDate?'header is a date':'sheet name says attendance'}
+  else if(quizW||sq){kind='quiz';cf='med';why='only 0/1, but the header/sheet looks like a quiz'}
   else{kind='att';cf='med';why='only 0 and 1, no header'}}
- else if(nN/L>=.7){if(SKIPH.test(hs)||Math.max(...nums)>=1e5){kind='skip';cf='med';why='looks like a total, rank, phone or other number'}
-  else{kind='quiz';cf=(quizW||/\/\s*\d|out of|من/i.test(hs))?'high':'med';why=cf==='high'?'numeric scores, header looks like a quiz':'numeric scores (values other than 0/1)'}}
+ else if(nN/L>=.7){if(wsW&&examW){kind='wexam';why='workshop practical exam'}
+  else if(wsW&&behW){kind='wcw';why='workshop class work'}
+  else if(skW){kind='wskill';why='practical skill'}
+  else if(behW||(sb&&!examW&&!attW&&!quizW)){kind='beh';why='header/sheet says class work'}
+  else if(examW||(se&&!attW&&!behW&&!quizW)){kind='exam';why='header/sheet looks like an exam'}
+  else if(attW||(sa&&!quizW&&!examW&&!behW&&Math.max(...nums)<=60)){kind='att';why='numeric attendance count'}
+  else if(SKIPH.test(hs)||Math.max(...nums)>=1e5){kind='skip';cf='med';why='looks like a total, rank, phone or other number'}
+  else{kind='quiz';cf=(quizW||sq||/\/\s*\d|out of|من/i.test(hs))?'high':'med';why=cf==='high'?'numeric scores, header looks like a quiz':'numeric scores (values other than 0/1)'}}
  if(!kind)continue;
  const it=mkItem(sn,hs||'Column '+(j+1),pairsOf(j),kind,dh,maxRow?maxRow[j]:null);it.conf=cf;it.why=why;it.bin=binAll&&kind==='att'&&!attW&&!sessW&&!hasDate&&nS===0;
- if(kind==='quiz'&&binAll&&!it.maxKnown)it.max=1;items.push(it)}}
+ it.days=1;it.attMode=/غياب|غاب|absen/i.test(hs)||(/غياب|absen/i.test(sn)&&!/حضور|present/i.test(hs))?'abs':'pres';if(kind==='att'&&!binAll&&nums.length){const mxA=Math.max(1,Math.round(Math.max(...nums)));if(mxA>1&&mxA<=60)it.days=mxA}
+ if((kind==='quiz'||kind==='exam'||kind==='wexam')&&binAll&&!it.maxKnown)it.max=1;items.push(it)}}
  else{const cs=[];for(let j=0;j<W;j++){if(j===c)continue;const ne=rowsD.map(r=>r[j]).filter(v=>String(v??'').trim()!=='');if(!ne.length)continue;
    cs.push({j,dt:ne.filter(v=>pdate(v)).length/ne.length,st:ne.filter(v=>{const t=stat(v,true);return t!==undefined&&t!==null}).length/ne.length,nu:ne.filter(v=>!isNaN(num(v))).length/ne.length,dist:new Set(ne.map(nn)).size/ne.length})}
   const dC=cs.filter(x=>x.dt>=.7).sort((x,y)=>y.dt-x.dt)[0],sC=cs.filter(x=>x.st>=.7&&x!==dC).sort((x,y)=>y.st-x.st)[0];
@@ -1985,13 +2742,13 @@ const attW=/حضور|غياب|attendance|absent|present|حاضر|غائب/i.test
   const nb=items.filter(x=>x.bin).length,hasQ=items.some(x=>x.kind==='quiz'&&!x.bin);
   items.forEach(x=>{if(!x.conf){x.conf='med';x.why='long-format table'}if(x.bin&&x.kind==='att'&&x.conf==='med'){if(nb>=3){x.why='0/1 column with no header, one of '+nb+' similar columns'}else if(hasQ){x.conf='low';x.why='unlabeled 0/1 column next to quiz-like columns (could be a pass/fail quiz)'}}});
   return{items,names:rowsD.map(r=>tidy(r[c])),dups:rowsD.length-new Set(rowsD.map(r=>normName(r[c]))).size,rows:rowsD.length}}
-const KINDS=[['att','Attendance day'],['quiz','Quiz'],['skip','Ignore']];
+const KINDS=[['att','Attendance day'],['quiz','Quiz'],['exam','Exam'],['beh','Class Work'],['wexam','Workshop Practical Exam'],['wcw','Workshop Class Work'],['wskill','Workshop Practical Skill'],['skip','Ignore']];
 const STRATS=[['add','Add new students and records (keep existing values)'],['update','Update matching records (overwrite existing values)'],['newonly','Import only new records (leave existing days/quizzes untouched)'],['skip','Skip duplicates (leave students already in this class untouched)']];
 const has2=v=>v!==undefined&&v!==null&&v!=='';
 function pNames(P){const m=new Map();P.per.forEach(s=>{if(P.sel[s.n])s.names.forEach(n=>{const k=normName(n);if(k&&!m.has(k))m.set(k,n)})});return[...m.values()]}
 function pItems(P){return P.items.filter(it=>P.sel[it.sheet]&&(P.mode==='all'||it.kind==='att'))}
 function smDel(i){impP.items.splice(i,1);go()}
-function smSet(i,k,v){const it=impP.items[i];if(k==='max'){if(+v>0){it.max=+v;it.maxKnown=true}}else{it[k]=v;if(k==='kind'&&it.conf!=='user')it.conf='user'}go()}
+function smSet(i,k,v){const it=impP.items[i];if(k==='max'){if(+v>0){it.max=+v;it.maxKnown=true}}else if(k==='days'){it.days=Math.max(1,Math.round(+v)||1)}else if(k==='attMode'){it.attMode=v==='abs'?'abs':'pres'}else{it[k]=v;if(k==='kind'){if(it.conf!=='user')it.conf='user';if(v==='att'){const nums=it.pairs.map(p=>num(p[1])).filter(x=>!isNaN(x));const mxA=nums.length?Math.round(Math.max(...nums)):1;it.days=mxA>1&&mxA<=60?mxA:1}}}go()}
 function smAmb(k,v){impP.amb[k]=v;go()}
 // match an imported name to existing students of the class; never merges silently when unsure
 function smMatch(cur,n){const k=normName(n),ex=cur.filter(s=>normName(s.name)===k);
@@ -2000,7 +2757,7 @@ function smMatch(cur,n){const k=normName(n),ex=cur.filter(s=>normName(s.name)===
   if([...t].sort().join(' ')===[...tk].sort().join(' '))return true;const sm=t.length<tk.length?t:tk,lg=t.length<tk.length?tk:t;return sm.length>=2&&sm.every(w=>lg.includes(w))});
  return cand.length?{amb:cand,why:'similar to an existing name'}:{st:null}}
 // the single source of truth for what an import does. dry=true only counts, dry=false writes.
-function smApply(P,dry){const cls=D.curClass,strat=P.strat||'add',S={newStu:0,skipStu:0,sessNew:0,quizNew:0,aNew:0,aSame:0,aUpd:0,aKeep:0,qNew:0,qSame:0,qUpd:0,qKeep:0,mSet:0,mKeep:0,blank:0,inval:0,exc:0,mxDiff:0,amb:[],dups:0};
+function smApply(P,dry){const cls=D.curClass,strat=P.strat||'add',S={newStu:0,skipStu:0,sessNew:0,quizNew:0,examNew:0,aNew:0,aSame:0,aUpd:0,aKeep:0,qNew:0,qSame:0,qUpd:0,qKeep:0,eNew:0,eSame:0,eUpd:0,eKeep:0,bNew:0,bSame:0,bUpd:0,bKeep:0,mSet:0,mKeep:0,blank:0,inval:0,exc:0,mxDiff:0,amb:[],dups:0};
  P.per.forEach(x=>{if(P.sel[x.n])S.dups+=x.dups||0});
  const items=pItems(P).filter(it=>it.kind!=='skip'),names=pNames(P),map=new Map(),cur=D.students.filter(s=>s.cls===cls),idIt=items.find(it=>it.kind==='id');
  const allOrd=cur.every(s=>s.ord!=null);let oc=Math.max(0,...cur.filter(s=>s.ord!=null).map(s=>s.ord));
@@ -2018,14 +2775,27 @@ function smApply(P,dry){const cls=D.curClass,strat=P.strat||'add',S={newStu:0,sk
   map.set(k,r)});
  const R=n=>map.get(normName(n));
  items.forEach(it=>{
-  if(it.kind==='att'){let ses=it.date?D.sessions.find(x=>x.cls===cls&&x.date===it.date):D.sessions.find(x=>x.cls===cls&&x.imp&&x.topic===it.label);const ex=!!ses;if(ex&&strat==='newonly')return;
-   const m=ses?(D.att[ses.id]||{}):{},W=[];
-   it.pairs.forEach(([n,v])=>{const r=R(n);if(!r||!r.st)return;const val=stat(v,true);
-    if(val===null){S.blank++;return}if(val===undefined){S.inval++;return}if(val==='Excused'){S.exc++;return}
-    const old=m[r.st.id],ov=old==='Late'?'Present':old;
-    if(!old){S.aNew++;W.push([r.st,val])}else if(ov===val)S.aSame++;else if(strat==='update'){S.aUpd++;W.push([r.st,val])}else S.aKeep++});
-   if(!ex&&W.length){S.sessNew++;if(!dry){ses={id:uid(),date:it.date||today(),topic:it.date?'':it.label,status:'Ended',cls,imp:true};D.sessions.push(ses)}}
-   if(!dry&&W.length){D.att[ses.id]=D.att[ses.id]||{};W.forEach(([st,val])=>{D.att[ses.id][st.id]=val})}}
+  if(it.kind==='att'){const days=Math.max(1,Math.round(it.days||1));
+   if(days===1){let ses=it.date?D.sessions.find(x=>x.cls===cls&&x.date===it.date):D.sessions.find(x=>x.cls===cls&&x.imp&&x.topic===it.label);const ex=!!ses;if(ex&&strat==='newonly')return;
+    const m=ses?(D.att[ses.id]||{}):{},W=[];
+    it.pairs.forEach(([n,v])=>{const r=R(n);if(!r||!r.st)return;const val=stat(v,true);
+     if(val===null){S.blank++;return}if(val===undefined){S.inval++;return}if(val==='Excused'){S.exc++;return}
+     const old=m[r.st.id],ov=old==='Late'?'Present':old;
+     if(!old){S.aNew++;W.push([r.st,val])}else if(ov===val)S.aSame++;else if(strat==='update'){S.aUpd++;W.push([r.st,val])}else S.aKeep++});
+    if(!ex&&W.length){S.sessNew++;if(!dry){ses={id:uid(),date:it.date||today(),topic:it.date?'':it.label,status:'Ended',cls,imp:true};D.sessions.push(ses)}}
+    if(!dry&&W.length){D.att[ses.id]=D.att[ses.id]||{};W.forEach(([st,val])=>{D.att[ses.id][st.id]=val})}}
+   else{const baseD=it.date||today(),isAbs=it.attMode==='abs';
+    for(let k=1;k<=days;k++){const top=(it.label||'Attendance')+' ('+k+'/'+days+')',sd=addDays(baseD,k-1);
+     let ses=D.sessions.find(x=>x.cls===cls&&x.imp&&x.topic===top&&x.date===sd);const ex=!!ses;if(ex&&strat==='newonly')continue;
+     const m=ses?(D.att[ses.id]||{}):{},W=[];
+     it.pairs.forEach(([n,v])=>{const r=R(n);if(!r||!r.st)return;if(String(v??'').trim()===''){if(k===1)S.blank++;return}
+      const x=num(v);let val;
+      if(!isNaN(x)){if(x<0||x>days){if(k===1)S.inval++;return}const cnt=Math.round(x),ab=isAbs?cnt:(days-cnt);val=k<=ab?'Absent':'Present'}
+      else{val=stat(v,true);if(val===null){if(k===1)S.blank++;return}if(val===undefined){if(k===1)S.inval++;return}if(val==='Excused'){if(k===1)S.exc++;return}}
+      const old=m[r.st.id],ov=old==='Late'?'Present':old;
+      if(!old){S.aNew++;W.push([r.st,val])}else if(ov===val)S.aSame++;else if(strat==='update'){S.aUpd++;W.push([r.st,val])}else S.aKeep++});
+     if(!ex&&W.length){S.sessNew++;if(!dry){ses={id:uid(),date:sd,topic:top,status:'Ended',cls,imp:true};D.sessions.push(ses)}}
+     if(!dry&&W.length){D.att[ses.id]=D.att[ses.id]||{};W.forEach(([st,val])=>{D.att[ses.id][st.id]=val})}}}}
   else if(it.kind==='quiz'){const T=normName(it.title||'Quiz');let q=D.assess.find(a=>a.cls===cls&&normName(a.title)===T&&(it.date?a.date===it.date:a.imp));const ex=!!q;if(ex&&strat==='newonly')return;
    const mx=ex?q.max:it.max;if(ex&&q.max!==it.max)S.mxDiff++;const W=[];
    it.pairs.forEach(([n,v])=>{const r=R(n);if(!r||!r.st)return;if(String(v??'').trim()===''){S.blank++;return}
@@ -2034,31 +2804,71 @@ function smApply(P,dry){const cls=D.curClass,strat=P.strat||'add',S={newStu:0,sk
     if(!has2(old)){S.qNew++;W.push([r.st,x])}else if(+old===x)S.qSame++;else if(strat==='update'){S.qUpd++;W.push([r.st,x])}else S.qKeep++});
    if(!ex&&W.length){S.quizNew++;if(!dry){q={id:uid(),title:it.title||'Quiz',date:it.date||today(),max:it.max||10,scores:{},cls,imp:true};D.assess.push(q)}}
    if(!dry&&W.length)W.forEach(([st,x])=>{q.scores[st.id]=x})}
+  else if(it.kind==='exam'){const T=normName(it.title||'Exam');let q=(D.exams||[]).find(a=>a.cls===cls&&normName(a.title)===T&&(it.date?a.date===it.date:a.imp));const ex=!!q;if(ex&&strat==='newonly')return;
+   const mx=ex?q.max:it.max;if(ex&&q.max!==it.max)S.mxDiff++;const W=[];
+   it.pairs.forEach(([n,v])=>{const r=R(n);if(!r||!r.st)return;if(String(v??'').trim()===''){S.blank++;return}
+    const x=num(v);if(isNaN(x)||x<0||x>mx){S.inval++;return}
+    const old=ex?q.scores[r.st.id]:undefined;
+    if(!has2(old)){S.eNew++;W.push([r.st,x])}else if(+old===x)S.eSame++;else if(strat==='update'){S.eUpd++;W.push([r.st,x])}else S.eKeep++});
+   if(!ex&&W.length){S.examNew++;if(!dry){D.exams=D.exams||[];q={id:uid(),title:it.title||'Exam',kind:'other',date:it.date||today(),max:it.max||10,scores:{},absent:{},cls,closed:false,imp:true};D.exams.push(q)}}
+   if(!dry&&W.length)W.forEach(([st,x])=>{q.scores[st.id]=x})}
+  else if(it.kind==='wexam'){const T=normName(it.title||'Practical Exam');D.wExams=D.wExams||[];let q=D.wExams.find(a=>a.cls===cls&&normName(a.title)===T&&(it.date?a.date===it.date:a.imp));const ex=!!q;if(ex&&strat==='newonly')return;
+   const mx=ex?q.max:it.max;if(ex&&q.max!==it.max)S.mxDiff++;const W=[];
+   it.pairs.forEach(([n,v])=>{const r=R(n);if(!r||!r.st)return;if(String(v??'').trim()===''){S.blank++;return}
+    const x=num(v);if(isNaN(x)||x<0||x>mx){S.inval++;return}
+    const old=ex?q.scores[r.st.id]:undefined;
+    if(!has2(old)){S.eNew++;W.push([r.st,x])}else if(+old===x)S.eSame++;else if(strat==='update'){S.eUpd++;W.push([r.st,x])}else S.eKeep++});
+   if(!ex&&W.length){S.examNew++;if(!dry){q={id:uid(),title:it.title||'Practical Exam',date:it.date||today(),max:it.max||10,scores:{},cls,closed:false,imp:true};D.wExams.push(q)}}
+   if(!dry&&W.length)W.forEach(([st,x])=>{q.scores[st.id]=x})}
+  else if(it.kind==='wcw'){const mx=+D.set.wCwMax||10;D.wClassWork=D.wClassWork||{};
+   it.pairs.forEach(([n,v])=>{const r=R(n);if(!r||!r.st)return;if(String(v??'').trim()===''){S.blank++;return}
+    const x=num(v);if(isNaN(x)||x<0||x>mx){S.inval++;return}
+    const old=D.wClassWork[r.st.id];
+    if(!has2(old)){S.bNew++;if(!dry)D.wClassWork[r.st.id]=x}else if(+old===x)S.bSame++;else if(strat==='update'){S.bUpd++;if(!dry)D.wClassWork[r.st.id]=x}else S.bKeep++})}
+  else if(it.kind==='wskill'){const T=normName(it.title||it.header||'Skill');let sk=D.skills.find(k=>k.cls===cls&&!k.arch&&normName(k.name)===T);
+   const W=[];it.pairs.forEach(([n,v])=>{const r=R(n);if(!r||!r.st)return;if(String(v??'').trim()===''){S.blank++;return}
+    const x=num(v);if(isNaN(x)||x<1||x>10){S.inval++;return}
+    const old=sk?skillLatest(r.st.id)[sk.id]:undefined;
+    if(!has2(old)){S.bNew++;W.push([r.st,Math.round(x)])}else if(+old===Math.round(x))S.bSame++;else if(strat==='update'){S.bUpd++;W.push([r.st,Math.round(x)])}else S.bKeep++});
+   if(!sk&&W.length&&!dry){sk={id:uid(),name:it.title||it.header||'Skill',cls};D.skills.push(sk)}
+   if(!dry&&W.length&&sk)W.forEach(([st,x])=>{D.skillAssess.push({stu:st.id,skill:sk.id,lvl:x,n:10,ts:Date.now()})})}
+  else if(it.kind==='beh'){const mx=+D.set.behMax||10,d=it.date||today();D.behavior=D.behavior||{};D.behHist=D.behHist||{};
+   it.pairs.forEach(([n,v])=>{const r=R(n);if(!r||!r.st)return;if(String(v??'').trim()===''){S.blank++;return}
+    const x=num(v);if(isNaN(x)||x<0||x>mx){S.inval++;return}
+    const old=D.behavior[r.st.id],setB=()=>{D.behavior[r.st.id]=x;const h=D.behHist[r.st.id]=D.behHist[r.st.id]||[],last=h[h.length-1];if(last&&last.d===d)last.v=x;else if(!last||last.v!==x)h.push({d,v:x})};
+    if(!has2(old)){S.bNew++;if(!dry)setB()}else if(+old===x)S.bSame++;else if(strat==='update'){S.bUpd++;if(!dry)setB()}else S.bKeep++})}
   else if(it.kind==='id'||it.kind==='grp'){const f=it.kind==='id'?'sid':'grp';
    it.pairs.forEach(([n,v])=>{const r=R(n);if(!r||!r.st)return;const x=tidy(String(v??''));if(!x)return;const old=r.st[f];
     if(!has2(old)){S.mSet++;if(!dry)r.st[f]=x}else if(String(old)!==x){if(strat==='update'){S.mSet++;if(!dry)r.st[f]=x}else S.mKeep++}})}});
  return S}
 function smBlockers(P){const b=[],V=pItems(P).filter(it=>it.kind!=='skip');if(!pNames(P).length)b.push('Select at least one worksheet that contains students.');
  V.filter(it=>it.conf==='low').forEach(it=>b.push('Please review "'+it.header+'": '+it.why+'. Change its type, or press "Looks right".'));
- V.filter(it=>it.kind==='quiz'&&!it.maxKnown).forEach(it=>b.push('Quiz "'+it.title+'" has no maximum score. Enter it (percentages need it).'));return b}
+ V.filter(it=>(it.kind==='quiz'||it.kind==='exam'||it.kind==='wexam')&&!it.maxKnown).forEach(it=>b.push((it.kind==='wexam'?'Workshop Practical Exam':it.kind==='exam'?'Exam':'Quiz')+' "'+it.title+'" has no maximum score. Enter it (percentages need it).'));return b}
 function smSum(S){const L=[];L.push('New students: '+S.newStu+(S.skipStu?' · existing students skipped: '+S.skipStu:''));
  L.push('Attendance: '+S.aNew+' new, '+S.aSame+' already identical, '+S.aUpd+' updated, '+S.aKeep+' conflicts kept as they were');
  L.push('Quizzes: '+S.qNew+' new scores, '+S.qSame+' already identical, '+S.qUpd+' updated, '+S.qKeep+' conflicts kept as they were');
- L.push('New attendance days: '+S.sessNew+' · new quizzes: '+S.quizNew+(S.mSet?' · ID/group fields filled: '+S.mSet:''));
+ if(S.eNew||S.eSame||S.eUpd||S.eKeep||S.examNew)L.push('Exams: '+S.eNew+' new scores, '+S.eSame+' already identical, '+S.eUpd+' updated, '+S.eKeep+' conflicts kept as they were');
+ if(S.bNew||S.bSame||S.bUpd||S.bKeep)L.push('Behavior: '+S.bNew+' new scores, '+S.bSame+' already identical, '+S.bUpd+' updated, '+S.bKeep+' conflicts kept as they were');
+ L.push('New attendance days: '+S.sessNew+' · new quizzes: '+S.quizNew+(S.examNew?' · new exams: '+S.examNew:'')+(S.mSet?' · ID/group fields filled: '+S.mSet:''));
  L.push('Blank cells (left as Not Recorded / not graded): '+S.blank+' · unreadable or out-of-range values skipped: '+S.inval);return L}
 function impPrev(){const P=impP,names=pNames(P),S=smApply(P,true),blk=smBlockers(P),
   vis=P.items.map((it,i)=>[it,i]).filter(([it])=>P.sel[it.sheet]&&(P.mode==='all'||it.kind==='att')),cb={high:['hi','high'],med:['md','check'],low:['lo','uncertain'],user:['hi','set by you']};
  const have=new Set(D.students.filter(s=>s.cls===D.curClass).map(s=>normName(s.name))),nw=names.filter(n=>!have.has(normName(n)));
  const smp=it=>{const v=it.pairs.map(p=>p[1]).filter(x=>String(x??'').trim()!=='');return v.length+' values · e.g. '+v.slice(0,3).map(x=>x instanceof Date?'date':String(x)).join(', ')};
- const flds=(it,i)=>it.kind==='att'?`<input type="date" value="${esc(it.date||'')}" aria-label="Date" onchange="smSet(${i},'date',this.value)">${it.date?'':'<div class="lb">no date found, today will be used</div>'}`
-  :it.kind==='quiz'?`<input value="${esc(it.title)}" aria-label="Quiz title" style="width:150px" onchange="smSet(${i},'title',this.value)"> <input type="number" step="any" value="${it.max}" style="width:70px" aria-label="Max score" onchange="smSet(${i},'max',this.value)"> <input type="date" value="${esc(it.date||'')}" aria-label="Date" onchange="smSet(${i},'date',this.value)">${it.maxKnown?'':'<div class="lb" style="color:var(--bad)">maximum score not found: enter it</div>'}${(()=>{const bad=it.pairs.filter(p=>{const x=num(p[1]);return !isNaN(x)&&(x>it.max||x<0)}).length;return bad?`<div class="lb" style="color:var(--bad)">${bad} values above the max will be skipped</div>`:''})()}`:'';
+ const flds=(it,i)=>{
+  if(it.kind==='att'){const d=Math.max(1,Math.round(it.days||1)),nums=it.pairs.map(p=>num(p[1])).filter(x=>!isNaN(x)),hasMulti=d>1||nums.some(x=>x>1),bad=d>1?nums.filter(x=>x>d||x<0).length:0,isAbs=it.attMode==='abs';
+   return `<div class="row" style="margin:0;gap:6px"><input type="date" value="${esc(it.date||'')}" aria-label="Date" onchange="smSet(${i},'date',this.value)">${hasMulti?`<select aria-label="${L('Values mean','الأرقام تمثل')}" onchange="smSet(${i},'attMode',this.value)"><option value="abs" ${isAbs?'selected':''}>${L('Absent days','أيام غياب')}</option><option value="pres" ${!isAbs?'selected':''}>${L('Present days','أيام حضور')}</option></select><input type="number" min="1" max="60" value="${d}" style="width:72px" title="${L('Total days','إجمالي الأيام')}" aria-label="${L('Total days','إجمالي الأيام')}" onchange="smSet(${i},'days',this.value)">`:''}</div>${hasMulti?`<div class="lb">${L('Out of','من أصل')} ${d} ${L('days','أيام')}</div>`:''}${it.date?'':'<div class="lb">no date found, today will be used</div>'}${bad?`<div class="lb" style="color:var(--bad)">${bad} ${L('values above','قيم أكبر من')} ${d} ${L('will be skipped','هتتخطى')}</div>`:''}`}
+  if(it.kind==='quiz'||it.kind==='exam'||it.kind==='wexam'){return `<input value="${esc(it.title)}" aria-label="Title" style="width:150px" onchange="smSet(${i},'title',this.value)"> <input type="number" step="any" value="${it.max}" style="width:70px" aria-label="Max score" onchange="smSet(${i},'max',this.value)"> <input type="date" value="${esc(it.date||'')}" aria-label="Date" onchange="smSet(${i},'date',this.value)">${it.maxKnown?'':'<div class="lb" style="color:var(--bad)">maximum score not found: enter it</div>'}${(()=>{const bad=it.pairs.filter(p=>{const x=num(p[1]);return !isNaN(x)&&(x>it.max||x<0)}).length;return bad?`<div class="lb" style="color:var(--bad)">${bad} values above the max will be skipped</div>`:''})()}`}
+  if(it.kind==='beh'||it.kind==='wcw'){const mx=it.kind==='wcw'?(+D.set.wCwMax||10):(+D.set.behMax||10),bad=it.pairs.filter(p=>{const x=num(p[1]);return !isNaN(x)&&(x>mx||x<0)}).length;return `<span class="lb">${L('Max','الحد الأقصى')}: ${mx}</span>${bad?`<div class="lb" style="color:var(--bad)">${bad} ${L('values above','قيم أكبر من')} ${mx} ${L('will be skipped','هتتخطى')}</div>`:''}`}
+  if(it.kind==='wskill'){const bad=it.pairs.filter(p=>{const x=num(p[1]);return !isNaN(x)&&(x>10||x<1)}).length;return `<input value="${esc(it.title||it.header)}" aria-label="Skill name" style="width:150px" onchange="smSet(${i},'title',this.value)"><div class="lb">1–10</div>${bad?`<div class="lb" style="color:var(--bad)">${bad} ${L('values outside 1–10 will be skipped','قيم خارج 1–10 هتتخطى')}</div>`:''}`}
+  return ''};
  const kc={};vis.forEach(([it])=>{if(it.kind==='skip')return;const k=it.kind+'|'+(it.kind==='att'?(it.date||it.label):normName(it.title));kc[k]=(kc[k]||0)+1});const dupC=Object.values(kc).filter(x=>x>1).length;
  const cols=vis.filter(([it])=>it.kind!=='skip').slice(0,8).map(([it])=>it);
- const sample=names.slice(0,5).map(n=>`<tr><td>${esc(n)}</td>${cols.map(it=>{const p=it.pairs.find(p=>normName(p[0])===normName(n));if(!p)return'<td class="mut">—</td>';const v=p[1];if(it.kind==='att')return`<td>${stat(v,true)||'—'}</td>`;if(it.kind==='quiz'){const x=num(v);return`<td>${isNaN(x)?'—':x}</td>`}return`<td>${esc(tidy(String(v??'')))||'—'}</td>`}).join('')}</tr>`).join('');
+ const sample=names.slice(0,5).map(n=>`<tr><td>${esc(n)}</td>${cols.map(it=>{const p=it.pairs.find(p=>normName(p[0])===normName(n));if(!p)return'<td class="mut">—</td>';const v=p[1];if(it.kind==='att'){const d=Math.max(1,Math.round(it.days||1));if(d>1){const x=num(v);if(isNaN(x))return`<td>${stat(v,true)||'—'}</td>`;const c=Math.round(x),pr=it.attMode==='abs'?(d-c):c;return`<td>${pr}/${d} ${L('pres','حاضر')}</td>`}return`<td>${stat(v,true)||'—'}</td>`}if(it.kind==='quiz'||it.kind==='exam'||it.kind==='beh'||it.kind==='wexam'||it.kind==='wcw'||it.kind==='wskill'){const x=num(v);return`<td>${isNaN(x)?'—':x}</td>`}return`<td>${esc(tidy(String(v??'')))||'—'}</td>`}).join('')}</tr>`).join('');
  const issues=[S.blank?S.blank+' blank cells (kept as Not Recorded, never as Absent or zero)':'',S.inval?S.inval+' unreadable or out-of-range values (skipped)':'',S.dups?S.dups+' repeated student rows in the file (last value wins)':'',dupC?dupC+' duplicated columns (same day or quiz twice)':'',S.mxDiff?S.mxDiff+' quizzes already exist with a different maximum (existing maximum is kept)':'',(S.aKeep+S.qKeep)?(S.aKeep+S.qKeep)+' values differ from what is saved (kept unless you choose "Update")':'',S.amb.length?S.amb.length+' names need a decision below':''].filter(Boolean);
  return `<section><h2>SMART IMPORT — ${esc(P.file)}</h2>
  ${P.per.length>1?`<div class="row"><span class="lb">Worksheets to import:</span>${P.per.map(x=>`<label class="row" style="margin:0"><input type="checkbox" data-n="${esc(x.n)}" ${P.sel[x.n]?'checked':''} onchange="impP.sel[this.dataset.n]=this.checked;go()"> ${esc(x.n)} <span class="lb">(${x.names.length} students, ${P.items.filter(i=>i.sheet===x.n).length} columns)</span></label>`).join('')}</div>`:''}
- <p><b>${names.length}</b> students found · <b>${nw.length}</b> new${names.length-nw.length?` · ${names.length-nw.length} already in this class`:''} · <b>${vis.filter(([it])=>it.kind==='att').length}</b> attendance columns · <b>${vis.filter(([it])=>it.kind==='quiz').length}</b> quiz columns</p>
+ <p><b>${names.length}</b> students found · <b>${nw.length}</b> new${names.length-nw.length?` · ${names.length-nw.length} already in this class`:''} · <b>${vis.filter(([it])=>it.kind==='att').length}</b> attendance columns · <b>${vis.filter(([it])=>it.kind==='quiz').length}</b> quiz columns · <b>${vis.filter(([it])=>it.kind==='exam').length}</b> exam columns · <b>${vis.filter(([it])=>it.kind==='beh').length}</b> behavior columns</p>
  <div class="row"><span class="lb">Import:</span><select aria-label="What to import" onchange="impP.mode=this.value;go()"><option value="all" ${P.mode==='all'?'selected':''}>Names + attendance + quiz grades + IDs</option><option value="att" ${P.mode!=='all'?'selected':''}>Names + attendance only</option></select>
  <select aria-label="Import strategy" onchange="impP.strat=this.value;go()">${STRATS.map(o=>`<option value="${o[0]}" ${P.strat===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
  <label class="row"><input type="checkbox" ${P.addNew?'checked':''} onchange="impP.addNew=this.checked;go()"> Add the new students (${nw.length})</label>
@@ -2315,7 +3125,7 @@ async function onSignedIn(user){
   showAuth(AL('No profile found for this account. Run supabase.sql, then sign in again.','الحساب مالوش بروفايل. شغّل ملف supabase.sql ثم سجّل الدخول تاني.'));try{await SB.auth.signOut()}catch(e){}return}
  ME.role=p.role;ME.name=p.name;
  // admin and ministry accounts must pass two-step login before any data is loaded
- if(isAdm(ME.role)&&!await mfaGate()){try{await SB.auth.signOut()}catch(e){}ME.id=null;ME.role=null;showAuth(AL('Admin accounts must sign in with two-step verification. Sign in again and enter the code.','حسابات الأدمن لازم تدخل بالتحقق بخطوتين. سجّل دخول تاني واكتب الكود.'));return}
+ // 2FA check disabled per user request
  try{localStorage.setItem('wt_ident',JSON.stringify({id:ME.id,email:ME.email,role:ME.role,name:ME.name}))}catch(e){}
  // an admin can work in two modes with the same account: 'admin' (read-only view of all trainers) or 'trainer' (own classes, fully editable)
  let m=null;try{m=localStorage.getItem('wt_mode')}catch(e){}
@@ -2875,7 +3685,7 @@ function uiConfirm(m,o){o=o||{};return uiDialog({title:o.title||L('Please confir
 window.alert=function(m){uiAlert(m)};
 
 // ---- phones: the less-used tabs live under "More" (a bottom sheet) ----
-const SEC=['Behavior','Bonus','Participation','Practical Skills','Alerts'];
+const SEC=['Class Work','Workshop','Bonus','Participation','Alerts'];
 function moreBtn(){if(!SEC.some(x=>tabs.includes(x)))return '';const on=SEC.includes(tab);const n=openAlertCnt();return `<button type="button" class="moreBtn" aria-haspopup="dialog" aria-current="${on}" onclick="openMore()">${on?t(tab):L('More','المزيد')} ▾${n?`<span class="al-bdg">${n}</span>`:''}</button>`}
 function openMore(){
  const prev=document.activeElement,root=document.createElement('div');root.className='ui-ov sheetov';

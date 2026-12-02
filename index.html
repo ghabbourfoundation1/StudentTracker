@@ -719,6 +719,23 @@ nav button.rpt,nav button.rpt:hover{background:#111!important;color:#fff!importa
 nav button.rpt[aria-current=true],nav button.rpt[aria-current=true]:hover,nav button.rpt:active{background:#fff!important;color:#111!important;border:3px solid #111!important;box-shadow:none!important}
 .cf-plus.del svg{flex:none;width:22px;height:22px}
 
+/* mobile glass-effect floating bottom nav + mobile alertbar button layout */
+@media(max-width:700px){
+ body.bnav{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+ body.bnav nav{position:fixed;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:auto;z-index:20;display:flex;flex-wrap:nowrap;overflow:visible;justify-content:space-around;align-items:center;gap:2px;padding:8px 10px 10px;border-radius:999px;background:rgba(255,255,255,.52)!important;border:1.5px solid rgba(255,255,255,.8)!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 12px 32px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.75)!important}
+ body.bnav nav .nb{position:relative;flex:1 1 0;min-width:0;min-height:46px;padding:2px 0 6px;gap:2px;color:#111;opacity:.72;transition:opacity .18s ease,transform .18s ease}
+ body.bnav nav .nb .ni{width:auto;height:24px;border-radius:0;background:none!important;color:#111!important}
+ body.bnav nav .nb svg{width:22px;height:22px}
+ body.bnav nav .nb .nl{font-size:10.5px;line-height:13px;font-weight:600}
+ body.bnav nav .nb[aria-current=true]{opacity:1;transform:translateY(-2px);font-weight:800}
+ body.bnav nav .nb[aria-current=true] .nl{font-weight:800}
+ body.bnav nav .nb[aria-current=true]::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#111}
+ body.bnav #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
+ #alertbar{width:calc(100% - 16px);top:calc(env(safe-area-inset-top,0px) + 8px)}
+ #alertbar .abar{padding:10px 12px;gap:8px;flex-wrap:wrap}
+ #alertbar .abar>div:first-child{flex:1 1 100%!important;min-width:0!important}
+ #alertbar .abar .btn{flex:1 1 0;min-height:40px;padding:6px 12px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+}
 /* the two-step prompt must stay visible while the page is locked for sign-in */
 body.locked>#mfaRoot{display:flex!important}
 </style><script>
@@ -2103,7 +2120,8 @@ function rmDemo(){const ids=D.students.filter(s=>s.demo).map(s=>s.id);ids.forEac
 let barSig=(()=>{try{return sessionStorage.getItem('wt_barSig')||''}catch(e){return ''}})(),curSig='';
 function renderBar(){renderBk();renderSync();const el=document.getElementById('alertbar'),A=tab==='Alerts'?[]:alerts().filter(a=>a.k!=='pos'&&a.st==='new');curSig=A.map(a=>a.s.id+a.m).join('|');
  if(!A.length||curSig===barSig){el.innerHTML='';return}
- el.innerHTML=`<div class="abar" role="alert"><div style="flex:1"><b>${A.length}</b> ${A.length===1?L('alert','تنبيه'):L('alerts','تنبيهات')}</div><button class="btn" onclick="tab='Alerts';pid=null;go()">${L('View all','عرض الكل')}</button><button class="btn" onclick="barSig=curSig;try{sessionStorage.setItem('wt_barSig',curSig)}catch(e){};renderBar()">${L('Dismiss','إخفاء')}</button></div>`}
+ const msg=A.length===1?L('<b>1</b> alert needs your attention — open Alerts to review it.','يوجد <b>تنبيه واحد</b> يحتاج إلى متابعتك.'):L(`<b>${A.length}</b> alerts need your attention — open Alerts to review them.`,`يوجد <b>${A.length}</b> تنبيهات تحتاج إلى متابعتك.`);
+ el.innerHTML=`<div class="abar" role="alert"><div style="flex:1">${msg}</div><button class="btn" onclick="tab='Alerts';pid=null;go()">${L('View all','عرض الكل')}</button><button class="btn" onclick="barSig=curSig;try{sessionStorage.setItem('wt_barSig',curSig)}catch(e){};renderBar()">${L('Dismiss','إخفاء')}</button></div>`}
 function hero(){const c=D.classes.find(x=>x.id===D.curClass),st=pid&&tab==='Students'?D.students.find(x=>x.id===pid):null;
  document.getElementById('hero').className='';document.getElementById('hero').innerHTML=`<div class="hw"><div class="ht">${esc(t(tab))}</div></div>${RO&&!VIEW?'':`<div class="gl"><span>${esc(c?c.name:'')}</span><b>${act().length}</b><span>students</span></div>`}`}
 function syncLabel(){return RO?'VIEW ONLY · READ-ONLY':!saveOK?'⚠ SAVE FAILED — NOT STORED':SY.st==='synced'?'SAVED · SYNCED ☁':SY.st==='syncing'?'SYNCING…':SY.st==='offline'?L('OFFLINE · SAVED ON THIS DEVICE — WILL SYNC WHEN ONLINE','بدون إنترنت · محفوظ على الجهاز — هيتزامن لما النت يرجع'):SY.st==='error'?'SAVED ON DEVICE · SYNC ERROR (retrying)':SY.st==='noaccess'?'SAVED ON DEVICE · NO SYNC ACCESS':'SAVED ON THIS DEVICE ONLY'}

@@ -1861,6 +1861,7 @@ function sanitizeData(){
   else if(k==='liveCols')D.set.liveCols=['auto','1','2','3'].includes(String(v))?String(v):'auto';
   else if(k==='cwWAtt'||k==='cwWQuiz'||k==='cwWExam'||k==='wcwWAtt'||k==='wcwWQuiz'||k==='wcwWExam'){const x=num(v,0,100);D.set[k]=x==null?DEF.set[k]:x}
   else if(k==='cwCfg'||k==='wcwCfg'){if(Array.isArray(v))D.set[k]=v.filter(x=>x&&typeof x==='object'&&['att','quiz','exam','wexam','wskill','part'].includes(x.k)&&num(x.w,0,100)!=null).map(x=>({k:x.k,w:num(x.w,0,100)}));else delete D.set[k]}
+  else if(k==='cwFrom'||k==='cwTo'||k==='wcwFrom'||k==='wcwTo'){if(typeof v==='string'&&DT.test(v))D.set[k]=v;else delete D.set[k]}
   else if(typeof v==='number'){if(!isFinite(v))delete D.set[k]}
   else if(typeof v!=='boolean')delete D.set[k]});
  RULEKEYS.forEach(k=>{if(D.set[k]===undefined)D.set[k]=DEF.set[k]});
@@ -2249,7 +2250,7 @@ function profile(id){const s=D.students.find(x=>x.id===id);if(!s){pid=null;retur
  <div class="row noexp"><input id="pt" placeholder="Plan title"><input id="pp" placeholder="Problem"><input id="pg" placeholder="Measurable target"><input id="pd" type="date"><button class="btn pri" onclick="addPlan('${jsid(id)}')">Add plan</button></div></section>`}
 V.Students=()=>{if(pid)return profile(pid);const val=s=>stuSort==='avg'?avg(results(s.id)):stuSort==='att'?attStats(s.id).pct:null;const S=D.students.filter(s=>s.cls===D.curClass&&s.name.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>{if(stuSort==='name')return stuCmp(a,b);return (val(b)??-1)-(val(a)??-1)});
  return `${impP?impPrev():''}<section data-cf="stu"><h2>ADD STUDENT — type a name, press Enter</h2><div class="row"><input id="sn" data-enter="1" onkeydown="if(event.key==='Enter'){event.preventDefault();addStu()}" placeholder="Student name"><button class="btn pri" onclick="addStu()">Add</button></div>
- <div class="row"><label class="lb">SMART IMPORT (Excel / CSV: names, attendance, quiz grades) <input type="file" accept=".xlsx,.xls,.csv,.txt" onchange="imp(this)"></label><button class="btn" onclick="expStu()">Export CSV (this class)</button><button class="btn" onclick="expAllStu()">Export all classes (file per class)</button>${DA('allstudents','Delete all students')}</div></section>
+ <div class="row"><label class="lb">SMART IMPORT (Excel / CSV: names, attendance, quiz grades) <input type="file" accept=".xlsx,.xls,.csv,.txt" onchange="imp(this)"></label><button class="btn" onclick="expStu()">Export CSV (this class)</button><button class="btn pri" onclick="allStuReports()">${L('All student reports','تقارير كل الطلاب')}</button><button class="btn" onclick="expAllStu()">Export all classes (file per class)</button>${DA('allstudents','Delete all students')}</div></section>
  <section><h2>STUDENTS (${S.length})</h2><div class="row"><input data-enter="1" placeholder="Search" value="${esc(q)}" oninput="q=this.value;go(true)"><select aria-label="Sort" onchange="stuSort=this.value;go()">${[['name','Sort: list order'],['avg','Sort: quiz average'],['att','Sort: attendance']].map(o=>`<option value="${o[0]}" ${stuSort===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><button class="btn" onclick="resetOrd()">Reset order (A→Z)</button></div><p class="lb noexp">Drag the ⠿ handle to reorder (or focus it and press ↑ ↓). The order is used everywhere: attendance, quizzes, live and exports.</p><div class="wrap"><table class="mcards"><tr><th>#</th><th>NAME</th><th>QUIZ AVG</th><th>EXAM AVG</th><th>QUIZ TREND</th><th>ATT.</th><th></th></tr>
  ${S.map((s,i)=>{const m=avg(results(s.id));return `<tr data-id="${jsid(s.id)}"><td class="noexp mc-ord" style="white-space:nowrap">${ordCtl(s,i,S.length)}</td><td class="mc-nm">${nm(s)}</td><td data-lbl="${L('Quiz','كويز')}">${m==null?'—':m.toFixed(1)+'%'}</td><td data-lbl="${L('Exam','امتحان')}">${(()=>{const e=examAvg(s.id);return e==null?'—':e.toFixed(1)+'%'})()}</td><td data-lbl="${L('Trend','الاتجاه')}">${trBadge(trendK(s.id,'quiz').c)}</td><td data-lbl="${L('Att.','حضور')}">${(()=>{const p=attStats(s.id).pct;return p==null?'—':p.toFixed(0)+'%'})()}</td><td class="mc-act"><button class="btn" onclick="del('student','${jsid(s.id)}',this)">Delete</button></td></tr>`}).join('')||'<tr><td class="mut">No students yet.</td></tr>'}</table></div></section>`};
 let attSid=null,attMon=null,qOpen=null,stuSort='name',bkHide=(()=>{try{return Date.now()-(+localStorage.getItem('wt_bkLater')||0)<864e5}catch(e){return false}})(),impP=null,lvSess='all';
@@ -2273,25 +2274,39 @@ V.Behavior=()=>{const S=act(),mx=+D.set.behMax||10;
  <div class="list" style="max-width:720px">${S.map(s=>{const t=behRaw(s.id),h=(D.behHist||{})[s.id]||[],ld=h.length?h[h.length-1].d:'';
   return `<div class="li"><span class="n">${esc(s.name)}</span><input type="number" step="any" min="0" max="${mx}" style="width:80px" value="${t??''}" placeholder="—" aria-label="${L('Behavior','السلوك')}" onchange="setNum('behavior','${jsid(s.id)}',this)"><span class="lb" style="min-width:150px;text-align:end"><b id="tt${jsid(s.id)}">${behTxt(s.id)}</b>${ld?' · '+dt(ld):''}</span></div>`}).join('')||`<span class="mut">${L('Add students first.','ضيف طلاب الأول.')}</span>`}</div></section>`};
 
-function wExAvg(id){const s=D.students.find(x=>x.id===id),it=(D.wExams||[]).filter(a=>a.max>0&&(!s||a.cls===s.cls)).map(a=>{const v=a.scores[id];return v==null||v===''||!isFinite(+v)?null:100*v/a.max}).filter(x=>x!=null);return mean(it)}
-function wSkAvg(id){const sk=skillLatest(id),s=D.students.find(x=>x.id===id),ks=D.skills.filter(k=>!k.arch&&k.cls===(s&&s.cls)),v=ks.map(k=>sk[k.id]).filter(x=>x!=null).map(x=>x*10);return mean(v)}
+const inRange=(d,f,t)=>(!f||d>=f)&&(!t||d<=t);
+function attPctR(id,f,t){if(!f&&!t)return attStats(id).pct;const R=attRecs(id).filter(r=>inRange(r.date,f,t));if(!R.length)return null;const p=R.filter(r=>r.st!=='Absent').length;return 100*p/R.length}
+function quizAvgR(id,f,t){if(!f&&!t)return quizAvg(id);return avg(results(id).filter(x=>inRange(x.date,f,t)))}
+function examAvgR(id,f,t){if(!f&&!t)return examAvg(id);return avg(exResults(id).filter(x=>inRange(x.date,f,t)))}
+function wExAvg(id,f,t){const s=D.students.find(x=>x.id===id),it=(D.wExams||[]).filter(a=>a.max>0&&(!s||a.cls===s.cls)&&inRange(a.date,f,t)).map(a=>{const v=a.scores[id];return v==null||v===''||!isFinite(+v)?null:100*v/a.max}).filter(x=>x!=null);return mean(it)}
+function wSkAvg(id,f,t){const s=D.students.find(x=>x.id===id),ks=D.skills.filter(k=>!k.arch&&k.cls===(s&&s.cls));let sk;if(!f&&!t)sk=skillLatest(id);else{sk={};D.skillAssess.filter(x=>x.stu===id&&x.n===10&&inRange(locDay(new Date(x.ts)),f,t)).sort((a,b)=>a.ts-b.ts).forEach(x=>sk[x.skill]=x.lvl)}const v=ks.map(k=>sk[k.id]).filter(x=>x!=null).map(x=>x*10);return mean(v)}
+function partPctR(id,f,t){if(!f&&!t)return partPct(id);return avg(partSessions(id).filter(x=>inRange(x.date,f,t)))}
 const CW_CATS=[
- {k:'att',en:'Attendance %',ar:'الحضور والغياب %',fn:id=>attStats(id).pct},
- {k:'quiz',en:'Quizzes %',ar:'الكويزات %',fn:id=>quizAvg(id)},
- {k:'exam',en:'Exams %',ar:'الامتحانات %',fn:id=>examAvg(id)},
- {k:'wexam',en:'Workshop Practical Exam %',ar:'امتحان العملي للورشة %',fn:id=>wExAvg(id)},
- {k:'wskill',en:'Practical Skills %',ar:'المهارات العملية %',fn:id=>wSkAvg(id)},
- {k:'part',en:'Participation %',ar:'المشاركة %',fn:id=>partPct(id)}
+ {k:'att',en:'Attendance %',ar:'الحضور والغياب %',fn:(id,f,t)=>attPctR(id,f,t)},
+ {k:'quiz',en:'Quizzes %',ar:'الكويزات %',fn:(id,f,t)=>quizAvgR(id,f,t)},
+ {k:'exam',en:'Exams %',ar:'الامتحانات %',fn:(id,f,t)=>examAvgR(id,f,t)},
+ {k:'wexam',en:'Workshop Practical Exam %',ar:'امتحان العملي للورشة %',fn:(id,f,t)=>wExAvg(id,f,t)},
+ {k:'wskill',en:'Practical Skills %',ar:'المهارات العملية %',fn:(id,f,t)=>wSkAvg(id,f,t)},
+ {k:'part',en:'Participation %',ar:'المشاركة %',fn:(id,f,t)=>partPctR(id,f,t)}
 ];
 function openCalcModal(isWs){
  const prev=document.activeElement,root=document.createElement('div');root.className='ui-ov';
  const mx=isWs?(+D.set.wCwMax||10):(+D.set.behMax||10);
  const defCfg=()=>isWs?[{k:'att',w:50},{k:'wexam',w:50}]:[{k:'att',w:D.set.cwWAtt??40},{k:'quiz',w:D.set.cwWQuiz??30},{k:'exam',w:D.set.cwWExam??30}];
  const saved=isWs?D.set.wcwCfg:D.set.cwCfg;
+ let fromVal=isWs?(D.set.wcwFrom||''):(D.set.cwFrom||''),toVal=isWs?(D.set.wcwTo||''):(D.set.cwTo||'');
  let rows=(Array.isArray(saved)&&saved.length?saved:defCfg()).map(x=>({k:x.k,w:x.w})),addOpen=false;
  root.innerHTML=`<div class="ui-dlg" role="dialog" aria-modal="true" aria-labelledby="cwT" tabindex="-1" style="padding:22px">
   <h2 id="cwT" style="margin-bottom:6px">${isWs?L('Auto-calculate Workshop Class Work','حساب أعمال سنة الورشة تلقائيًا'):L('Auto-calculate Class Work','حساب أعمال السنة تلقائيًا')}</h2>
-  <p class="lb" style="margin:0 0 16px;line-height:1.5">${L('Adjust weights to total 100%. Scaled out of','عدّل النسب بحيث يكون المجموع 100%. الدرجة من')} <b>${mx}</b>.</p>
+  <p class="lb" style="margin:0 0 14px;line-height:1.5">${L('Adjust weights to total 100%. Scaled out of','عدّل النسب بحيث يكون المجموع 100%. الدرجة من')} <b>${mx}</b>.</p>
+  <div style="margin:0 0 14px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.04)">
+   <div class="row" style="margin:0 0 6px;justify-content:space-between;align-items:center"><span class="lb" style="font-weight:700">${L('Date range (optional)','الفترة الزمنية (اختياري)')}</span><button type="button" class="btn" id="cwClr" style="padding:4px 10px;min-height:28px;font-size:12px">${L('All dates','كل التواريخ')}</button></div>
+   <div class="row" style="margin:0;gap:10px;flex-wrap:wrap;align-items:center">
+    <label class="lb" style="display:flex;align-items:center;gap:6px;flex:1;min-width:150px"><span>${L('From','من')}</span><input type="date" id="cwFrom" value="${esc(fromVal)}" style="flex:1;min-width:0"></label>
+    <label class="lb" style="display:flex;align-items:center;gap:6px;flex:1;min-width:150px"><span>${L('To','إلى')}</span><input type="date" id="cwTo" value="${esc(toVal)}" style="flex:1;min-width:0"></label>
+   </div>
+   <div id="cwDateErr" class="lb" style="display:none;color:var(--bad);font-size:12px;margin-top:6px">${L('Start date must be before or equal to end date.','تاريخ البداية لازم يكون قبل أو يساوي تاريخ النهاية.')}</div>
+  </div>
   <div id="cwRows" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px"></div>
   <div id="cwAddRow" style="margin-bottom:16px"></div>
   <div id="cwSum" class="lb" style="margin-bottom:8px;font-weight:700;font-size:14px"></div>
@@ -2302,9 +2317,15 @@ function openCalcModal(isWs){
   </div>
  </div>`;
  const box=root.querySelector('#cwRows'),addBox=root.querySelector('#cwAddRow'),sm=root.querySelector('#cwSum'),goB=root.querySelector('#cwGo');
- const upd=()=>{const tot=Math.round(rows.reduce((a,r)=>a+(+r.w||0),0)*100)/100,ok=rows.length>0&&Math.abs(tot-100)<0.01&&rows.every(r=>+r.w>=0);
-  sm.textContent=L('Total: ','المجموع: ')+tot+'%'+(ok?' ✓':L(' (must be 100%)',' (لازم يكون 100%)'));
-  sm.style.color=ok?'var(--good)':'var(--bad)';goB.disabled=!ok};
+ const fInp=root.querySelector('#cwFrom'),tInp=root.querySelector('#cwTo'),clrB=root.querySelector('#cwClr'),dErr=root.querySelector('#cwDateErr');
+ const upd=()=>{const tot=Math.round(rows.reduce((a,r)=>a+(+r.w||0),0)*100)/100,wOk=rows.length>0&&Math.abs(tot-100)<0.01&&rows.every(r=>+r.w>=0);
+  const dOk=!(fromVal&&toVal&&fromVal>toVal);
+  dErr.style.display=dOk?'none':'block';clrB.disabled=!fromVal&&!toVal;
+  sm.textContent=L('Total: ','المجموع: ')+tot+'%'+(wOk?' ✓':L(' (must be 100%)',' (لازم يكون 100%)'));
+  sm.style.color=wOk?'var(--good)':'var(--bad)';goB.disabled=!(wOk&&dOk)};
+ fInp.onchange=()=>{fromVal=fInp.value||'';upd()};
+ tInp.onchange=()=>{toVal=tInp.value||'';upd()};
+ clrB.onclick=()=>{fromVal='';toVal='';fInp.value='';tInp.value='';upd()};
  const draw=()=>{
   box.innerHTML=rows.map((r,i)=>{const c=CW_CATS.find(x=>x.k===r.k)||CW_CATS[0];
    return `<div class="row" style="margin:0;gap:10px;align-items:center;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.04)"><span style="flex:1;min-width:120px;font-weight:600">${L(c.en,c.ar)}</span><input type="number" min="0" max="100" step="any" value="${r.w}" data-i="${i}" style="width:78px;text-align:center" aria-label="${esc(L(c.en,c.ar))}">${rows.length>1?`<button type="button" data-rm="${i}" style="width:32px;height:32px;min-height:32px;padding:0;border:0;border-radius:50%;background:var(--bad);color:#fff;font:900 18px/1 Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none" aria-label="${L('Remove','حذف')}">−</button>`:''}</div>`}).join('');
@@ -2325,14 +2346,15 @@ function openCalcModal(isWs){
  const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}};
  root.addEventListener('mousedown',e=>{if(e.target===root)close()});
  root.querySelector('#cwCan').onclick=close;
- goB.onclick=()=>{const tot=rows.reduce((a,r)=>a+(+r.w||0),0);if(!rows.length||Math.abs(tot-100)>=0.01)return;
+ goB.onclick=()=>{const tot=rows.reduce((a,r)=>a+(+r.w||0),0);if(!rows.length||Math.abs(tot-100)>=0.01||(fromVal&&toVal&&fromVal>toVal))return;
   const clean=rows.map(r=>({k:r.k,w:+r.w||0}));
-  if(isWs){D.set.wcwCfg=clean;D.wClassWork=D.wClassWork||{}}
-  else{D.set.cwCfg=clean;D.behavior=D.behavior||{};D.behHist=D.behHist||{}}
+  if(isWs){D.set.wcwCfg=clean;if(fromVal)D.set.wcwFrom=fromVal;else delete D.set.wcwFrom;if(toVal)D.set.wcwTo=toVal;else delete D.set.wcwTo;D.wClassWork=D.wClassWork||{}}
+  else{D.set.cwCfg=clean;if(fromVal)D.set.cwFrom=fromVal;else delete D.set.cwFrom;if(toVal)D.set.cwTo=toVal;else delete D.set.cwTo;D.behavior=D.behavior||{};D.behHist=D.behHist||{}}
   let cnt=0;act().forEach(st=>{let num_=0,den_=0;
-   clean.forEach(r=>{if(r.w<=0)return;const c=CW_CATS.find(x=>x.k===r.k);if(!c)return;const v=c.fn(st.id);if(v!=null){num_+=v*r.w;den_+=r.w}});
+   clean.forEach(r=>{if(r.w<=0)return;const c=CW_CATS.find(x=>x.k===r.k);if(!c)return;const v=c.fn(st.id,fromVal,toVal);if(v!=null){num_+=v*r.w;den_+=r.w}});
    if(den_>0){const sc=clamp(Math.round((num_/den_/100)*mx*10)/10,0,mx);if(isWs)D.wClassWork[st.id]=sc;else{D.behavior[st.id]=sc;behLog(st.id,sc)}cnt++}});
-  close();save();go();toast(L((isWs?'Workshop class work':'Class work')+' calculated for '+cnt+' student(s)',(isWs?'تم حساب أعمال سنة الورشة':'تم حساب أعمال السنة')+' لـ '+cnt+' طالب'),'ok',true)};
+  const rng=(fromVal||toVal)?' ('+(fromVal||'…')+' → '+(toVal||'…')+')':'';
+  close();save();go();toast(L((isWs?'Workshop class work':'Class work')+' calculated for '+cnt+' student(s)',(isWs?'تم حساب أعمال سنة الورشة':'تم حساب أعمال السنة')+' لـ '+cnt+' طالب')+rng,'ok',true)};
  document.addEventListener('keydown',kd,true);
  document.body.appendChild(root);document.body.classList.add('ui-open');uiInert(true);const fi=box.querySelector('input');if(fi)fi.focus()}
 function openCwCalc(){openCalcModal(false)}
@@ -2401,7 +2423,7 @@ V.Dashboard=()=>{const S=act(),hasQ=D.assess.some(a=>a.cls===D.curClass&&a.max>0
  const li=a=>a.map((x,i)=>`<div class="li"><span class="mono mut">${i+1}</span><span class="n">${nm(x.s)}</span><b>${x.m.toFixed(1)}%</b></div>`).join('')||`<span class="mut">${L('No graded students yet.','لا يوجد طلاب لديهم درجات بعد.')}</span>`;
  const top5=ranked.slice(0,5),bot5=ranked.length>5?ranked.slice(Math.max(5,ranked.length-5)).reverse():[];
  const vb=(k,t,on)=>`<button type="button" class="btn${K===k?' pri':''}" aria-pressed="${K===k}" ${on?'':'disabled'} onclick="window.acadView='${k}';go(true)">${t}</button>`;
- return `<div class="row noexp"><button class="btn" onclick="clsReport()">${L('Class report','تقرير الفصل')}</button><button class="btn" onclick="exportXlsx()">${L('Export Excel','تصدير Excel')}</button><button class="btn pri" onclick="exportView('dash','pdf',null,this)">${L('Dashboard PDF','لوحة المعلومات PDF')}</button><span class="lb">${L('Opens as a file — print it or save as PDF','بيفتح كملف — اطبعه أو احفظه PDF')}</span></div>
+ return `<div class="row noexp"><button class="btn" onclick="clsReport()">${L('Class report','تقرير الفصل')}</button><button class="btn" onclick="allStuReports()">${L('All student reports','تقارير كل الطلاب')}</button><button class="btn" onclick="exportXlsx()">${L('Export Excel','تصدير Excel')}</button><button class="btn pri" onclick="exportView('dash','pdf',null,this)">${L('Dashboard PDF','لوحة المعلومات PDF')}</button><span class="lb">${L('Opens as a file — print it or save as PDF','بيفتح كملف — اطبعه أو احفظه PDF')}</span></div>
  <div class="stats"><div><div class="lb">${L('ACTIVE STUDENTS','الطلاب النشطين')}</div><div class="big">${S.length}</div></div><div><div class="lb">${L('QUIZ AVERAGE','متوسط الكويزات')}</div><div class="big">${pc(cm('quiz'))}</div></div><div><div class="lb">${L('EXAM AVERAGE','متوسط الامتحانات')}</div><div class="big">${pc(cm('exam'))}</div></div><div><div class="lb">${L('ATTENDANCE','الحضور')}</div><div class="big">${ats.length?pc(mean(ats)):'—'}</div></div><div><div class="lb">${L('CLASS WORK','أعمال السنة')}</div><div class="big">${bps.length?pc(mean(bps)):'—'}</div></div><div><div class="lb">${L('PARTICIPATION','المشاركة')}</div><div class="big">${pps.length?pc(mean(pps)):'—'}</div></div><div><div class="lb">${L('OPEN ALERTS','تنبيهات مفتوحة')}</div><div class="big">${alerts().filter(a=>a.k!=='pos'&&a.st!=='resolved').length}</div></div></div>
  <div class="row noexp" role="group" aria-label="${L('Academic view','العرض الأكاديمي')}"><span class="lb">${L('Academic view (quizzes and exams are never added together)','العرض الأكاديمي (الكويزات والامتحانات لا تُجمع معاً)')}</span>${vb('quiz',L('Quizzes','الكويزات'),hasQ)}${vb('exam',L('Exams','الامتحانات'),hasE)}</div>
  <div class="ch"><section><h2>${L('Performance levels','مستويات الأداء')} — ${KL}</h2>${donut([{l:'High',col:'#0a3d52'},{l:'Medium',col:'#f8a705'},{l:'Low',col:'#111111'}].map(x=>({...x,v:tiers[x.l].length,c:`dTier='${x.l}';go()`})))}
@@ -2414,7 +2436,7 @@ V.Dashboard=()=>{const S=act(),hasQ=D.assess.some(a=>a.cls===D.curClass&&a.max>0
  <div class="ch"><section><h2>TOP 5 — ${KT}</h2>${li(top5)}</section><section><h2>BOTTOM 5 — ${KT}</h2>${bot5.length?li(bot5):`<span class="mut">${L('Shown when more than 5 students are graded.','بتظهر لما يكون عدد الطلاب المصححين أكتر من 5.')}</span>`}</section></div>
  <section id="dashAll"><h2>ALL STUDENTS — ${L('ranked by','مرتبين حسب')} ${K==='exam'?L('exam','امتحان'):L('quiz','كويز')} ${L('average · click a name for the full record','· اضغط على الاسم لعرض السجل الكامل')}</h2>
  <div class="row noexp" style="margin-bottom:10px;gap:8px"><input type="search" id="dQ" data-enter="1" value="${esc(dashQ)}" placeholder="${L('Search student…','بحث عن طالب…')}" aria-label="${L('Search student','بحث عن طالب')}" oninput="dashFilter(this.value)" style="flex:1;min-width:160px"><div class="row" id="dFlt" style="margin:0;gap:6px" role="group" aria-label="${L('Filter level','تصفية المستوى')}">${[['all','All','الكل'],['High','High','مرتفع'],['Medium','Medium','متوسط'],['Low','Low','منخفض'],['risk','Needs attention','يحتاج متابعة']].map(f=>`<button type="button" class="btn${dashLvl===f[0]?' pri':''}" data-lvl="${f[0]}" onclick="dashLvl='${f[0]}';dashFilter()">${L(f[1],f[2])}</button>`).join('')}</div></div>
- <div class="wrap"><table class="mcards"><tr><th>#</th><th>${L('NAME','الاسم')}</th><th>${L('QUIZ','كويز')}</th><th>${L('EXAM','امتحان')}</th><th>${L('LEVEL','المستوى')} (${KL})</th><th>${L('TREND','الاتجاه')} (${KL})</th><th>${L('ATT.','حضور')}</th><th>${L('CLASS WORK','أعمال السنة')}</th><th>${L('PARTICIP.','المشاركة')}</th><th>${L('BONUS','مكافآت')}</th><th>${L('AVG','المتوسط')}</th></tr>${(()=>{const riskSet=new Set(alerts().filter(x=>x.k!=='pos'&&x.st!=='resolved').map(x=>x.s.id));return rankBy(rows,K).map(({r,rk})=>{const a=attStats(r.s.id),q=quizAvg(r.s.id),e=examAvg(r.s.id),pp=partPct(r.s.id),bt=bonusTot(r.s.id),lv=r.m==null?'none':tier(r.m)[0],rk2=riskSet.has(r.s.id)||lv==='Low'||(a.pct!=null&&a.pct<D.set.attLow),hide=(dashQ&&!r.s.name.toLowerCase().includes(dashQ.trim().toLowerCase()))||(dashLvl==='risk'?!rk2:(dashLvl!=='all'&&lv!==dashLvl));return `<tr data-nm="${esc(r.s.name.toLowerCase())}" data-lv="${lv}" data-risk="${rk2?1:0}"${hide?' hidden':''}><td class="mc-ord">${rk}</td><td class="mc-nm">${nm(r.s)}</td><td data-lbl="${L('Quiz','كويز')}">${q==null?'—':(K==='quiz'?'<b>'+q.toFixed(1)+'%</b>':q.toFixed(1)+'%')}</td><td data-lbl="${L('Exam','امتحان')}">${e==null?'—':(K==='exam'?'<b>'+e.toFixed(1)+'%</b>':e.toFixed(1)+'%')}</td><td data-lbl="${L('Level','المستوى')}">${r.m==null?'—':`<span class="tg ${tier(r.m)[1]}">${tier(r.m)[0]}</span>`}</td><td data-lbl="${L('Trend','الاتجاه')}">${trBadge(r.tr.c)}</td><td data-lbl="${L('Att.','حضور')}">${a.pct==null?'—':a.pct.toFixed(0)+'%'}</td><td data-lbl="${L('Class Work','أعمال السنة')}">${behTxt(r.s.id)}</td><td data-lbl="${L('Particip.','المشاركة')}">${pp==null?'—':pp.toFixed(0)+'%'}</td><td data-lbl="${L('Bonus','مكافآت')}">${bt==null?'—':fmt(bt)}</td><td data-lbl="${L('Avg','المتوسط')}">${(()=>{const bp=behPct(r.s.id),vals=[q,e,a.pct,bp].filter(x=>x!=null),ov=vals.length?mean(vals):null;return ov==null?'—':'<b>'+ov.toFixed(0)+'%</b>'+miniBar(ov)})()}</td></tr>`}).join('')})()||`<tr><td class="mut">${L('No students yet.','لا يوجد طلاب بعد.')}</td></tr>`}</table></div><p class="mut" id="dNone" hidden>${L('No students match this filter.','لا يوجد طلاب مطابقين للبحث.')}</p></section>`};
+ <div class="wrap"><table class="mcards"><tr><th>#</th><th>${L('NAME','الاسم')}</th><th>${L('QUIZ','كويز')}</th><th>${L('EXAM','امتحان')}</th><th>${L('LEVEL','المستوى')} (${KL})</th><th>${L('TREND','الاتجاه')} (${KL})</th><th>${L('ATT.','حضور')}</th><th>${L('CLASS WORK','أعمال السنة')}</th><th>${L('PARTICIP.','المشاركة')}</th><th>${L('BONUS','مكافآت')}</th></tr>${(()=>{const riskSet=new Set(alerts().filter(x=>x.k!=='pos'&&x.st!=='resolved').map(x=>x.s.id));return rankBy(rows,K).map(({r,rk})=>{const a=attStats(r.s.id),q=quizAvg(r.s.id),e=examAvg(r.s.id),pp=partPct(r.s.id),bt=bonusTot(r.s.id),lv=r.m==null?'none':tier(r.m)[0],rk2=riskSet.has(r.s.id)||lv==='Low'||(a.pct!=null&&a.pct<D.set.attLow),hide=(dashQ&&!r.s.name.toLowerCase().includes(dashQ.trim().toLowerCase()))||(dashLvl==='risk'?!rk2:(dashLvl!=='all'&&lv!==dashLvl));return `<tr data-nm="${esc(r.s.name.toLowerCase())}" data-lv="${lv}" data-risk="${rk2?1:0}"${hide?' hidden':''}><td class="mc-ord">${rk}</td><td class="mc-nm">${nm(r.s)}</td><td data-lbl="${L('Quiz','كويز')}">${q==null?'—':(K==='quiz'?'<b>'+q.toFixed(1)+'%</b>':q.toFixed(1)+'%')}</td><td data-lbl="${L('Exam','امتحان')}">${e==null?'—':(K==='exam'?'<b>'+e.toFixed(1)+'%</b>':e.toFixed(1)+'%')}</td><td data-lbl="${L('Level','المستوى')}">${r.m==null?'—':`<span class="tg ${tier(r.m)[1]}">${tier(r.m)[0]}</span>`}</td><td data-lbl="${L('Trend','الاتجاه')}">${trBadge(r.tr.c)}</td><td data-lbl="${L('Att.','حضور')}">${a.pct==null?'—':a.pct.toFixed(0)+'%'}</td><td data-lbl="${L('Class Work','أعمال السنة')}">${behTxt(r.s.id)}</td><td data-lbl="${L('Particip.','المشاركة')}">${pp==null?'—':pp.toFixed(0)+'%'}</td><td data-lbl="${L('Bonus','مكافآت')}">${bt==null?'—':fmt(bt)}</td></tr>`}).join('')})()||`<tr><td class="mut">${L('No students yet.','لا يوجد طلاب بعد.')}</td></tr>`}</table></div><p class="mut" id="dNone" hidden>${L('No students match this filter.','لا يوجد طلاب مطابقين للبحث.')}</p></section>`};
 let dashQ='',dashLvl='all';
 function dashFilter(v){if(v!==undefined)dashQ=v;const qq=dashQ.trim().toLowerCase();let n=0;
  document.querySelectorAll('#dashAll tbody tr[data-nm]').forEach(tr=>{const ok=(!qq||tr.dataset.nm.includes(qq))&&(dashLvl==='all'||(dashLvl==='risk'?tr.dataset.risk==='1':tr.dataset.lv===dashLvl));tr.hidden=!ok;if(ok)n++});
@@ -2493,33 +2515,85 @@ function globalUndo(){if(RO||!undoStack.length)return;const snap=undoStack.pop()
 function setAl(i,st){const a=window.alv[i];D.alertSt=D.alertSt||{};if(st)D.alertSt[a.id]={st,sig:a.sg||a.m};else delete D.alertSt[a.id];save();go()}
 function RH0(title,body){return `<!DOCTYPE html><html dir="${D.set.lang==='ar'?'rtl':'ltr'}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:14px/1.5 "Segoe UI",Tahoma,sans-serif;max-width:800px;margin:24px auto;padding:0 16px;color:#111}h1{margin:0 0 4px}h2{font-size:15px;border-bottom:2px solid #111;padding-bottom:3px;margin-top:22px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:start}.k{display:inline-block;margin-inline-end:26px}.k b{display:block;font-size:22px}@media print{.np{display:none}}</style></head><body><button class="np" onclick="print()">Print / Save as PDF</button>${body}<p style="color:#666;font-size:12px">Made by mostafa saeed · ${dt(today())}</p></body></html>`}
 function RH(title,body){const h=RH0(title,body);return D.set.lang==='ar'?trHTML(h):h}
-async function stuReport(id,btn){const s=D.students.find(x=>x.id===id);if(!s){toast('Student not found','err');return}
+function stuReportBody(id){const s=D.students.find(x=>x.id===id);if(!s)return '';
  const r=results(id),ex=exResults(id),it=r.concat(ex).sort(byDate),qa=quizAvg(id),ea=examAvg(id),trq=trendK(id,'quiz'),tre=trendK(id,'exam'),a=attStats(id),sk=skillLatest(id),P=D.plans.filter(p=>p.stu===id),c=D.classes.find(x=>x.id===s.cls),pp=partPct(id),bt=bonusTot(id),RP=(D.recPlans||[]).filter(p=>p.stu===id);
- const lv=v=>v==null?'—':tier(v)[0];
- const body=`<h1 style="margin:0 0 4px;font-size:26px">${esc(s.name)}</h1><p style="margin:0 0 14px;color:#555">${esc(c?c.name:'')}</p><div style="display:flex;flex-wrap:wrap;gap:14px 26px;margin-bottom:10px"><div><div style="font-size:12px;color:#555">${L('Quiz average','متوسط الكويزات')}</div><b style="font-size:20px">${qa==null?'—':qa.toFixed(1)+'%'}</b></div><div><div style="font-size:12px;color:#555">${L('Quiz level / trend','مستوى / اتجاه الكويزات')}</div><b style="font-size:20px">${lv(qa)}${trShow(trq.c)?' · '+trShow(trq.c):''}</b></div><div><div style="font-size:12px;color:#555">${L('Exam average','متوسط الامتحانات')}</div><b style="font-size:20px">${ea==null?'—':ea.toFixed(1)+'%'}</b></div><div><div style="font-size:12px;color:#555">${L('Exam level / trend','مستوى / اتجاه الامتحانات')}</div><b style="font-size:20px">${lv(ea)}${trShow(tre.c)?' · '+trShow(tre.c):''}</b></div></div>
- <div style="display:flex;flex-wrap:wrap;gap:14px 26px;margin-bottom:18px"><div><div style="font-size:12px;color:#555">${L('Attendance','الحضور')}</div><b style="font-size:20px">${a.pct==null?'—':a.pct.toFixed(0)+'%'}</b></div><div><div style="font-size:12px;color:#555">${L('Class Work','أعمال السنة')}</div><b style="font-size:20px">${behTxt(id)}</b></div><div><div style="font-size:12px;color:#555">${L('Participation','المشاركة')}</div><b style="font-size:20px">${pp==null?'—':pp.toFixed(0)+'%'}</b></div><div><div style="font-size:12px;color:#555">${L('Bonus (recognition only)','المكافآت (تقدير فقط)')}</div><b style="font-size:20px">${bt==null?'—':fmt(bt)}</b></div></div>
- <h2 style="font-size:15px;border-bottom:2px solid #111;padding-bottom:3px;margin:20px 0 8px">${L('Quizzes and exams','الكويزات والامتحانات')}</h2><table style="width:100%;border-collapse:collapse"><tr><th style="border-bottom:1px solid #ccc;padding:5px 6px;text-align:start">${L('Assessment','التقييم')}</th><th style="border-bottom:1px solid #ccc;padding:5px 6px;text-align:start">${L('Type','النوع')}</th><th style="border-bottom:1px solid #ccc;padding:5px 6px;text-align:start">${L('Date','التاريخ')}</th><th style="border-bottom:1px solid #ccc;padding:5px 6px;text-align:start">${L('Score','الدرجة')}</th><th style="border-bottom:1px solid #ccc;padding:5px 6px;text-align:start">%</th></tr>${it.map(x=>`<tr><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${esc(x.t)}</td><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${x.k==='exam'?L('Exam','امتحان'):L('Quiz','كويز')}</td><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${dt(x.date)}</td><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${x.v}/${x.max}</td><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${x.p.toFixed(0)}%</td></tr>`).join('')||`<tr><td style="padding:5px 6px">${L('No grades','لا توجد درجات')}</td></tr>`}</table>
- <h2 style="font-size:15px;border-bottom:2px solid #111;padding-bottom:3px;margin:20px 0 8px">${L('Practical skills (1–10)','المهارات العملية (من 10)')}</h2><table style="width:100%;border-collapse:collapse">${D.skills.filter(k=>!k.arch&&k.cls===s.cls).map(k=>`<tr><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${esc(k.name)}</td><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${sk[k.id]??'—'}</td><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${esc((D.skillNotes||{})[id+'_'+k.id]||'')}</td></tr>`).join('')||`<tr><td style="padding:5px 6px">${L('None','لا يوجد')}</td></tr>`}</table>
- <h2 style="font-size:15px;border-bottom:2px solid #111;padding-bottom:3px;margin:20px 0 8px">${L('Alerts','التنبيهات')}</h2>${alerts(id).filter(x=>x.st!=='resolved').map(x=>`<p style="margin:4px 0">• ${esc(x.m)}</p>`).join('')||`<p style="margin:4px 0">${L('None','لا يوجد')}</p>`}
- <h2 style="font-size:15px;border-bottom:2px solid #111;padding-bottom:3px;margin:20px 0 8px">${L('Improvement plans (tracked)','خطط التحسين (متتبعة)')}</h2>${RP.map(p=>{const pr=planProgress(p),u=p.unit||'%',f=v=>v==null?'—':(u==='%'?Math.round(v)+'%':fmt(v)+u);return `<p style="margin:6px 0"><b>${esc(p.title)}</b> (${p.status==='active'?STL[pr.state][1](L):(p.outcome==='met'?L('target reached','تحقق الهدف'):L('closed','أُغلقت'))}): ${L('baseline','البداية')} ${f(p.baseline)} → ${L('now','الآن')} ${f(pr.cur)} → ${L('target','الهدف')} ${f(p.target)} · ${L('review on','المراجعة')} ${dt(p.due)}<br>${p.actions.map(x=>(x.done?'☑ ':'☐ ')+esc(x.t)).join('<br>')}</p>`}).join('')||`<p style="margin:4px 0">${L('None','لا يوجد')}</p>`}
- <h2 style="font-size:15px;border-bottom:2px solid #111;padding-bottom:3px;margin:20px 0 8px">${L('Development plans','خطط التطوير')}</h2>${P.map(p=>`<p style="margin:6px 0"><b>${esc(p.title)}</b> (${esc(p.status)}, due ${esc(p.due||'—')})<br>${esc(p.problem||'')}<br>Target: ${esc(p.target||'—')}<br>${esc(p.note||'')}</p>`).join('')||`<p style="margin:4px 0">${L('None','لا يوجد')}</p>`}${s.notes?`<h2 style="font-size:15px;border-bottom:2px solid #111;padding-bottom:3px;margin:20px 0 8px">${L('Instructor notes','ملاحظات المدرب')}</h2><p style="margin:4px 0">${esc(s.notes)}</p>`:''}<p style="color:#666;font-size:12px;margin-top:20px">Made by mostafa saeed · ${dt(today())}</p>`;
+ const lv=v=>v==null?'—':tier(v)[0],kTd=(lbl,val)=>`<td style="width:25%;padding:6px 8px;border:0;vertical-align:top"><div style="font-size:11px;color:#555">${lbl}</div><div style="font-size:17px;font-weight:700;color:#111;margin-top:2px">${val}</div></td>`;
+ return `<h1 style="margin:0 0 2px;font-size:24px;color:#111">${esc(s.name)}</h1><p style="margin:0 0 12px;color:#555;font-size:13px">${esc(c?c.name:'')}</p>
+ <table style="width:100%;border-collapse:collapse;margin-bottom:10px;border:1px solid #e0e0e0;background:#f9f9f9"><tr>
+  ${kTd(L('Quiz average','متوسط الكويزات'),qa==null?'—':qa.toFixed(1)+'%')}
+  ${kTd(L('Quiz level / trend','مستوى / اتجاه الكويزات'),lv(qa)+(trShow(trq.c)?' · '+trShow(trq.c):''))}
+  ${kTd(L('Exam average','متوسط الامتحانات'),ea==null?'—':ea.toFixed(1)+'%')}
+  ${kTd(L('Exam level / trend','مستوى / اتجاه الامتحانات'),lv(ea)+(trShow(tre.c)?' · '+trShow(tre.c):''))}
+ </tr><tr>
+  ${kTd(L('Attendance','الحضور'),a.pct==null?'—':a.pct.toFixed(0)+'%')}
+  ${kTd(L('Class Work','أعمال السنة'),behTxt(id))}
+  ${kTd(L('Participation','المشاركة'),pp==null?'—':pp.toFixed(0)+'%')}
+  ${kTd(L('Bonus (recognition only)','المكافآت (تقدير فقط)'),bt==null?'—':fmt(bt))}
+ </tr></table>
+ <h2 style="font-size:14px;border-bottom:2px solid #111;padding-bottom:3px;margin:16px 0 8px">${L('Quizzes and exams','الكويزات والامتحانات')}</h2>
+ <table style="width:100%;border-collapse:collapse"><tr><th style="border-bottom:1.5px solid #999;padding:5px 6px;text-align:start">${L('Assessment','التقييم')}</th><th style="border-bottom:1.5px solid #999;padding:5px 6px;text-align:start">${L('Type','النوع')}</th><th style="border-bottom:1.5px solid #999;padding:5px 6px;text-align:start">${L('Date','التاريخ')}</th><th style="border-bottom:1.5px solid #999;padding:5px 6px;text-align:start">${L('Score','الدرجة')}</th><th style="border-bottom:1.5px solid #999;padding:5px 6px;text-align:start">%</th></tr>${it.map(x=>`<tr><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${esc(x.t)}</td><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${x.k==='exam'?L('Exam','امتحان'):L('Quiz','كويز')}</td><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${dt(x.date)}</td><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${x.v}/${x.max}</td><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${x.p.toFixed(0)}%</td></tr>`).join('')||`<tr><td colspan="5" style="padding:5px 6px;color:#666">${L('No grades','لا توجد درجات')}</td></tr>`}</table>
+ <h2 style="font-size:14px;border-bottom:2px solid #111;padding-bottom:3px;margin:16px 0 8px">${L('Practical skills (1–10)','المهارات العملية (من 10)')}</h2>
+ <table style="width:100%;border-collapse:collapse">${D.skills.filter(k=>!k.arch&&k.cls===s.cls).map(k=>`<tr><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${esc(k.name)}</td><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${sk[k.id]??'—'}</td><td style="border-bottom:1px solid #e5e5e5;padding:5px 6px">${esc((D.skillNotes||{})[id+'_'+k.id]||'')}</td></tr>`).join('')||`<tr><td style="padding:5px 6px;color:#666">${L('None','لا يوجد')}</td></tr>`}</table>
+ <h2 style="font-size:14px;border-bottom:2px solid #111;padding-bottom:3px;margin:16px 0 8px">${L('Alerts','التنبيهات')}</h2>${alerts(id).filter(x=>x.st!=='resolved').map(x=>`<p style="margin:4px 0">• ${esc(x.m)}</p>`).join('')||`<p style="margin:4px 0;color:#666">${L('None','لا يوجد')}</p>`}
+ <h2 style="font-size:14px;border-bottom:2px solid #111;padding-bottom:3px;margin:16px 0 8px">${L('Improvement plans (tracked)','خطط التحسين (متتبعة)')}</h2>${RP.map(p=>{const pr=planProgress(p),u=p.unit||'%',f=v=>v==null?'—':(u==='%'?Math.round(v)+'%':fmt(v)+u);return `<p style="margin:6px 0"><b>${esc(p.title)}</b> (${p.status==='active'?STL[pr.state][1](L):(p.outcome==='met'?L('target reached','تحقق الهدف'):L('closed','أُغلقت'))}): ${L('baseline','البداية')} ${f(p.baseline)} → ${L('now','الآن')} ${f(pr.cur)} → ${L('target','الهدف')} ${f(p.target)} · ${L('review on','المراجعة')} ${dt(p.due)}<br>${p.actions.map(x=>(x.done?'☑ ':'☐ ')+esc(x.t)).join('<br>')}</p>`}).join('')||`<p style="margin:4px 0;color:#666">${L('None','لا يوجد')}</p>`}
+ <h2 style="font-size:14px;border-bottom:2px solid #111;padding-bottom:3px;margin:16px 0 8px">${L('Development plans','خطط التطوير')}</h2>${P.map(p=>`<p style="margin:6px 0"><b>${esc(p.title)}</b> (${esc(p.status)}, due ${esc(p.due||'—')})<br>${esc(p.problem||'')}<br>Target: ${esc(p.target||'—')}<br>${esc(p.note||'')}</p>`).join('')||`<p style="margin:4px 0;color:#666">${L('None','لا يوجد')}</p>`}
+ <h2 style="font-size:14px;border-bottom:2px solid #111;padding-bottom:3px;margin:16px 0 8px">${L('Notes','ملاحظات')}</h2>
+ <table style="width:100%;border-collapse:collapse"><tr><td style="border:1px solid #bbb;padding:8px 10px;min-height:54px;height:54pt;vertical-align:top;color:#111">${s.notes?esc(s.notes).replace(/\n/g,'<br>'):'&nbsp;'}</td></tr></table>
+ <p style="color:#666;font-size:11px;margin-top:16px">Made by mostafa saeed · ${dt(today())}</p>`}
+async function renderReportCanvas(body){const hold=document.createElement('div');hold.dir=D.set.lang==='ar'?'rtl':'ltr';
+ hold.style.cssText='position:absolute;left:-12000px;top:0;width:800px;padding:32px;background:#fff;color:#111;font:14px/1.5 "Archivo","Noto Sans Arabic",Tahoma,sans-serif';
+ hold.innerHTML=body;if(D.set.lang==='ar')trDom(hold);
+ hold.querySelectorAll('*').forEach(e=>{e.style.setProperty('letter-spacing','normal','important');e.style.setProperty('word-break','normal','important')});
+ document.body.appendChild(hold);await new Promise(r=>setTimeout(r,40));
+ try{const w=hold.offsetWidth,h=hold.offsetHeight,sc=Math.max(1,Math.min(2,Math.sqrt(14e6/(w*h)))),cv=await window.html2canvas(hold,{scale:sc,backgroundColor:'#ffffff',useCORS:true,logging:false});
+  if(!cv.width||!cv.height)throw new Error('empty');
+  const t0=hold.getBoundingClientRect().top,cands=[...hold.querySelectorAll('h2,tr,p,div')].map(e=>(e.getBoundingClientRect().bottom-t0)*sc).sort((x,y)=>x-y);
+  return{cv,cands}}finally{hold.remove()}}
+function appendCanvasToPdf(pdf,cv,cands,first){const PW=210,PH=297,pageH=Math.floor(cv.width*PH/PW);
+ let y0=0,pg=0;while(y0<cv.height-3){let y1=y0+pageH;if(y1>=cv.height)y1=cv.height;else{for(let i=cands.length-1;i>=0;i--){if(cands[i]<=y1&&cands[i]>y0+pageH*.35){y1=Math.round(cands[i]);break}}}
+  if(!first||pg>0)pdf.addPage();pg++;
+  const tc=document.createElement('canvas');tc.width=cv.width;tc.height=y1-y0;const ctx=tc.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,tc.width,tc.height);ctx.drawImage(cv,0,y0,cv.width,y1-y0,0,0,cv.width,y1-y0);
+  pdf.addImage(tc.toDataURL('image/jpeg',.94),'JPEG',0,0,PW,(y1-y0)*PW/cv.width);y0=y1}}
+async function stuReport(id,btn){const s=D.students.find(x=>x.id===id);if(!s){toast('Student not found','err');return}
  const file='report-'+fname(s.name)+'.pdf',old=btn&&btn.textContent;
  if(btn){btn.disabled=true;btn.textContent=L('Working…','جاري التحضير…')}toast(L('Preparing PDF… this can take a few seconds','جاري تحضير PDF… قد يستغرق بضع ثوانٍ'),'busy');
- let hold=null;
  try{await loadLib('h2c');await loadLib('pdf');try{if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}
-  hold=document.createElement('div');hold.dir=D.set.lang==='ar'?'rtl':'ltr';
-  hold.style.cssText='position:absolute;left:-12000px;top:0;width:800px;padding:32px;background:#fff;color:#111;font:14px/1.5 "Archivo","Noto Sans Arabic",Tahoma,sans-serif';
-  hold.innerHTML=body;if(D.set.lang==='ar')trDom(hold);
-  hold.querySelectorAll('*').forEach(e=>{e.style.setProperty('letter-spacing','normal','important');e.style.setProperty('word-break','normal','important')});
-  document.body.appendChild(hold);await new Promise(r=>setTimeout(r,60));
-  const w=hold.offsetWidth,h=hold.offsetHeight,sc=Math.max(1,Math.min(2,Math.sqrt(14e6/(w*h)))),cv=await window.html2canvas(hold,{scale:sc,backgroundColor:'#ffffff',useCORS:true,logging:false});
-  if(!cv.width||!cv.height)throw new Error('empty');
-  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'}),PW=210,PH=297,pageH=Math.floor(cv.width*PH/PW);
-  const t0=hold.getBoundingClientRect().top,cands=[...hold.querySelectorAll('h2,tr,p,div')].map(e=>(e.getBoundingClientRect().bottom-t0)*sc).sort((x,y)=>x-y);
-  let y0=0,pg=0;while(y0<cv.height-3){let y1=y0+pageH;if(y1>=cv.height)y1=cv.height;else{for(let i=cands.length-1;i>=0;i--){if(cands[i]<=y1&&cands[i]>y0+pageH*.35){y1=Math.round(cands[i]);break}}}if(pg++)pdf.addPage();const tc=document.createElement('canvas');tc.width=cv.width;tc.height=y1-y0;const ctx=tc.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,tc.width,tc.height);ctx.drawImage(cv,0,y0,cv.width,y1-y0,0,0,cv.width,y1-y0);pdf.addImage(tc.toDataURL('image/jpeg',.94),'JPEG',0,0,PW,(y1-y0)*PW/cv.width);y0=y1}
+  const{cv,cands}=await renderReportCanvas(stuReportBody(id));
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+  appendCanvasToPdf(pdf,cv,cands,true);
   const ok=await dl(file,pdf.output('blob'),'');toast(ok?'Saved '+file:'Export was cancelled','ok')}
  catch(e){toast('Export failed: '+(e&&e.message==='lib'?'could not load the export library. Check your connection and try again.':(e&&e.message||e)),'err')}
- finally{if(hold)hold.remove();if(btn){btn.disabled=false;btn.textContent=old}}}
+ finally{if(btn){btn.disabled=false;btn.textContent=old}}}
+function allStuReports(){const S=act();if(!S.length){toast(L('No students in this class','لا يوجد طلاب في هذا الفصل'),'err');return}
+ const prev=document.activeElement,root=document.createElement('div');root.className='ui-ov';
+ root.innerHTML=`<div class="ui-dlg" role="dialog" aria-modal="true" aria-labelledby="arT" tabindex="-1">
+  <h2 id="arT">${L('Download all student reports','تحميل تقارير كل الطلاب')}</h2>
+  <p class="lb" style="margin:0 0 16px">${L('Choose the format for all '+S.length+' student(s) in this class (each student starts on a new page):','اختار صيغة تحميل تقارير الـ '+S.length+' طالب في الفصل (كل طالب في صفحة جديدة):')}</p>
+  <div class="ui-b" style="justify-content:space-between;gap:10px">
+   <button type="button" class="btn" id="arCan">${L('Cancel','إلغاء')}</button>
+   <div class="row" style="margin:0;gap:8px"><button type="button" class="btn" id="arDoc">Word (.doc)</button><button type="button" class="btn pri" id="arPdf">PDF</button></div>
+  </div>
+ </div>`;
+ let closed=false;
+ const close=()=>{if(closed)return;closed=true;document.removeEventListener('keydown',kd,true);root.classList.add('out');uiInert(false);document.body.classList.remove('ui-open');if(prev&&prev.focus&&document.contains(prev)){try{prev.focus()}catch(e){}}setTimeout(()=>root.remove(),uiReduced()?0:150)};
+ const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}};
+ root.addEventListener('mousedown',e=>{if(e.target===root)close()});
+ root.querySelector('#arCan').onclick=close;
+ root.querySelector('#arDoc').onclick=async()=>{close();const c=D.classes.find(x=>x.id===D.curClass),dir=D.set.lang==='ar'?'rtl':'ltr';
+  const pages=S.map((s,i)=>(i?'<br clear="all" style="page-break-before:always;mso-break-type:page-break">':'')+stuReportBody(s.id)).join('').replace(/[\u2066\u2069]/g,'');
+  const docHtml=`<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" dir="${dir}"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta charset="utf-8"><title>Student Reports</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]--><style>@page{size:A4;margin:15mm}body{font:10.5pt/1.45 "Segoe UI",Tahoma,Arial,sans-serif;color:#111}table{width:100%;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt}th,td{padding:4px 6px;text-align:start}h2{border-bottom:1.5pt solid #111;padding-bottom:3px;margin-top:14pt}</style></head><body>${pages}</body></html>`;
+  const fn='reports-'+fname(c?c.name:'class')+'-'+today()+'.doc';
+  const ok=await dl(fn,docHtml,'application/msword');toast(ok?'Saved '+fn:'Export was cancelled','ok')};
+ root.querySelector('#arPdf').onclick=async()=>{close();const c=D.classes.find(x=>x.id===D.curClass),fn='reports-'+fname(c?c.name:'class')+'-'+today()+'.pdf';
+  toast(L('Preparing PDF…','جاري تحضير PDF…'),'busy');
+  try{await loadLib('h2c');await loadLib('pdf');try{if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}
+   const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+   for(let i=0;i<S.length;i++){toast(L(`Preparing PDF (${i+1}/${S.length})…`,`جاري تحضير PDF (${i+1}/${S.length})…`),'busy');
+    const{cv,cands}=await renderReportCanvas(stuReportBody(S[i].id));appendCanvasToPdf(pdf,cv,cands,i===0)}
+   const ok=await dl(fn,pdf.output('blob'),'');toast(ok?'Saved '+fn:'Export was cancelled','ok')}
+  catch(e){toast('Export failed: '+(e&&e.message==='lib'?'could not load the export library. Check your connection and try again.':(e&&e.message||e)),'err')}};
+ document.addEventListener('keydown',kd,true);
+ document.body.appendChild(root);document.body.classList.add('ui-open');uiInert(true);root.querySelector('#arPdf').focus()}
 function clsReport(){const S=act(),c=D.classes.find(x=>x.id===D.curClass),rows=S.map(s=>({s,q:quizAvg(s.id),e:examAvg(s.id),tq:trendK(s.id,'quiz'),te:trendK(s.id,'exam'),a:attStats(s.id),bp:behPct(s.id),pp:partPct(s.id),bt:bonusTot(s.id)})).sort((x,y)=>(y.q??-1)-(x.q??-1)),tc={High:0,Medium:0,Low:0};rows.forEach(x=>{if(x.q!=null)tc[tier(x.q)[0]]++});
  const cm=k=>{const v=rows.map(x=>x[k]).filter(x=>x!=null);return v.length?(mean(v)).toFixed(1)+'%':'—'};
  const body=`<h1>${esc(c?c.name:'Class')} — ${L('class report','تقرير الفصل')}</h1><p>${today()}</p><div><span class="k">${L('Students','الطلاب')}<b>${S.length}</b></span><span class="k">${L('Quiz average','متوسط الكويزات')}<b>${cm('q')}</b></span><span class="k">${L('Exam average','متوسط الامتحانات')}<b>${cm('e')}</b></span><span class="k">${L('Quiz levels High / Medium / Low','مستويات الكويزات مرتفع / متوسط / منخفض')}<b>${tc.High} / ${tc.Medium} / ${tc.Low}</b></span></div>
@@ -2534,7 +2608,7 @@ function renderBk(){const el=document.getElementById('bkbar');if(!el)return;if(R
 const XT='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const wbBlob=wb=>new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:XT});
 const xlsxBlob=()=>wbBlob(buildXlsx());
-const pc=v=>v==null?'':Math.round(v*10)/10,slab=x=>{const t=String(x.topic||'').trim();return((x.date||'')+(t&&!/^Column \d+$/i.test(t)?' '+t:'')).trim()||'Session'},uniq=a=>{const c={},k={};a.forEach(x=>{c[x]=(c[x]||0)+1});return a.map(x=>c[x]>1?x+' (#'+(k[x]=(k[x]||0)+1)+')':x)},fixHead=a=>a.map((h,i)=>String(h==null?'':h).trim()||'Column '+(i+1)),qTitle=q=>{const t=String(q.title||'').trim();if(t&&!/^Column \d+$/i.test(t))return t;return 'Quiz '+(D.assess.filter(a=>a.cls===q.cls).sort((a,b)=>String(a.date).localeCompare(String(b.date))).indexOf(q)+1)},cname=id=>(D.classes.find(c=>c.id===id)||{}).name||'',okv=v=>v!==undefined&&v!==''&&v!==null;
+const pc=v=>v==null?'':Math.round(v*10)/10,slab=x=>{const t=String(x.topic||'').trim();return((x.date||'')+(t&&!/^Column (?:\d+|[A-Z]+)$/i.test(t)?' '+t:'')).trim()||'Session'},uniq=a=>{const c={},k={};a.forEach(x=>{c[x]=(c[x]||0)+1});return a.map(x=>c[x]>1?x+' (#'+(k[x]=(k[x]||0)+1)+')':x)},fixHead=a=>a.map((h,i)=>String(h==null?'':h).trim()||'Column '+(i+1)),qTitle=q=>{const t=String(q.title||'').trim();if(t&&!/^Column \d+$/i.test(t))return t;return 'Quiz '+(D.assess.filter(a=>a.cls===q.cls).sort((a,b)=>String(a.date).localeCompare(String(b.date))).indexOf(q)+1)},cname=id=>(D.classes.find(c=>c.id===id)||{}).name||'',okv=v=>v!==undefined&&v!==''&&v!==null;
 const addSheet=(wb,n,rows,w)=>{const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=w||Array.from({length:Math.max(1,...rows.map(r=>r.length))},(_,i)=>({wch:i===1?26:14}));XLSX.utils.book_append_sheet(wb,ws,n)};
 // shared look for the Excel exports (same design as the student sheet)
 function xk(){const BD={style:'thin',color:{rgb:'B7C2BC'}},BR={top:BD,bottom:BD,left:BD,right:BD},fl=c=>({patternType:'solid',fgColor:{rgb:c}}),AL='left',
@@ -2681,7 +2755,7 @@ kv(L('Exam average','متوسط الامتحانات'),examAvg(id)==null?'—':p
  // attendance sheet
  const AT=[[L('Date','التاريخ'),L('Topic','الموضوع'),L('Status','الحالة')].map(x=>C(x,ST.th))];
  ss.forEach(x=>{const v=(D.att[x.id]||{})[id]||'',k=v==='Late'?'Present':v==='Excused'?'Excused':v||'Not Recorded',f={Present:'C6EFCE',Absent:'FFC7CE',Excused:'D9D9D9','Not Recorded':null}[k];
-  AT.push([DT(x.date),C(/^Column \d+$/i.test(String(x.topic||'').trim())?'':x.topic||'',ST.val),C(tv(k),cs(ST.cen,f))])});
+  AT.push([DT(x.date),C(/^Column (?:\d+|[A-Z]+)$/i.test(String(x.topic||'').trim())?'':x.topic||'',ST.val),C(tv(k),cs(ST.cen,f))])});
  const wa=mkws(AT,[14,34,16]);wa['!autofilter']={ref:'A1:C'+AT.length};XLSX.utils.book_append_sheet(wb,wa,L('Attendance','الحضور'));
  // quizzes sheet
  const QZ=[[L('Quiz','الكويز'),L('Date','التاريخ'),L('Score','الدرجة'),L('Max','من'),'%',L('Level','المستوى')].map(x=>C(x,ST.th))];
@@ -2773,6 +2847,7 @@ function pdate(v){if(v instanceof Date)return isNaN(v)?null:new Date(v.getTime()
  if(m=t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/)){let y=+m[3],d=+m[1],mo=+m[2];if(y<100)y+=2000;if(mo>12&&d<=12)[d,mo]=[mo,d];return iso(y,mo,d)}
  if(m=t.match(/^(\d{1,2})[-\/.](\d{1,2})$/))return iso(new Date().getFullYear(),+m[2],+m[1]);
  return null}
+const colLetter=j=>{let s='',n=j;while(n>=0){s=String.fromCharCode(65+(n%26))+s;n=Math.floor(n/26)-1}return s};
 const niceMax=m=>[5,10,15,20,25,30,40,50,60,100].find(x=>x>=m)||Math.ceil(m/10)*10;
 const tr=R=>{const W=Math.max(0,...R.map(r=>r.length));return Array.from({length:W},(_,c)=>R.map(r=>r[c]??''))};
 function detectCol(rows){const W=Math.max(0,...rows.map(r=>r.length));let best=0,bs=-1;
@@ -2823,7 +2898,7 @@ const wsW=/workshop|practical|ورشة|ورش|عمل[يى]/i.test(hs)||/workshop
   else if(SKIPH.test(hs)||Math.max(...nums)>=1e5){kind='skip';cf='med';why='looks like a total, rank, phone or other number'}
   else{kind='quiz';cf=(quizW||sq||/\/\s*\d|out of|من/i.test(hs))?'high':'med';why=cf==='high'?'numeric scores, header looks like a quiz':'numeric scores (values other than 0/1)'}}
  if(!kind)continue;
- const it=mkItem(sn,hs||'Column '+(j+1),pairsOf(j),kind,dh,maxRow?maxRow[j]:null);it.conf=cf;it.why=why;it.bin=binAll&&kind==='att'&&!attW&&!sessW&&!hasDate&&nS===0;
+ const cl=colLetter(j),it=mkItem(sn,hs||'Column '+cl,pairsOf(j),kind,dh,maxRow?maxRow[j]:null);it.col=cl;it.conf=cf;it.why=why;it.bin=binAll&&kind==='att'&&!attW&&!sessW&&!hasDate&&nS===0;
  it.days=1;it.attMode=/غياب|غاب|absen/i.test(hs)||(/غياب|absen/i.test(sn)&&!/حضور|present/i.test(hs))?'abs':'pres';if(kind==='att'&&!binAll&&nums.length){const mxA=Math.max(1,Math.round(Math.max(...nums)));if(mxA>1&&mxA<=60)it.days=mxA}
  if((kind==='quiz'||kind==='exam'||kind==='wexam')&&binAll&&!it.maxKnown)it.max=1;items.push(it)}}
  else{const cs=[];for(let j=0;j<W;j++){if(j===c)continue;const ne=rowsD.map(r=>r[j]).filter(v=>String(v??'').trim()!=='');if(!ne.length)continue;
@@ -2957,7 +3032,7 @@ function impPrev(){const P=impP,names=pNames(P),S=smApply(P,true),blk=smBlockers
  <div class="row"><span class="lb">Import:</span><select aria-label="What to import" onchange="impP.mode=this.value;go()"><option value="all" ${P.mode==='all'?'selected':''}>Names + attendance + quiz grades + IDs</option><option value="att" ${P.mode!=='all'?'selected':''}>Names + attendance only</option></select>
  <select aria-label="Import strategy" onchange="impP.strat=this.value;go()">${STRATS.map(o=>`<option value="${o[0]}" ${P.strat===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
  <label class="row"><input type="checkbox" ${P.addNew?'checked':''} onchange="impP.addNew=this.checked;go()"> Add the new students (${nw.length})</label>
- ${vis.length?`<div class="row"><span class="lb">Check what each column is. 1 = Present, 0 = Absent, blank = Not Recorded. A quiz score of 0 is never an absence.</span></div><div class="wrap"><table><tr><th>SHEET</th><th>COLUMN</th><th>WHAT IS IT?</th><th>CONFIDENCE</th><th>DETAILS</th><th>VALUES</th><th></th></tr>${vis.map(([it,i])=>`<tr><td>${esc(it.sheet)}</td><td>${esc(it.header)}</td><td><select aria-label="Type" onchange="smSet(${i},'kind',this.value)">${KINDS.map(k=>`<option value="${k[0]}" ${it.kind===k[0]?'selected':''}>${k[1]}</option>`).join('')}</select></td><td><span class="tg ${(cb[it.conf]||cb.med)[0]}">${(cb[it.conf]||cb.med)[1]}</span><div class="lb">${esc(it.why||'')}</div>${it.conf==='low'?`<button class="btn" onclick="smSet(${i},'conf','user')">Looks right</button>`:''}</td><td>${flds(it,i)}</td><td class="lb">${esc(smp(it))}</td><td><button class="btn" onclick="smDel(${i})">Remove</button></td></tr>`).join('')}</table></div>`:'<p class="lb">No attendance or quiz columns were found for this selection. Only the names will be added.</p>'}
+ ${vis.length?`<div class="row"><span class="lb">Check what each column is. 1 = Present, 0 = Absent, blank = Not Recorded. A quiz score of 0 is never an absence.</span></div><div class="wrap"><table><tr><th>SHEET</th><th>COLUMN</th><th>WHAT IS IT?</th><th>CONFIDENCE</th><th>DETAILS</th><th>VALUES</th><th></th></tr>${vis.map(([it,i])=>`<tr><td>${esc(it.sheet)}</td><td>${esc(it.header)}${it.col&&it.header!=='Column '+it.col?`<div class="lb">${L('Col','عمود')} ${it.col}</div>`:''}</td><td><select aria-label="Type" onchange="smSet(${i},'kind',this.value)">${KINDS.map(k=>`<option value="${k[0]}" ${it.kind===k[0]?'selected':''}>${k[1]}</option>`).join('')}</select></td><td><span class="tg ${(cb[it.conf]||cb.med)[0]}">${(cb[it.conf]||cb.med)[1]}</span><div class="lb">${esc(it.why||'')}</div>${it.conf==='low'?`<button class="btn" onclick="smSet(${i},'conf','user')">Looks right</button>`:''}</td><td>${flds(it,i)}</td><td class="lb">${esc(smp(it))}</td><td><button class="btn" onclick="smDel(${i})">Remove</button></td></tr>`).join('')}</table></div>`:'<p class="lb">No attendance or quiz columns were found for this selection. Only the names will be added.</p>'}
  ${S.amb.length?`<h2>NAMES TO CHECK</h2><p class="lb">These names look like existing students but are not identical. Nothing is merged unless you say so.</p>${S.amb.map(a=>`<div class="li"><span class="n">${esc(a.n)} <span class="lb">${esc(a.why)}: ${esc(a.names.join(' / '))}</span></span><select aria-label="Resolve" data-k="${esc(a.k)}" onchange="smAmb(this.dataset.k,this.value)"><option value="skip" ${a.ch==='skip'?'selected':''}>Skip this student</option><option value="new" ${a.ch==='new'?'selected':''}>Create a new student</option>${a.ids.map((id,j)=>`<option value="${id}" ${a.ch===id?'selected':''}>Same person as ${esc(a.names[j])}</option>`).join('')}</select></div>`).join('')}`:''}
  ${sample?`<h2>SAMPLE OF THE CLEANED DATA</h2><div class="wrap"><table><tr><th>NAME</th>${cols.map(it=>`<th>${esc(it.kind==='att'?(it.date||it.header):it.title)}</th>`).join('')}</tr>${sample}</table></div>`:''}
  ${issues.length?`<h2>THINGS TO KNOW</h2>${issues.map(x=>`<div class="al">${esc(x)}</div>`).join('')}`:''}

@@ -1182,7 +1182,7 @@ const TRD={
  "SAMPLE OF THE CLEANED DATA":"عينة من البيانات بعد التنظيف",
  "THINGS TO KNOW":"أمور يجب معرفتها",
  "PROPOSED CHANGES":"التغييرات المقترحة",
- "no date found, today will be used":"لم يتم العثور على تاريخ، سيُستخدم تاريخ اليوم",
+ "Date is optional (uses today if left blank)":"التاريخ اختياري (لو فاضي هيُستخدم تاريخ اليوم)",
  "maximum score not found: enter it":"لم يتم العثور على الدرجة العظمى: أدخلها",
  "Quiz title":"عنوان الكويز",
  "What to import":"ما المراد استيراده",
@@ -1875,10 +1875,10 @@ function sanitizeData(){
  D.sessions.forEach(x=>{x.date=dte(x.date);x.topic=str(x.topic,160);x.status=x.status==='Active'?'Active':'Ended';if(x.cls==null)delete x.cls});
  const scoreMap=(a,mx)=>{const o={};if(a.scores&&typeof a.scores==='object'&&!Array.isArray(a.scores))Object.keys(a.scores).forEach(k=>{if(!SID(k))return;const v=a.scores[k];if(v===''||v==null)return;const x=num(v,0,mx*10);if(x!=null)o[k]=x});a.scores=o};
  list('assess',x=>SID(x.id)&&num(x.max,0.000001)!=null&&(x.cls==null||SID(x.cls)));
- D.assess.forEach(x=>{x.max=num(x.max);x.title=str(x.title,160);x.date=dte(x.date);scoreMap(x,x.max);if(x.cls==null)delete x.cls});
+ D.assess.forEach(x=>{x.max=num(x.max);x.title=str(x.title,160);x.date=dte0(x.date);scoreMap(x,x.max);if(x.cls==null)delete x.cls});
  const EXIDS=EXK.map(k=>k[0]);
  list('exams',x=>SID(x.id)&&num(x.max,0.000001)!=null&&(x.cls==null||SID(x.cls)));
- D.exams.forEach(x=>{x.max=num(x.max);x.title=str(x.title,160);x.date=dte(x.date);x.kind=EXIDS.includes(x.kind)?x.kind:'other';scoreMap(x,x.max);
+ D.exams.forEach(x=>{x.max=num(x.max);x.title=str(x.title,160);x.date=dte0(x.date);x.kind=EXIDS.includes(x.kind)?x.kind:'other';scoreMap(x,x.max);
   const ab={};if(x.absent&&typeof x.absent==='object'&&!Array.isArray(x.absent))Object.keys(x.absent).forEach(k=>{if(SID(k)&&x.absent[k]===true)ab[k]=true});x.absent=ab;x.closed=bool(x.closed);if(x.cls==null)delete x.cls});
  list('skills',x=>SID(x.id)&&(x.cls==null||SID(x.cls)));D.skills.forEach(x=>{x.name=str(x.name,120);if(x.arch!=null)x.arch=bool(x.arch);if(x.cls==null)delete x.cls});
  list('skillAssess',x=>SID(x.stu)&&SID(x.skill)&&num(x.lvl,1,10)!=null);D.skillAssess.forEach(x=>{x.lvl=num(x.lvl);x.n=num(x.n)??10;x.ts=num(x.ts)??0;x.id=SID(x.id)?x.id:uid()});
@@ -1889,7 +1889,7 @@ function sanitizeData(){
  Object.keys(D.behavior).forEach(k=>{const x=num(D.behavior[k],0,100000);if(!SID(k)||x==null)delete D.behavior[k];else D.behavior[k]=x});
  Object.keys(D.wClassWork).forEach(k=>{const x=num(D.wClassWork[k],0,100000);if(!SID(k)||x==null)delete D.wClassWork[k];else D.wClassWork[k]=x});
  list('wExams',x=>SID(x.id)&&num(x.max,0.000001)!=null&&(x.cls==null||SID(x.cls)));
- D.wExams.forEach(x=>{x.max=num(x.max);x.title=str(x.title,160);x.date=dte(x.date);scoreMap(x,x.max);x.closed=bool(x.closed);if(x.cls==null)delete x.cls});
+ D.wExams.forEach(x=>{x.max=num(x.max);x.title=str(x.title,160);x.date=dte0(x.date);scoreMap(x,x.max);x.closed=bool(x.closed);if(x.cls==null)delete x.cls});
  Object.keys(D.behHist).forEach(k=>{if(!SID(k)||!Array.isArray(D.behHist[k])){delete D.behHist[k];return}
   D.behHist[k]=D.behHist[k].filter(h=>h&&typeof h==='object'&&num(h.v,0,100000)!=null).map(h=>({d:dte0(h.d),v:num(h.v)}))});
  list('bonusLog',x=>SID(x.stu)&&num(x.pts,-100000,100000)!=null);D.bonusLog.forEach(x=>{x.pts=num(x.pts);x.date=dte0(x.date);x.reason=str(x.reason,160);x.ts=num(x.ts)??0;x.id=SID(x.id)?x.id:uid()});
@@ -2970,7 +2970,7 @@ function smApply(P,dry){const cls=D.curClass,strat=P.strat||'add',S={newStu:0,sk
     const x=num(v);if(isNaN(x)||x<0||x>mx){S.inval++;return}
     const old=ex?q.scores[r.st.id]:undefined;
     if(!has2(old)){S.qNew++;W.push([r.st,x])}else if(+old===x)S.qSame++;else if(strat==='update'){S.qUpd++;W.push([r.st,x])}else S.qKeep++});
-   if(!ex&&W.length){S.quizNew++;if(!dry){q={id:uid(),title:it.title||'Quiz',date:it.date||today(),max:it.max||10,scores:{},cls,imp:true};D.assess.push(q)}}
+   if(!ex&&W.length){S.quizNew++;if(!dry){q={id:uid(),title:it.title||'Quiz',date:it.date||'',max:it.max||10,scores:{},cls,imp:true};D.assess.push(q)}}
    if(!dry&&W.length)W.forEach(([st,x])=>{q.scores[st.id]=x})}
   else if(it.kind==='exam'){const T=normName(it.title||'Exam');let q=(D.exams||[]).find(a=>a.cls===cls&&normName(a.title)===T&&(it.date?a.date===it.date:a.imp));const ex=!!q;if(ex&&strat==='newonly')return;
    const mx=ex?q.max:it.max;if(ex&&q.max!==it.max)S.mxDiff++;const W=[];
@@ -2978,7 +2978,7 @@ function smApply(P,dry){const cls=D.curClass,strat=P.strat||'add',S={newStu:0,sk
     const x=num(v);if(isNaN(x)||x<0||x>mx){S.inval++;return}
     const old=ex?q.scores[r.st.id]:undefined;
     if(!has2(old)){S.eNew++;W.push([r.st,x])}else if(+old===x)S.eSame++;else if(strat==='update'){S.eUpd++;W.push([r.st,x])}else S.eKeep++});
-   if(!ex&&W.length){S.examNew++;if(!dry){D.exams=D.exams||[];q={id:uid(),title:it.title||'Exam',kind:'other',date:it.date||today(),max:it.max||10,scores:{},absent:{},cls,closed:false,imp:true};D.exams.push(q)}}
+   if(!ex&&W.length){S.examNew++;if(!dry){D.exams=D.exams||[];q={id:uid(),title:it.title||'Exam',kind:'other',date:it.date||'',max:it.max||10,scores:{},absent:{},cls,closed:false,imp:true};D.exams.push(q)}}
    if(!dry&&W.length)W.forEach(([st,x])=>{q.scores[st.id]=x})}
   else if(it.kind==='wexam'){const T=normName(it.title||'Practical Exam');D.wExams=D.wExams||[];let q=D.wExams.find(a=>a.cls===cls&&normName(a.title)===T&&(it.date?a.date===it.date:a.imp));const ex=!!q;if(ex&&strat==='newonly')return;
    const mx=ex?q.max:it.max;if(ex&&q.max!==it.max)S.mxDiff++;const W=[];
@@ -2986,7 +2986,7 @@ function smApply(P,dry){const cls=D.curClass,strat=P.strat||'add',S={newStu:0,sk
     const x=num(v);if(isNaN(x)||x<0||x>mx){S.inval++;return}
     const old=ex?q.scores[r.st.id]:undefined;
     if(!has2(old)){S.eNew++;W.push([r.st,x])}else if(+old===x)S.eSame++;else if(strat==='update'){S.eUpd++;W.push([r.st,x])}else S.eKeep++});
-   if(!ex&&W.length){S.examNew++;if(!dry){q={id:uid(),title:it.title||'Practical Exam',date:it.date||today(),max:it.max||10,scores:{},cls,closed:false,imp:true};D.wExams.push(q)}}
+   if(!ex&&W.length){S.examNew++;if(!dry){q={id:uid(),title:it.title||'Practical Exam',date:it.date||'',max:it.max||10,scores:{},cls,closed:false,imp:true};D.wExams.push(q)}}
    if(!dry&&W.length)W.forEach(([st,x])=>{q.scores[st.id]=x})}
   else if(it.kind==='wcw'){const mx=+D.set.wCwMax||10;D.wClassWork=D.wClassWork||{};
    it.pairs.forEach(([n,v])=>{const r=R(n);if(!r||!r.st)return;if(String(v??'').trim()===''){S.blank++;return}
@@ -3018,8 +3018,8 @@ function impPrev(){const P=impP,names=pNames(P),S=smApply(P,true),blk=smBlockers
  const smp=it=>{const v=it.pairs.map(p=>p[1]).filter(x=>String(x??'').trim()!=='');return v.length+' values · e.g. '+v.slice(0,3).map(x=>x instanceof Date?'date':String(x)).join(', ')};
  const flds=(it,i)=>{
   if(it.kind==='att'){const d=Math.max(1,Math.round(it.days||1)),nums=it.pairs.map(p=>num(p[1])).filter(x=>!isNaN(x)),hasMulti=d>1||nums.some(x=>x>1),bad=d>1?nums.filter(x=>x>d||x<0).length:0,isAbs=it.attMode==='abs';
-   return `<div class="row" style="margin:0;gap:6px"><input type="date" value="${esc(it.date||'')}" aria-label="Date" onchange="smSet(${i},'date',this.value)">${hasMulti?`<select aria-label="${L('Values mean','الأرقام تمثل')}" onchange="smSet(${i},'attMode',this.value)"><option value="abs" ${isAbs?'selected':''}>${L('Absent days','أيام غياب')}</option><option value="pres" ${!isAbs?'selected':''}>${L('Present days','أيام حضور')}</option></select><input type="number" min="1" max="60" value="${d}" style="width:72px" title="${L('Total days','إجمالي الأيام')}" aria-label="${L('Total days','إجمالي الأيام')}" onchange="smSet(${i},'days',this.value)">`:''}</div>${hasMulti?`<div class="lb">${L('Out of','من أصل')} ${d} ${L('days','أيام')}</div>`:''}${it.date?'':'<div class="lb">no date found, today will be used</div>'}${bad?`<div class="lb" style="color:var(--bad)">${bad} ${L('values above','قيم أكبر من')} ${d} ${L('will be skipped','هتتخطى')}</div>`:''}`}
-  if(it.kind==='quiz'||it.kind==='exam'||it.kind==='wexam'){return `<input value="${esc(it.title)}" aria-label="Title" style="width:150px" onchange="smSet(${i},'title',this.value)"> <input type="number" step="any" value="${it.max}" style="width:70px" aria-label="Max score" onchange="smSet(${i},'max',this.value)"> <input type="date" value="${esc(it.date||'')}" aria-label="Date" onchange="smSet(${i},'date',this.value)">${it.maxKnown?'':'<div class="lb" style="color:var(--bad)">maximum score not found: enter it</div>'}${(()=>{const bad=it.pairs.filter(p=>{const x=num(p[1]);return !isNaN(x)&&(x>it.max||x<0)}).length;return bad?`<div class="lb" style="color:var(--bad)">${bad} values above the max will be skipped</div>`:''})()}`}
+   return `<div class="row" style="margin:0;gap:6px"><input type="date" value="${esc(it.date||'')}" aria-label="Date" onchange="smSet(${i},'date',this.value)">${hasMulti?`<select aria-label="${L('Values mean','الأرقام تمثل')}" onchange="smSet(${i},'attMode',this.value)"><option value="abs" ${isAbs?'selected':''}>${L('Absent days','أيام غياب')}</option><option value="pres" ${!isAbs?'selected':''}>${L('Present days','أيام حضور')}</option></select><input type="number" min="1" max="60" value="${d}" style="width:72px" title="${L('Total days','إجمالي الأيام')}" aria-label="${L('Total days','إجمالي الأيام')}" onchange="smSet(${i},'days',this.value)">`:''}</div>${hasMulti?`<div class="lb">${L('Out of','من أصل')} ${d} ${L('days','أيام')}</div>`:''}${it.date?'':'<div class="lb">Date is optional (uses today if left blank)</div>'}${bad?`<div class="lb" style="color:var(--bad)">${bad} ${L('values above','قيم أكبر من')} ${d} ${L('will be skipped','هتتخطى')}</div>`:''}`}
+  if(it.kind==='quiz'||it.kind==='exam'||it.kind==='wexam'){return `<input value="${esc(it.title)}" aria-label="Title" style="width:150px" onchange="smSet(${i},'title',this.value)"> <input type="number" step="any" value="${it.max}" style="width:70px" aria-label="Max score" onchange="smSet(${i},'max',this.value)"> <label class="lb" style="display:inline-flex;align-items:center;gap:4px"><span>${L('Date (optional)','التاريخ (اختياري)')}</span><input type="date" value="${esc(it.date||'')}" aria-label="Date" onchange="smSet(${i},'date',this.value)"></label>${it.maxKnown?'':'<div class="lb" style="color:var(--bad)">maximum score not found: enter it</div>'}${(()=>{const bad=it.pairs.filter(p=>{const x=num(p[1]);return !isNaN(x)&&(x>it.max||x<0)}).length;return bad?`<div class="lb" style="color:var(--bad)">${bad} values above the max will be skipped</div>`:''})()}`}
   if(it.kind==='beh'||it.kind==='wcw'){const mx=it.kind==='wcw'?(+D.set.wCwMax||10):(+D.set.behMax||10),bad=it.pairs.filter(p=>{const x=num(p[1]);return !isNaN(x)&&(x>mx||x<0)}).length;return `<span class="lb">${L('Max','الحد الأقصى')}: ${mx}</span>${bad?`<div class="lb" style="color:var(--bad)">${bad} ${L('values above','قيم أكبر من')} ${mx} ${L('will be skipped','هتتخطى')}</div>`:''}`}
   return ''};
  const kc={};vis.forEach(([it])=>{if(it.kind==='skip')return;const k=it.kind+'|'+(it.kind==='att'?(it.date||it.label):normName(it.title));kc[k]=(kc[k]||0)+1});const dupC=Object.values(kc).filter(x=>x>1).length;

@@ -1684,10 +1684,13 @@ const miniBar=(p,hi,mid)=>p==null?'':`<span class="mbar ${p>=(hi??D.set.hi)?'hi'
 const trBadge=c=>c==='Improving'?`<span class="trw up">▲ ${L('Improving','في تحسن')}</span>`:c==='Declining'?`<span class="trw dn">▼ ${L('Declining','في تراجع')}</span>`:c==='Stable'?`<span class="trw st">• ${L('Stable','مستقر')}</span>`:'<span class="mut">—</span>';
 function rankBy(rows,k){let rk=0,last;return byKind(rows,k).map((r,i)=>{const p=kindAvg(r.s.id,k),v=p!=null?Math.round(p*10)/10:null;if(v!==last)rk=i+1;last=v;return{r,rk:v==null?'—':rk}})}
 // ---- behavior (independent of bonus) ----
-const behRaw=id=>nv((D.behavior||{})[id]);
+function cwList(cls){return(D.cwItems||[]).filter(a=>a.max>0&&a.cls===(cls||D.curClass))}
+function cwPct(a,id){const v=(a.scores||{})[id];return v==null||v===''||!isFinite(+v)?null:100*clamp(+v,0,a.max)/a.max}
+function cwAvg(id){const s=D.students.find(x=>x.id===id),it=cwList(s&&s.cls);if(!it.length)return null;const ps=it.map(a=>cwPct(a,id)).filter(x=>x!=null);return ps.length?mean(ps):null}
+const behRaw=id=>{const ca=cwAvg(id);if(ca!=null)return Math.round((ca/100)*(+D.set.behMax||10)*100)/100;return nv((D.behavior||{})[id])};
 const behTotal=behRaw;
-function behPct(id){const t=behRaw(id),mx=+D.set.behMax||10;return t==null?null:clamp(100*t/mx,0,100)}
-const behTxt=id=>{const t=behRaw(id);return t==null?'—':`${fmt(t)} (${Math.round(behPct(id))}%)`};
+function behPct(id){const ca=cwAvg(id);if(ca!=null)return clamp(ca,0,100);const t=nv((D.behavior||{})[id]),mx=+D.set.behMax||10;return t==null?null:clamp(100*t/mx,0,100)}
+const behTxt=id=>{const t=behRaw(id),p=behPct(id);return t==null?'—':`${fmt(t)} (${Math.round(p)}%)`};
 const behSeries=id=>{const mx=+D.set.behMax||10;return((D.behHist||{})[id]||[]).filter(h=>h.d).slice().sort((a,b)=>a.d.localeCompare(b.d)).map(h=>({date:h.d,p:clamp(100*h.v/mx,0,100),v:h.v}))};
 // ---- bonus (recognition only) ----
 const bonusList=id=>(D.bonusLog||[]).filter(b=>b.stu===id);
@@ -1780,6 +1783,9 @@ function ruleErr(set){
 function applyDefaults(){try{if(RO||!D||!D.set)return false}catch(e){return false}
  D.setCustom=D.setCustom||{};let ch=false;
  RULEKEYS.forEach(k=>{if(!D.setCustom[k]){const v=dfl(k);if(D.set[k]!==v){D.set[k]=v;ch=true}}});return ch}
+function setDashPassMark(el){const v=parseFloat(String(el.value).replace(',','.'));
+ if(!isFinite(v)||v<0||v>100){alert(L('Enter a percentage between 0 and 100','اكتب نسبة بين 0 و 100'));el.value=D.set.dashPassMark??D.set.mid??50;return}
+ D.set.dashPassMark=v;save();go(true)}
 function setRule(k,el){const r=RULEDEF[k],v=parseFloat(String(el.value).replace(',','.'));
  const trial=Object.assign({},D.set,{[k]:v}),e=isFinite(v)?ruleErr(trial):L('Enter a number','اكتب رقم');
  if(e){alert(e);el.value=D.set[k];return}
@@ -1859,6 +1865,7 @@ function sanitizeData(){
   if(RULEDEF[k]){const r=RULEDEF[k],x=num(v,r[5],r[6]);D.set[k]=x==null?DEF.set[k]:x}
   else if(k==='lang')D.set.lang=v==='ar'?'ar':'en';
   else if(k==='liveCols')D.set.liveCols=['auto','1','2','3'].includes(String(v))?String(v):'auto';
+  else if(k==='dashPassMark'){const x=num(v,0,100);if(x!=null)D.set.dashPassMark=x;else delete D.set.dashPassMark}
   else if(k==='cwWAtt'||k==='cwWQuiz'||k==='cwWExam'||k==='wcwWAtt'||k==='wcwWQuiz'||k==='wcwWExam'){const x=num(v,0,100);D.set[k]=x==null?DEF.set[k]:x}
   else if(k==='cwCfg'||k==='wcwCfg'){if(Array.isArray(v))D.set[k]=v.filter(x=>x&&typeof x==='object'&&['att','quiz','exam','wexam','wskill','part'].includes(x.k)&&num(x.w,0,100)!=null).map(x=>({k:x.k,w:num(x.w,0,100)}));else delete D.set[k]}
   else if(k==='cwFrom'||k==='cwTo'||k==='wcwFrom'||k==='wcwTo'){if(typeof v==='string'&&DT.test(v))D.set[k]=v;else delete D.set[k]}
@@ -1889,6 +1896,8 @@ function sanitizeData(){
  Object.keys(D.behavior).forEach(k=>{const x=num(D.behavior[k],0,100000);if(!SID(k)||x==null)delete D.behavior[k];else D.behavior[k]=x});
  Object.keys(D.wClassWork).forEach(k=>{const x=num(D.wClassWork[k],0,100000);if(!SID(k)||x==null)delete D.wClassWork[k];else D.wClassWork[k]=x});
  list('wExams',x=>SID(x.id)&&num(x.max,0.000001)!=null&&(x.cls==null||SID(x.cls)));
+ list('cwItems',x=>SID(x.id)&&num(x.max,0.000001)!=null&&(x.cls==null||SID(x.cls)));
+ D.cwItems.forEach(x=>{x.max=num(x.max);x.title=str(x.title,160);x.date=dte0(x.date);scoreMap(x,x.max);if(x.cls==null)delete x.cls});
  D.wExams.forEach(x=>{x.max=num(x.max);x.title=str(x.title,160);x.date=dte0(x.date);scoreMap(x,x.max);x.closed=bool(x.closed);if(x.cls==null)delete x.cls});
  Object.keys(D.behHist).forEach(k=>{if(!SID(k)||!Array.isArray(D.behHist[k])){delete D.behHist[k];return}
   D.behHist[k]=D.behHist[k].filter(h=>h&&typeof h==='object'&&num(h.v,0,100000)!=null).map(h=>({d:dte0(h.d),v:num(h.v)}))});
@@ -2268,11 +2277,20 @@ V.Quiz=()=>`<section data-cf="quiz"><div class="row"><h2 style="margin:0;flex:1"
 // ===================================================================
 //  BEHAVIOR  — independent: only the behavior score, with a dated history
 // ===================================================================
-V.Behavior=()=>{const S=act(),mx=+D.set.behMax||10;
- return `<section><div class="row"><h2 style="margin:0;flex:1">${L('CLASS WORK','أعمال السنة')} <span class="lb">${L('class work & conduct','أعمال السنة والانضباط')}</span></h2><button type="button" class="btn pri" onclick="openCwCalc()">${L('Auto-calculate','حساب تلقائي')}</button><label class="lb">${L('Max','الأقصى')} <input type="number" min="1" style="width:80px" value="${mx}" onchange="setRule('behMax',this)"></label></div>
- <p class="lb">${L('Blank = not recorded. This score is independent: participation, bonus and quiz or exam results never change it. Every change is saved with its date for the student timeline.','فاضي = لم يُسجّل. الدرجة دي مستقلة: المشاركة والمكافآت ونتائج الكويزات والامتحانات مبتغيّرهاش. كل تغيير بيتسجل بتاريخه لخط تطور الطالب.')}</p>
- <div class="list" style="max-width:720px">${S.map(s=>{const t=behRaw(s.id),h=(D.behHist||{})[s.id]||[],ld=h.length?h[h.length-1].d:'';
-  return `<div class="li"><span class="n">${esc(s.name)}</span><input type="number" step="any" min="0" max="${mx}" style="width:80px" value="${t??''}" placeholder="—" aria-label="${L('Behavior','السلوك')}" onchange="setNum('behavior','${jsid(s.id)}',this)"><span class="lb" style="min-width:150px;text-align:end"><b id="tt${jsid(s.id)}">${behTxt(s.id)}</b>${ld?' · '+dt(ld):''}</span></div>`}).join('')||`<span class="mut">${L('Add students first.','ضيف طلاب الأول.')}</span>`}</div></section>`};
+let cwOpen='';
+function addCwItem(){const t=(document.getElementById('cwt').value||'').trim()||L('Class Work','أعمال سنة'),d=document.getElementById('cwd').value||'',m=+document.getElementById('cwm').value;
+ if(!(m>0)){alert(L('Enter a valid max score','اكتب درجة نهائية صحيحة'));return}
+ D.cwItems=D.cwItems||[];const it={id:uid(),title:t,date:d,max:m,scores:{},cls:D.curClass};D.cwItems.push(it);cwOpen=it.id;save();queueAnim('anim-in','#app > section');go()}
+function setCwSc(aid,sid,el){const a=(D.cwItems||[]).find(x=>x.id===aid);if(!a)return;const v=el.value.trim().replace(',','.');
+ if(v===''){delete a.scores[sid]}else{const x=parseFloat(v);if(!isFinite(x)){alert(L('Enter a number','اكتب رقم'));el.value=a.scores[sid]??'';return}if(x<0||x>a.max){alert(L('Score must be between 0 and '+a.max,'الدرجة لازم تكون بين 0 و '+a.max));el.value=a.scores[sid]??'';return}a.scores[sid]=x}
+ save();const c=document.getElementById('tt'+sid);if(c)c.textContent=behTxt(sid)}
+function delCwItem(id){const i=(D.cwItems||[]).findIndex(x=>x.id===id);if(i<0)return;D.cwItems.splice(i,1);if(cwOpen===id)cwOpen='';save();go();toast(L('Deleted','تم الحذف'),'ok',false)}
+V.Behavior=()=>{const S=act(),mx=+D.set.behMax||10,list=cwList(D.curClass);
+ const form=`<section data-cf="cw"><div class="row"><h2 style="margin:0;flex:1">${L('NEW CLASS WORK ITEM','عنصر أعمال سنة جديد')}</h2><button type="button" class="btn pri" onclick="openCwCalc()">${L('Auto-calculate','حساب تلقائي')}</button><label class="lb">${L('Max','الأقصى')} <input type="number" min="1" style="width:76px" value="${mx}" onchange="setRule('behMax',this)"></label></div><div class="row"><input id="cwt" placeholder="${L('Title (e.g. Homework 1, Notebook)','الاسم (مثلاً واجب 1، كراسة)')}"><input id="cwd" type="date" value="${today()}"><input id="cwm" type="number" min="1" step="any" placeholder="${L('Max','النهاية')}" value="${mx}" style="width:90px"><button type="button" class="btn pri" onclick="addCwItem()">${L('Add','إضافة')}</button></div></section>`;
+ const cards=list.map(a=>{const op=cwOpen===a.id,v=S.map(s=>a.scores[s.id]).filter(x=>x!=''&&x!=null&&isFinite(+x)).map(Number);
+  return `<section><div class="row"><button class="qt" aria-expanded="${op}" onclick="cwOpen=${op}?'':'${jsid(a.id)}';queueAnim('anim-in','#app > section');go()">${op?'▾':'▸'} ${esc(a.title)} <span class="lb">${a.date?dt(a.date)+' · ':''}MAX ${a.max} · ${v.length}/${S.length} ${L('graded','مصحح')}</span></button><button type="button" class="btn" onclick="delCwItem('${jsid(a.id)}')">${L('Delete','حذف')}</button></div>${op?`<div class="list">${S.map(s=>`<div class="li"><span class="n">${esc(s.name)}</span><input type="number" step="any" min="0" max="${a.max}" style="width:84px" value="${esc(a.scores[s.id]??'')}" placeholder="—" onchange="setCwSc('${jsid(a.id)}','${jsid(s.id)}',this)"></div>`).join('')}</div>`:''}</section>`}).join('');
+ const base=!list.length?`<section><div class="row"><h2 style="margin:0;flex:1">${L('CLASS WORK SCORES','درجات أعمال السنة')}</h2><span class="lb">${L('Average','المتوسط')}: <b>${(()=>{const ps=S.map(s=>behPct(s.id)).filter(x=>x!=null);return ps.length?mean(ps).toFixed(0)+'%':'—'})()}</b></span></div><div class="list" style="max-width:720px">${S.map(s=>{const t=nv((D.behavior||{})[s.id]);return `<div class="li"><span class="n">${esc(s.name)}</span><input type="number" step="any" min="0" max="${mx}" style="width:84px" value="${t??''}" placeholder="—" onchange="setNum('behavior','${jsid(s.id)}',this)"><span class="lb" style="min-width:130px;text-align:end"><b id="tt${jsid(s.id)}">${behTxt(s.id)}</b></span></div>`}).join('')||`<span class="mut">${L('Add students first.','ضيف طلاب الأول.')}</span>`}</div></section>`:`<section><div class="row"><h2 style="margin:0;flex:1">${L('TOTAL / AVERAGE','الإجمالي / المتوسط')}</h2><span class="lb">${L('Scaled out of','من')} ${mx}</span></div><div class="list" style="max-width:720px">${S.map(s=>`<div class="li"><span class="n">${esc(s.name)}</span><span class="lb"><b id="tt${jsid(s.id)}">${behTxt(s.id)}</b></span></div>`).join('')}</div></section>`;
+ return form+cards+base};
 
 const inRange=(d,f,t)=>(!f||d>=f)&&(!t||d<=t);
 function attPctR(id,f,t){if(!f&&!t)return attStats(id).pct;const R=attRecs(id).filter(r=>inRange(r.date,f,t));if(!R.length)return null;const p=R.filter(r=>r.st!=='Absent').length;return 100*p/R.length}
@@ -2427,7 +2445,8 @@ V.Dashboard=()=>{const S=act(),hasQ=D.assess.some(a=>a.cls===D.curClass&&a.max>0
  <div class="stats"><div><div class="lb">${L('ACTIVE STUDENTS','الطلاب النشطين')}</div><div class="big">${S.length}</div></div><div><div class="lb">${L('QUIZ AVERAGE','متوسط الكويزات')}</div><div class="big">${pc(cm('quiz'))}</div></div><div><div class="lb">${L('EXAM AVERAGE','متوسط الامتحانات')}</div><div class="big">${pc(cm('exam'))}</div></div><div><div class="lb">${L('ATTENDANCE','الحضور')}</div><div class="big">${ats.length?pc(mean(ats)):'—'}</div></div><div><div class="lb">${L('CLASS WORK','أعمال السنة')}</div><div class="big">${bps.length?pc(mean(bps)):'—'}</div></div><div><div class="lb">${L('PARTICIPATION','المشاركة')}</div><div class="big">${pps.length?pc(mean(pps)):'—'}</div></div><div><div class="lb">${L('OPEN ALERTS','تنبيهات مفتوحة')}</div><div class="big">${alerts().filter(a=>a.k!=='pos'&&a.st!=='resolved').length}</div></div></div>
  <div class="row noexp" role="group" aria-label="${L('Academic view','العرض الأكاديمي')}"><span class="lb">${L('Academic view (quizzes and exams are never added together)','العرض الأكاديمي (الكويزات والامتحانات لا تُجمع معاً)')}</span>${vb('quiz',L('Quizzes','الكويزات'),hasQ)}${vb('exam',L('Exams','الامتحانات'),hasE)}</div>
  <div class="ch"><section><h2>${L('Performance levels','مستويات الأداء')} — ${KL}</h2>${donut([{l:'High',col:'#0a3d52'},{l:'Medium',col:'#f8a705'},{l:'Low',col:'#111111'}].map(x=>({...x,v:tiers[x.l].length,c:`dTier='${x.l}';go()`})))}
- <p class="lb">${KL}: ${L('High','مرتفع')} ≥ ${D.set.hi}% · ${L('Medium','متوسط')} ≥ ${D.set.mid}% · ${L('Low below. Click a slice for names.','منخفض أقل. اضغط على جزء لعرض الأسماء.')}</p></section>
+ <p class="lb">${KL}: ${L('High','مرتفع')} ≥ ${D.set.hi}% · ${L('Medium','متوسط')} ≥ ${D.set.mid}% · ${L('Low below. Click a slice for names.','منخفض أقل. اضغط على جزء لعرض الأسماء.')}</p>
+</section>
  <section><h2>${L('Average over time (%)','المتوسط عبر الزمن (%)')} — ${KL}</h2>${line(qa)}</section>
  <section><h2>${L('Attendance per session (%)','الحضور لكل حصة (%)')}</h2>${cols(att.slice(-8),0,100)}</section></div>
  ${dTier?`<section><h2>${dTier.toUpperCase()} LEVEL STUDENTS — ${KT} <a class="nm" onclick="dTier=null;go()">clear</a></h2>${li(tiers[dTier])}</section>`:''}
@@ -3664,12 +3683,13 @@ function exPassRate(a){const p=act().map(s=>exPct(a,s.id)).filter(x=>x!=null);re
 function exDashHTML(){
  const ex=exList().slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));if(!ex.length)return '';
  const S=act(),last=ex[0];
- const low=S.map(s=>({s,p:exPct(last,s.id)})).filter(x=>x.p!=null&&x.p<D.set.mid).sort((a,b)=>a.p-b.p);
+ const pm=(D.set.dashPassMark!=null&&isFinite(+D.set.dashPassMark))?+D.set.dashPassMark:(+D.set.mid||50);
+ const low=S.map(s=>({s,p:exPct(last,s.id)})).filter(x=>x.p!=null&&x.p<pm).sort((a,b)=>a.p-b.p);
  const rows=ex.slice(0,5).map(a=>{const av=exAvg(a),pr=exPassRate(a),ab=a.absent||{},n=S.filter(s=>exPct(a,s.id)!=null).length,tot=S.filter(s=>!ab[s.id]).length;
   return `<tr><td><b>${esc(a.title)}</b><div class="lb">${exKindTxt(a)?exKindTxt(a)+' · ':''}${dt(a.date)}</div></td><td>${n}/${tot}</td><td>${av==null?'—':av.toFixed(0)+'%'}</td><td>${pr==null?'—':`<span class="tg ${pr>=50?'hi':'lo'}">${pr.toFixed(0)}%</span>`}</td></tr>`}).join('');
  const chart=cols(ex.slice(0,6).reverse().map(a=>{const av=exAvg(a);return av==null?null:{l:a.date,v:av,t:Math.round(av)+'%'}}).filter(Boolean),0,100);
  return `<div class="ch"><section><h2>${L('EXAMS','الامتحانات')} <a class="nm" onclick="tab='Exam';q='';pid=null;go()">${L('open','فتح')}</a></h2><div class="wrap"><table><tr><th>${L('EXAM','الامتحان')}</th><th>${L('GRADED','تم التصحيح')}</th><th>${L('AVG','المتوسط')}</th><th>${L('PASS','نجاح')}</th></tr>${rows}</table></div></section><section><h2>${L('Exam average (%)','متوسط الامتحانات (%)')}</h2>${chart}</section></div>`
-  +(low.length?`<section><h2>${L('BELOW THE PASS MARK IN','تحت درجة النجاح في')} ${esc(last.title).toUpperCase()}</h2>${low.map(x=>`<div class="li"><span class="n">${nm(x.s)}</span><b class="lo">${x.p.toFixed(0)}%</b></div>`).join('')}</section>`:'')}
+  +`<section><div class="row" style="margin:0 0 8px;align-items:center;gap:8px"><h2 style="margin:0;flex:1">${L('BELOW THE PASS MARK IN','تحت درجة النجاح في')} ${esc(last.title).toUpperCase()} (${pm}%)</h2><label class="lb" style="display:inline-flex;align-items:center;gap:4px;margin:0"><span>${L('Pass %','النجاح %')}</span><input type="number" min="0" max="100" step="any" value="${pm}" style="width:68px" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}" onchange="setDashPassMark(this)"></label></div>${low.length?low.map(x=>`<div class="li"><span class="n">${nm(x.s)}</span><b class="lo">${x.p.toFixed(0)}%</b></div>`).join(''):`<span class="mut">${L('No students below pass mark.','لا يوجد طلاب تحت درجة النجاح.')}</span>`}</section>`}
 {const vd2=V.Dashboard;V.Dashboard=function(){const h=vd2.apply(this,arguments);if(typeof h!=='string')return h;const ex=exDashHTML();if(!ex)return h;const mk='<div class="ch"><section><h2>TOP 5',i=h.indexOf(mk);return i<0?h+ex:h.slice(0,i)+ex+h.slice(i)}}
 
 // ---- Settings: collapsible sections (open/closed state is remembered) ----
